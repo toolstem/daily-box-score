@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1905 New York Giants &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../index.html">&larr; All teams</a> &bull; <a href="opponents.html">By opponent</a></div>
+  <h2 class="section">1905 New York Giants</h2>
+  <p class="sub2">(now <a href="../sf.html">San Francisco Giants</a>)</p>
+  <p class="teampagesub">Regular season 105-47-3</p>
+  <p class="navline"><a href="1904.html">&larr; 1904</a> &bull; <a href="../new-york-giants.html">All New York Giants seasons</a> &bull; <a href="1906.html">1906 &rarr;</a></p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">April 1905</th></tr>
+    <tr><td class="d">Apr 14, 1905</td><td><span class="opp">vs Beaneaters</span></td><td class="result-W">W</td><td>10&ndash;1</td><td><a class="bx" href="../../archive/1905-04-14/boxscores_1905-04-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 15, 1905</td><td><span class="opp">vs Beaneaters</span></td><td class="result-W">W</td><td>15&ndash;0</td><td><a class="bx" href="../../archive/1905-04-15/boxscores_1905-04-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 19, 1905</td><td><span class="opp">vs Phillies</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1905-04-19/boxscores_1905-04-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 20, 1905</td><td><span class="opp">vs Phillies</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1905-04-20/boxscores_1905-04-20.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 22, 1905</td><td><span class="opp">at Phillies</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1905-04-22/boxscores_1905-04-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 24, 1905</td><td><span class="opp">at Phillies</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1905-04-24/boxscores_1905-04-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 25, 1905</td><td><span class="opp">at Phillies</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../archive/1905-04-25/boxscores_1905-04-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 26, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1905-04-26/boxscores_1905-04-26.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 27, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1905-04-27/boxscores_1905-04-27.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 28, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1905-04-28/boxscores_1905-04-28.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 30, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1905-04-30/boxscores_1905-04-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">May 1905</th></tr>
+    <tr><td class="d">May 1, 1905</td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1905-05-01/boxscores_1905-05-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 2, 1905</td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1905-05-02/boxscores_1905-05-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 3, 1905</td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>16&ndash;3</td><td><a class="bx" href="../../archive/1905-05-03/boxscores_1905-05-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 4, 1905</td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/1905-05-04/boxscores_1905-05-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 5, 1905</td><td><span class="opp">vs Beaneaters</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1905-05-05/boxscores_1905-05-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 6, 1905</td><td><span class="opp">vs Beaneaters</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1905-05-06/boxscores_1905-05-06.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 8, 1905</td><td><span class="opp">vs Beaneaters</span></td><td class="result-W">W</td><td>9&ndash;1</td><td><a class="bx" href="../../archive/1905-05-08/boxscores_1905-05-08.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 9, 1905</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1905-05-09/boxscores_1905-05-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 10, 1905</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1905-05-10/boxscores_1905-05-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 11, 1905</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1905-05-11/boxscores_1905-05-11.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 12, 1905</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1905-05-12/boxscores_1905-05-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 13, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1905-05-13/boxscores_1905-05-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 15, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1905-05-15/boxscores_1905-05-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 16, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1905-05-16/boxscores_1905-05-16.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 17, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1905-05-17/boxscores_1905-05-17.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 18, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1905-05-18/boxscores_1905-05-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 19, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1905-05-19/boxscores_1905-05-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 20, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1905-05-20/boxscores_1905-05-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 22, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1905-05-22/boxscores_1905-05-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 23, 1905</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../archive/1905-05-23/boxscores_1905-05-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 24, 1905</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1905-05-24/boxscores_1905-05-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 25, 1905</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1905-05-25/boxscores_1905-05-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 26, 1905</td><td><span class="opp">vs Superbas</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../archive/1905-05-26/boxscores_1905-05-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 27, 1905</td><td><span class="opp">vs Superbas</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1905-05-27/boxscores_1905-05-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 29, 1905</td><td><span class="opp">vs Superbas</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../archive/1905-05-29/boxscores_1905-05-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 30, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Superbas</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1905-05-30/boxscores_1905-05-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 30, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Superbas</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1905-05-30/boxscores_1905-05-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 31, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1905-05-31/boxscores_1905-05-31.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">June 1905</th></tr>
+    <tr><td class="d">Jun 1, 1905</td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1905-06-01/boxscores_1905-06-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 2, 1905</td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1905-06-02/boxscores_1905-06-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 3, 1905 <span class="gm">Game 1</span></td><td><span class="opp">at Beaneaters</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1905-06-03/boxscores_1905-06-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 3, 1905 <span class="gm">Game 2</span></td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1905-06-03/boxscores_1905-06-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 5, 1905</td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>11&ndash;2</td><td><a class="bx" href="../../archive/1905-06-05/boxscores_1905-06-05.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 7, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1905-06-07/boxscores_1905-06-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 8, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1905-06-08/boxscores_1905-06-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 9, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-L">L</td><td>6&ndash;12</td><td><a class="bx" href="../../archive/1905-06-09/boxscores_1905-06-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 10, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1905-06-10/boxscores_1905-06-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 11, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../archive/1905-06-11/boxscores_1905-06-11.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 12, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1905-06-12/boxscores_1905-06-12.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 13, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1905-06-13/boxscores_1905-06-13.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 14, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1905-06-14/boxscores_1905-06-14.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 15, 1905</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1905-06-15/boxscores_1905-06-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 16, 1905</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1905-06-16/boxscores_1905-06-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 17, 1905</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1905-06-17/boxscores_1905-06-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 18, 1905</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1905-06-18/boxscores_1905-06-18.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 19, 1905</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>7&ndash;17</td><td><a class="bx" href="../../archive/1905-06-19/boxscores_1905-06-19.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 20, 1905</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1905-06-20/boxscores_1905-06-20.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 21, 1905</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1905-06-21/boxscores_1905-06-21.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 22, 1905</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1905-06-22/boxscores_1905-06-22.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 24, 1905</td><td><span class="opp">vs Beaneaters</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1905-06-24/boxscores_1905-06-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 26, 1905</td><td><span class="opp">vs Beaneaters</span></td><td class="result-W">W</td><td>10&ndash;3</td><td><a class="bx" href="../../archive/1905-06-26/boxscores_1905-06-26.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 27, 1905</td><td><span class="opp">vs Beaneaters</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1905-06-27/boxscores_1905-06-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 28, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1905-06-28/boxscores_1905-06-28.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 29, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../archive/1905-06-29/boxscores_1905-06-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 30, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1905-06-30/boxscores_1905-06-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">July 1905</th></tr>
+    <tr><td class="d">Jul 1, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1905-07-01/boxscores_1905-07-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 3, 1905</td><td><span class="opp">at Phillies</span></td><td class="result-W">W</td><td>9&ndash;1</td><td><a class="bx" href="../../archive/1905-07-03/boxscores_1905-07-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 4, 1905 <span class="gm">Game 1</span></td><td><span class="opp">at Phillies</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1905-07-04/boxscores_1905-07-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 4, 1905 <span class="gm">Game 2</span></td><td><span class="opp">at Phillies</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1905-07-04/boxscores_1905-07-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 5, 1905</td><td><span class="opp">at Phillies</span></td><td class="result-W">W</td><td>9&ndash;7</td><td><a class="bx" href="../../archive/1905-07-05/boxscores_1905-07-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 6, 1905</td><td><span class="opp">vs Superbas</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../archive/1905-07-06/boxscores_1905-07-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 7, 1905</td><td><span class="opp">vs Superbas</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1905-07-07/boxscores_1905-07-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 11, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1905-07-11/boxscores_1905-07-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 12, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1905-07-12/boxscores_1905-07-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 13, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1905-07-13/boxscores_1905-07-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 14, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1905-07-14/boxscores_1905-07-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 15, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1905-07-15/boxscores_1905-07-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 17, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1905-07-17/boxscores_1905-07-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 18, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1905-07-18/boxscores_1905-07-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 19, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1905-07-19/boxscores_1905-07-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 20, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1905-07-20/boxscores_1905-07-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 20, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1905-07-20/boxscores_1905-07-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 21, 1905</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>14&ndash;2</td><td><a class="bx" href="../../archive/1905-07-21/boxscores_1905-07-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 22, 1905</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1905-07-22/boxscores_1905-07-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 24, 1905</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1905-07-24/boxscores_1905-07-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 25, 1905</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1905-07-25/boxscores_1905-07-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 26, 1905</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1905-07-26/boxscores_1905-07-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 27, 1905</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../archive/1905-07-27/boxscores_1905-07-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 29, 1905</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1905-07-29/boxscores_1905-07-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 30, 1905</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1905-07-30/boxscores_1905-07-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 31, 1905</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1905-07-31/boxscores_1905-07-31.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">August 1905</th></tr>
+    <tr><td class="d">Aug 1, 1905</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>10&ndash;5</td><td><a class="bx" href="../../archive/1905-08-01/boxscores_1905-08-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 2, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1905-08-02/boxscores_1905-08-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 3, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-L">L</td><td>4&ndash;10</td><td><a class="bx" href="../../archive/1905-08-03/boxscores_1905-08-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 4, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1905-08-04/boxscores_1905-08-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 5, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-T">T</td><td>5&ndash;5</td><td><a class="bx" href="../../archive/1905-08-05/boxscores_1905-08-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 7, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../archive/1905-08-07/boxscores_1905-08-07.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 8, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1905-08-08/boxscores_1905-08-08.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 9, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1905-08-09/boxscores_1905-08-09.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 10, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1905-08-10/boxscores_1905-08-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 11, 1905</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1905-08-11/boxscores_1905-08-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 12, 1905</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1905-08-12/boxscores_1905-08-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 13, 1905 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>10&ndash;1</td><td><a class="bx" href="../../archive/1905-08-13/boxscores_1905-08-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 13, 1905 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1905-08-13/boxscores_1905-08-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 17, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1905-08-17/boxscores_1905-08-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 18, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1905-08-18/boxscores_1905-08-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 19, 1905</td><td><span class="opp">vs Cubs</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1905-08-19/boxscores_1905-08-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 21, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1905-08-21/boxscores_1905-08-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 22, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1905-08-22/boxscores_1905-08-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 23, 1905</td><td><span class="opp">vs Pirates</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1905-08-23/boxscores_1905-08-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 24, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>8&ndash;0</td><td><a class="bx" href="../../archive/1905-08-24/boxscores_1905-08-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 24, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-T">T</td><td>6&ndash;6</td><td><a class="bx" href="../../archive/1905-08-24/boxscores_1905-08-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 26, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1905-08-26/boxscores_1905-08-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 26, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1905-08-26/boxscores_1905-08-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 28, 1905</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../archive/1905-08-28/boxscores_1905-08-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 29, 1905</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1905-08-29/boxscores_1905-08-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 31, 1905</td><td><span class="opp">vs Phillies</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1905-08-31/boxscores_1905-08-31.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">September 1905</th></tr>
+    <tr><td class="d">Sep 1, 1905</td><td><span class="opp">vs Phillies</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1905-09-01/boxscores_1905-09-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 4, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Phillies</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1905-09-04/boxscores_1905-09-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 4, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Phillies</span></td><td class="result-W">W</td><td>11&ndash;6</td><td><a class="bx" href="../../archive/1905-09-04/boxscores_1905-09-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 7, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Beaneaters</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1905-09-07/boxscores_1905-09-07.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 7, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Beaneaters</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1905-09-07/boxscores_1905-09-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 8, 1905</td><td><span class="opp">vs Beaneaters</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1905-09-08/boxscores_1905-09-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 9, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Superbas</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1905-09-09/boxscores_1905-09-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 9, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Superbas</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1905-09-09/boxscores_1905-09-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 12, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Superbas</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1905-09-12/boxscores_1905-09-12.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 12, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Superbas</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1905-09-12/boxscores_1905-09-12.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 13, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1905-09-13/boxscores_1905-09-13.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 14, 1905</td><td><span class="opp">at Superbas</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1905-09-14/boxscores_1905-09-14.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 16, 1905 <span class="gm">Game 1</span></td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1905-09-16/boxscores_1905-09-16.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 16, 1905 <span class="gm">Game 2</span></td><td><span class="opp">at Beaneaters</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1905-09-16/boxscores_1905-09-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 19, 1905 <span class="gm">Game 1</span></td><td><span class="opp">at Phillies</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1905-09-19/boxscores_1905-09-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 19, 1905 <span class="gm">Game 2</span></td><td><span class="opp">at Phillies</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1905-09-19/boxscores_1905-09-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 20, 1905 <span class="gm">Game 1</span></td><td><span class="opp">at Phillies</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1905-09-20/boxscores_1905-09-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 20, 1905 <span class="gm">Game 2</span></td><td><span class="opp">at Phillies</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1905-09-20/boxscores_1905-09-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 22, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1905-09-22/boxscores_1905-09-22.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 23, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1905-09-23/boxscores_1905-09-23.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 24, 1905</td><td><span class="opp">at Cubs</span></td><td class="result-L">L</td><td>5&ndash;10</td><td><a class="bx" href="../../archive/1905-09-24/boxscores_1905-09-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 25, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../archive/1905-09-25/boxscores_1905-09-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 26, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../archive/1905-09-26/boxscores_1905-09-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 27, 1905</td><td><span class="opp">at Pirates</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1905-09-27/boxscores_1905-09-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 28, 1905</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1905-09-28/boxscores_1905-09-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 29, 1905 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1905-09-29/boxscores_1905-09-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 29, 1905 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1905-09-29/boxscores_1905-09-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 30, 1905</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;2</td><td><a class="bx" href="../../archive/1905-09-30/boxscores_1905-09-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">October 1905</th></tr>
+    <tr><td class="d">Oct 1, 1905 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1905-10-01/boxscores_1905-10-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Oct 1, 1905 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1905-10-01/boxscores_1905-10-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Oct 3, 1905 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1905-10-03/boxscores_1905-10-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Oct 3, 1905 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-T">T</td><td>4&ndash;4</td><td><a class="bx" href="../../archive/1905-10-03/boxscores_1905-10-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Oct 5, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Phillies</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1905-10-05/boxscores_1905-10-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Oct 5, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Phillies</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1905-10-05/boxscores_1905-10-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Oct 6, 1905</td><td><span class="opp">vs Phillies</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1905-10-06/boxscores_1905-10-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Oct 7, 1905 <span class="gm">Game 1</span></td><td><span class="opp">vs Phillies</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1905-10-07/boxscores_1905-10-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Oct 7, 1905 <span class="gm">Game 2</span></td><td><span class="opp">vs Phillies</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1905-10-07/boxscores_1905-10-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+  </table>
+  <p class="navline"><a href="1904.html">&larr; 1904</a> &bull; <a href="../new-york-giants.html">All New York Giants seasons</a> &bull; <a href="1906.html">1906 &rarr;</a></p>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>

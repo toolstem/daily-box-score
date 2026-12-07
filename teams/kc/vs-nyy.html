@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kansas City Royals vs New York Yankees 2013&ndash;2026 &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../kc.html">&larr; Kansas City Royals</a> &bull; <a href="opponents.html">All opponents</a></div>
+  <h2 class="section">Kansas City Royals vs New York Yankees</h2>
+  <p class="teampagesub">All games: 207-334-1 &bull; 542 games</p>
+  <p class="navline">Years: 2013&ndash;2026 &bull; <a href="vs-nyy-1969.html">1969&ndash;2012</a></p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">2026 &bull; 0-6</th></tr>
+    <tr><td class="d">May 27, 2026</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2026-05-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 26, 2026</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>1&ndash;15</td><td><a class="bx" href="../../pdfs/boxscores_2026-05-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 25, 2026</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2026-05-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 19, 2026</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 18, 2026</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>4&ndash;13</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 17, 2026</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2025 &bull; 0-6</th></tr>
+    <tr><td class="d">Jun 12, 2025</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2025-06-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 11, 2025</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2025-06-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 10, 2025</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>2&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2025-06-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 16, 2025</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2025-04-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 15, 2025</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2025-04-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 14, 2025</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2025-04-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2024 &bull; 3-8</th></tr>
+    <tr><td class="d">Oct 10, 2024</td><td><span class="opp">vs Yankees</span> <span class="seriestag">AL Division, G4</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2024-10-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Oct 9, 2024</td><td><span class="opp">vs Yankees</span> <span class="seriestag">AL Division, G3</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2024-10-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Oct 7, 2024</td><td><span class="opp">at Yankees</span> <span class="seriestag">AL Division, G2</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2024-10-07.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Oct 5, 2024</td><td><span class="opp">at Yankees</span> <span class="seriestag">AL Division, G1</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2024-10-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 11, 2024</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2024-09-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 10, 2024</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2024-09-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 9, 2024</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>4&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2024-09-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 13, 2024</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2024-06-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 12, 2024</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>5&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2024-06-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 11, 2024</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>1&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2024-06-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 10, 2024</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2024-06-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2023 &bull; 2-4</th></tr>
+    <tr><td class="d">Oct 1, 2023</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2023-10-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 30, 2023</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2023-09-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 29, 2023</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>12&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2023-09-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 23, 2023</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 22, 2023</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 21, 2023</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2022 &bull; 1-6</th></tr>
+    <tr><td class="d">Jul 31, 2022</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-31.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 30, 2022</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 29, 2022</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>5&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 28, 2022</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 1, 2022</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2022-05-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 30, 2022</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2022-04-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 29, 2022</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>2&ndash;12</td><td><a class="bx" href="../../pdfs/boxscores_2022-04-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">2021 &bull; 2-4</th></tr>
+    <tr><td class="d">Aug 11, 2021</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2021-08-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 10, 2021</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2021-08-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 9, 2021</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2021-08-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 24, 2021</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2021-06-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 23, 2021</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2021-06-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 22, 2021</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2021-06-22.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">2019 &bull; 2-5</th></tr>
+    <tr><td class="d">May 26, 2019</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2019-05-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 2019 <span class="gm">Game 2</span></td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2019-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 2019 <span class="gm">Game 1</span></td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2019-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 21, 2019</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2019-04-21.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 20, 2019</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2019-04-20.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Apr 19, 2019</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2019-04-19.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 18, 2019</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2019-04-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2018 &bull; 2-5</th></tr>
+    <tr><td class="d">Jul 29, 2018</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2018-07-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 28, 2018 <span class="gm">Game 2</span></td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>10&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2018-07-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 28, 2018 <span class="gm">Game 1</span></td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2018-07-28.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 26, 2018</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2018-07-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 20, 2018</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>1&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2018-05-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 19, 2018</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2018-05-19.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 18, 2018</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2018-05-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2017 &bull; 2-5</th></tr>
+    <tr><td class="d">Sep 25, 2017</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>3&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2017-09-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 24, 2017</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2017-05-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 23, 2017</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2017-05-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 22, 2017</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2017-05-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 18, 2017</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2017-05-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 17, 2017</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>7&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2017-05-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 16, 2017</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2017-05-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2016 &bull; 2-5</th></tr>
+    <tr><td class="d">Aug 31, 2016</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2016-08-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 30, 2016</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2016-08-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 29, 2016</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2016-08-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 12, 2016</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2016-05-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 11, 2016</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2016-05-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 10, 2016</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>7&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2016-05-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 9, 2016</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2016-05-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2015 &bull; 2-4</th></tr>
+    <tr><td class="d">May 27, 2015</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2015-05-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 26, 2015</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2015-05-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 2015</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>1&ndash;14</td><td><a class="bx" href="../../pdfs/boxscores_2015-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 17, 2015</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2015-05-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 16, 2015</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2015-05-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 15, 2015</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>12&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2015-05-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2014 &bull; 4-3</th></tr>
+    <tr><td class="d">Sep 7, 2014</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 6, 2014</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 5, 2014</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 25, 2014</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2014-08-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 8, 2014</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2014-06-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 7, 2014</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2014-06-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 6, 2014</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2014-06-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2013 &bull; 2-5</th></tr>
+    <tr><td class="d">Jul 11, 2013</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2013-07-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 10, 2013</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2013-07-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 9, 2013</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2013-07-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 8, 2013</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2013-07-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 12, 2013</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2013-05-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 11, 2013</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2013-05-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 10, 2013</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>6&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2013-05-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+  </table>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from the official MLB Stats API. Never invented; missing data stays blank.
+  </div>
+</div>
+</body>
+</html>

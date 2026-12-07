@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minnesota Twins vs Detroit Tigers 1996&ndash;2022 &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../min.html">&larr; Minnesota Twins</a> &bull; <a href="opponents.html">All opponents</a></div>
+  <h2 class="section">Minnesota Twins vs Detroit Tigers</h2>
+  <p class="teampagesub">All games: 511-462-1 &bull; 974 games</p>
+  <p class="navline">Years: <a href="vs-det.html">2023&ndash;2026</a> &bull; 1996&ndash;2022 &bull; <a href="vs-det-1961.html">1961&ndash;1995</a></p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">2022 &bull; 11-8</th></tr>
+    <tr><td class="d">Oct 2, 2022</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2022-10-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Oct 1, 2022</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2022-10-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 30, 2022</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2022-09-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 3, 2022</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2022-08-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 2, 2022</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2022-08-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 1, 2022</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2022-08-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 24, 2022</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>9&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 23, 2022</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 2, 2022</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 1, 2022</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 31, 2022 <span class="gm">Game 2</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2022-05-31.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 31, 2022 <span class="gm">Game 1</span></td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2022-05-31.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 30, 2022</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2022-05-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 2022</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2022-05-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 24, 2022</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2022-05-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 23, 2022</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2022-05-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 28, 2022</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2022-04-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 27, 2022</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2022-04-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 26, 2022</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2022-04-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2021 &bull; 11-8</th></tr>
+    <tr><td class="d">Sep 30, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>7&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2021-09-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 29, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2021-09-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 28, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2021-09-28.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 30, 2021</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2021-08-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 28, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>14&ndash;17</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-28.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 27, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-27.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 26, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-26.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 18, 2021</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 17, 2021 <span class="gm">Game 2</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-17.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 17, 2021 <span class="gm">Game 1</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 11, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>12&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 10, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 9, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 8, 2021</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 8, 2021</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2021-05-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 7, 2021</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2021-05-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 7, 2021</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2021-04-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 6, 2021</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2021-04-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 5, 2021</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>15&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2021-04-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2020 &bull; 6-4</th></tr>
+    <tr><td class="d">Sep 23, 2020</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 22, 2020</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 7, 2020</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 6, 2020</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 5, 2020</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 4, 2020 <span class="gm">Game 2</span></td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Sep 4, 2020 <span class="gm">Game 1</span></td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 30, 2020</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2020-08-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 29, 2020 <span class="gm">Game 2</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2020-08-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 29, 2020 <span class="gm">Game 1</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2020-08-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">2019 &bull; 14-5</th></tr>
+    <tr><td class="d">Sep 26, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2019-09-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 25, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2019-09-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 24, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2019-09-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 2, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2019-09-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 1, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2019-09-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 31, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>7&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2019-08-31.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 30, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>13&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2019-08-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 25, 2019</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2019-08-25.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 24, 2019</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2019-08-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 23, 2019</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2019-08-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 9, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>12&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 8, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 7, 2019</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 12, 2019</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2019-05-12.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 11, 2019 <span class="gm">Game 2</span></td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2019-05-11.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 11, 2019 <span class="gm">Game 1</span></td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2019-05-11.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 10, 2019</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2019-05-10.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Apr 14, 2019</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2019-04-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 13, 2019</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2019-04-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2018 &bull; 12-7</th></tr>
+    <tr><td class="d">Sep 27, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2018-09-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 26, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2018-09-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 25, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2018-09-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 19, 2018</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2018-09-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 18, 2018</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2018-09-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 17, 2018</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2018-09-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 19, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 18, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 17, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 16, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>15&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 12, 2018</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 11, 2018</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 10, 2018</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 14, 2018</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2018-06-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 13, 2018</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2018-06-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 12, 2018</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2018-06-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 23, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2018-05-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 22, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2018-05-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 21, 2018</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2018-05-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2017 &bull; 11-8</th></tr>
+    <tr><td class="d">Oct 1, 2017</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2017-10-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 30, 2017</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2017-09-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 29, 2017</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2017-09-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 24, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2017-09-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 23, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2017-09-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 22, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2017-09-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 21, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>12&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2017-09-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 13, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2017-08-13.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 12, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>11&ndash;12</td><td><a class="bx" href="../../pdfs/boxscores_2017-08-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 11, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2017-08-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 23, 2017</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2017-07-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 22, 2017</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2017-07-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 21, 2017</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2017-07-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 23, 2017</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;13</td><td><a class="bx" href="../../pdfs/boxscores_2017-04-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 22, 2017</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2017-04-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 21, 2017</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2017-04-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 13, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>11&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2017-04-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 12, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2017-04-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 11, 2017</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2017-04-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2016 &bull; 4-15</th></tr>
+    <tr><td class="d">Sep 22, 2016 <span class="gm">Game 2</span></td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2016-09-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 22, 2016 <span class="gm">Game 1</span></td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2016-09-22.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 20, 2016</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2016-09-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 15, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2016-09-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 14, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2016-09-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 13, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2016-09-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 12, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2016-09-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 25, 2016</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2016-08-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 24, 2016</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2016-08-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 23, 2016</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2016-08-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 20, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 19, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 18, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 18, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2016-05-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 17, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2016-05-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 16, 2016</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2016-05-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 1, 2016</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2016-05-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 30, 2016</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2016-04-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 29, 2016</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2016-04-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2015 &bull; 8-11</th></tr>
+    <tr><td class="d">Sep 27, 2015</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2015-09-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 26, 2015</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2015-09-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 25, 2015</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2015-09-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 16, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2015-09-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 15, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2015-09-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 14, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2015-09-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 12, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2015-07-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 11, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2015-07-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 10, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2015-07-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 9, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2015-07-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 14, 2015</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;13</td><td><a class="bx" href="../../pdfs/boxscores_2015-05-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 13, 2015</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2015-05-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 12, 2015</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2015-05-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 29, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>7&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2015-04-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 28, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2015-04-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 27, 2015</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2015-04-27.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 9, 2015</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2015-04-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 8, 2015</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2015-04-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 6, 2015</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2015-04-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2014 &bull; 10-9</th></tr>
+    <tr><td class="d">Sep 28, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 27, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>12&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 26, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 25, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 17, 2014</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 16, 2014</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 15, 2014</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2014-09-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 24, 2014</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;13</td><td><a class="bx" href="../../pdfs/boxscores_2014-08-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 23, 2014 <span class="gm">Game 2</span></td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2014-08-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 23, 2014 <span class="gm">Game 1</span></td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>12&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2014-08-23.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 22, 2014</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>20&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2014-08-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 15, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2014-06-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 14, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>9&ndash;12</td><td><a class="bx" href="../../pdfs/boxscores_2014-06-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 13, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2014-06-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 11, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2014-05-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 10, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2014-05-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 9, 2014</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2014-05-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 26, 2014</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2014-04-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 2014</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2014-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2013 &bull; 8-11</th></tr>
+    <tr><td class="d">Sep 25, 2013</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2013-09-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 24, 2013</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2013-09-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 23, 2013</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2013-09-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 22, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2013-08-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 21, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2013-08-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 20, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2013-08-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 16, 2013</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2013-06-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 15, 2013</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2013-06-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 14, 2013</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2013-06-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 26, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2013-05-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2013-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 24, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2013-05-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 23, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2013-05-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 1, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2013-05-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 30, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2013-04-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 29, 2013</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2013-04-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 4, 2013</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2013-04-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 3, 2013</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2013-04-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 1, 2013</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2013-04-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2012 &bull; 8-10</th></tr>
+    <tr><td class="d">Sep 30, 2012</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2012-09-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 29, 2012</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2012-09-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 28, 2012</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2012-09-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 23, 2012 <span class="gm">Game 2</span></td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2012-09-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 23, 2012 <span class="gm">Game 1</span></td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2012-09-23.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 22, 2012</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2012-09-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 15, 2012</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2012-08-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 14, 2012</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2012-08-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 13, 2012</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2012-08-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 5, 2012</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2012-07-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 4, 2012</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2012-07-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 3, 2012</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2012-07-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 2, 2012</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2012-07-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 27, 2012</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2012-05-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 26, 2012</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2012-05-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 25, 2012</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2012-05-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 17, 2012</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2012-05-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 16, 2012</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>11&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2012-05-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2011 &bull; 4-14</th></tr>
+    <tr><td class="d">Sep 11, 2011</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2011-09-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 10, 2011</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2011-09-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 2011</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2011-09-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 28, 2011</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 27, 2011</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 26, 2011</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 17, 2011</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 16, 2011</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 15, 2011</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>9&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 24, 2011</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2011-07-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 23, 2011</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2011-07-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 22, 2011</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2011-07-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 21, 2011</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2011-07-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 1, 2011</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2011-06-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 31, 2011</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2011-05-31.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 30, 2011</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2011-05-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 11, 2011</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>7&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2011-05-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 10, 2011</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2011-05-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2010 &bull; 9-9</th></tr>
+    <tr><td class="d">Sep 26, 2010</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2010-09-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 25, 2010</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>10&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2010-09-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 24, 2010</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2010-09-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 2, 2010</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>9&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2010-09-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 1, 2010</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2010-09-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 31, 2010</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2010-08-31.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 11, 2010</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2010-07-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 10, 2010</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2010-07-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 9, 2010</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2010-07-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 30, 2010</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2010-06-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 29, 2010</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2010-06-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 28, 2010</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2010-06-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 5, 2010</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2010-05-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 4, 2010</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2010-05-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 3, 2010</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2010-05-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 29, 2010</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2010-04-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 28, 2010</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>6&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2010-04-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 27, 2010</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2010-04-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2009 &bull; 12-7</th></tr>
+    <tr><td class="d">Oct 6, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2009-10-06.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Oct 1, 2009</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2009-10-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 30, 2009</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2009-09-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 29, 2009 <span class="gm">Game 2</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2009-09-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 29, 2009 <span class="gm">Game 1</span></td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2009-09-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 20, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2009-09-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 19, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2009-09-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 18, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2009-09-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 9, 2009</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2009-08-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 8, 2009</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>11&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2009-08-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 7, 2009</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2009-08-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 5, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2009-07-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 4, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2009-07-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 3, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>9&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2009-07-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 14, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2009-05-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 13, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>14&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2009-05-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 12, 2009</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2009-05-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 5, 2009</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2009-05-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 4, 2009</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2009-05-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2008 &bull; 11-7</th></tr>
+    <tr><td class="d">Sep 7, 2008</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2008-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 6, 2008</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2008-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 5, 2008</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2008-09-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 13, 2008</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2008-07-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 12, 2008</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2008-07-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 11, 2008</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2008-07-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 10, 2008</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2008-07-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 2, 2008</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2008-07-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 1, 2008</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2008-07-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 30, 2008</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2008-06-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 25, 2008</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2008-05-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 24, 2008</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;19</td><td><a class="bx" href="../../pdfs/boxscores_2008-05-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 23, 2008</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2008-05-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 4, 2008</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2008-05-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 3, 2008</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2008-05-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 2, 2008</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2008-05-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 15, 2008</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2008-04-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 14, 2008</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>9&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2008-04-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2007 &bull; 6-12</th></tr>
+    <tr><td class="d">Sep 26, 2007</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2007-09-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 25, 2007</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2007-09-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 24, 2007</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2007-09-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 16, 2007</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2007-09-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 15, 2007</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2007-09-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 14, 2007</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2007-09-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 19, 2007</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2007-07-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 18, 2007</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2007-07-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 17, 2007</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2007-07-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 1, 2007</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2007-07-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 30, 2007</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2007-06-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 29, 2007</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2007-06-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 13, 2007</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>16&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2007-05-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 12, 2007</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2007-05-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 11, 2007</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2007-05-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 29, 2007</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2007-04-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 28, 2007</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>11&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2007-04-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 27, 2007</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2007-04-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2006 &bull; 8-11</th></tr>
+    <tr><td class="d">Sep 10, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>12&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2006-09-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2006-09-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 8, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2006-09-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 7, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2006-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 9, 2006</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2006-08-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 8, 2006</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2006-08-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 7, 2006</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2006-08-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 30, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2006-07-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 29, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2006-07-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 28, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2006-07-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 18, 2006</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2006-05-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 17, 2006</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2006-05-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 16, 2006</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2006-05-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 7, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2006-05-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 6, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2006-05-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 5, 2006</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2006-05-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 30, 2006</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2006-04-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 29, 2006</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;18</td><td><a class="bx" href="../../pdfs/boxscores_2006-04-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 28, 2006</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2006-04-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2005 &bull; 11-8</th></tr>
+    <tr><td class="d">Oct 2, 2005</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2005-10-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Oct 1, 2005</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2005-10-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 30, 2005</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2005-09-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 14, 2005</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2005-09-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 13, 2005</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2005-09-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 12, 2005</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2005-09-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 24, 2005</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2005-07-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 23, 2005 <span class="gm">Game 2</span></td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2005-07-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 23, 2005 <span class="gm">Game 1</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2005-07-23.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 22, 2005</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>6&ndash;12</td><td><a class="bx" href="../../pdfs/boxscores_2005-07-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 21, 2005</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>10&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2005-07-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 23, 2005</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2005-06-23.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 22, 2005</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2005-06-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 21, 2005</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2005-06-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 25, 2005</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2005-04-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 22, 2005</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2005-04-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 14, 2005</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2005-04-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 13, 2005</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2005-04-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 12, 2005</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2005-04-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2004 &bull; 12-7</th></tr>
+    <tr><td class="d">Sep 13, 2004</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2004-09-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 12, 2004</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2004-09-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 11, 2004</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2004-09-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 10, 2004</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2004-09-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 20, 2004</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2004-07-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 19, 2004</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2004-07-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 11, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2004-07-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 10, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2004-07-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 9, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2004-07-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 8, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2004-07-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 6, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2004-06-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 5, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2004-06-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 4, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2004-06-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 22, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2004-04-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 21, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>8&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2004-04-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 20, 2004</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2004-04-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 11, 2004</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2004-04-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 10, 2004</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>10&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2004-04-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 8, 2004</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>6&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2004-04-08.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">2003 &bull; 15-4</th></tr>
+    <tr><td class="d">Sep 28, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2003-09-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 27, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>8&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2003-09-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 26, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2003-09-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 25, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2003-09-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 21, 2003</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2003-09-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 20, 2003</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2003-09-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 19, 2003</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2003-09-19.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 10, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2003-08-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 9, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2003-08-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 8, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2003-08-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 3, 2003</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2003-08-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 2, 2003</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2003-08-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 1, 2003</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2003-08-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 17, 2003</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2003-04-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 16, 2003</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2003-04-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 15, 2003</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2003-04-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 3, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2003-04-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 2, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2003-04-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Mar 31, 2003</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2003-03-31.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2002 &bull; 14-4</th></tr>
+    <tr><td class="d">Sep 18, 2002</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2002-09-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 17, 2002</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2002-09-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 11, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2002-09-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 10, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2002-09-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2002-09-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 21, 2002</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2002-07-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 20, 2002</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>14&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2002-07-20.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 19, 2002</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2002-07-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 6, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2002-05-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 5, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2002-05-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 4, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2002-05-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 3, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2002-05-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 28, 2002</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2002-04-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 27, 2002</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2002-04-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 26, 2002</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2002-04-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 14, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>13&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2002-04-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 13, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2002-04-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 12, 2002</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2002-04-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2001 &bull; 15-4</th></tr>
+    <tr><td class="d">Oct 4, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2001-10-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Oct 3, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>5&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2001-10-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Oct 2, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2001-10-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 20, 2001</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2001-09-20.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 19, 2001</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2001-09-19.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 18, 2001</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2001-09-18.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 10, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2001-09-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 1, 2001</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2001-07-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 30, 2001</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2001-06-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 29, 2001</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2001-06-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 25, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2001-06-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 24, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>14&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2001-06-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 23, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>9&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2001-06-23.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 22, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2001-06-22.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 11, 2001</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>12&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2001-04-11.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 10, 2001</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2001-04-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 9, 2001</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>11&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2001-04-09.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 5, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2001-04-05.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 3, 2001</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2001-04-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">2000 &bull; 6-7</th></tr>
+    <tr><td class="d">Oct 1, 2000</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>11&ndash;12</td><td><a class="bx" href="../../archive/2000-10-01/boxscores_2000-10-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 30, 2000</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/2000-09-30/boxscores_2000-09-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 29, 2000</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/2000-09-29/boxscores_2000-09-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 27, 2000</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/2000-08-27/boxscores_2000-08-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 26, 2000</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/2000-08-26/boxscores_2000-08-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 25, 2000</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/2000-08-25/boxscores_2000-08-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 6, 2000</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/2000-08-06/boxscores_2000-08-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 5, 2000</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/2000-08-05/boxscores_2000-08-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 4, 2000</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/2000-08-04/boxscores_2000-08-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 7, 2000</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/2000-05-07/boxscores_2000-05-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 6, 2000</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/2000-05-06/boxscores_2000-05-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 5, 2000</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../archive/2000-05-05/boxscores_2000-05-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 4, 2000</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../archive/2000-05-04/boxscores_2000-05-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1999 &bull; 6-6</th></tr>
+    <tr><td class="d">Sep 30, 1999</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1999-09-30/boxscores_1999-09-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 29, 1999</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1999-09-29/boxscores_1999-09-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 28, 1999</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1999-09-28/boxscores_1999-09-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 4, 1999</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;15</td><td><a class="bx" href="../../archive/1999-07-04/boxscores_1999-07-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 3, 1999</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1999-07-03/boxscores_1999-07-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 2, 1999</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../archive/1999-07-02/boxscores_1999-07-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 27, 1999</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>12&ndash;7</td><td><a class="bx" href="../../archive/1999-06-27/boxscores_1999-06-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 26, 1999</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1999-06-26/boxscores_1999-06-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 25, 1999</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1999-06-25/boxscores_1999-06-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 15, 1999</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1999-04-15/boxscores_1999-04-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 14, 1999</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1999-04-14/boxscores_1999-04-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 12, 1999</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1999-04-12/boxscores_1999-04-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1998 &bull; 4-8</th></tr>
+    <tr><td class="d">Sep 20, 1998</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1998-09-20/boxscores_1998-09-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 19, 1998</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1998-09-19/boxscores_1998-09-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 18, 1998</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1998-09-18/boxscores_1998-09-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 5, 1998</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1998-07-05/boxscores_1998-07-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 4, 1998</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1998-07-04/boxscores_1998-07-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 3, 1998</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1998-07-03/boxscores_1998-07-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 17, 1998</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1998-06-17/boxscores_1998-06-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 16, 1998</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../archive/1998-06-16/boxscores_1998-06-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 15, 1998</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1998-06-15/boxscores_1998-06-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 21, 1998</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1998-05-21/boxscores_1998-05-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 20, 1998</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>11&ndash;12</td><td><a class="bx" href="../../archive/1998-05-20/boxscores_1998-05-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 19, 1998</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1998-05-19/boxscores_1998-05-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1997 &bull; 7-4</th></tr>
+    <tr><td class="d">Aug 27, 1997</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1997-08-27/boxscores_1997-08-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 26, 1997</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1997-08-26/boxscores_1997-08-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 25, 1997</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1997-08-25/boxscores_1997-08-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 20, 1997</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../archive/1997-08-20/boxscores_1997-08-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 19, 1997</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1997-08-19/boxscores_1997-08-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 10, 1997</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1997-04-10/boxscores_1997-04-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 9, 1997</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>5&ndash;10</td><td><a class="bx" href="../../archive/1997-04-09/boxscores_1997-04-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 7, 1997</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;10</td><td><a class="bx" href="../../archive/1997-04-07/boxscores_1997-04-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 3, 1997</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>10&ndash;6</td><td><a class="bx" href="../../archive/1997-04-03/boxscores_1997-04-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 2, 1997</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1997-04-02/boxscores_1997-04-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 1, 1997</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1997-04-01/boxscores_1997-04-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1996 &bull; 6-6</th></tr>
+    <tr><td class="d">Jun 23, 1996</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../archive/1996-06-23/boxscores_1996-06-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 22, 1996</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../archive/1996-06-22/boxscores_1996-06-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 21, 1996</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1996-06-21/boxscores_1996-06-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 20, 1996</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1996-06-20/boxscores_1996-06-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 16, 1996</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1996-06-16/boxscores_1996-06-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 15, 1996</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1996-06-15/boxscores_1996-06-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 14, 1996</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1996-06-14/boxscores_1996-06-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 25, 1996</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../archive/1996-04-25/boxscores_1996-04-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 24, 1996</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>24&ndash;11</td><td><a class="bx" href="../../archive/1996-04-24/boxscores_1996-04-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 3, 1996</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>16&ndash;7</td><td><a class="bx" href="../../archive/1996-04-03/boxscores_1996-04-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 2, 1996</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>6&ndash;10</td><td><a class="bx" href="../../archive/1996-04-02/boxscores_1996-04-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 1, 1996</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1996-04-01/boxscores_1996-04-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+  </table>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files (1996&ndash;2000) and the official MLB Stats API (2001&ndash;present). Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>

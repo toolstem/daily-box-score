@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New York Mets vs Cincinnati Reds 1962&ndash;1996 &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../nym.html">&larr; New York Mets</a> &bull; <a href="opponents.html">All opponents</a></div>
+  <h2 class="section">New York Mets vs Cincinnati Reds</h2>
+  <p class="teampagesub">All games: 309-341 &bull; 650 games</p>
+  <p class="navline">Years: <a href="vs-cin.html">1997&ndash;2026</a> &bull; 1962&ndash;1996</p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">1996 &bull; 6-6</th></tr>
+    <tr><td class="d">Jul 28, 1996</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1996-07-28/boxscores_1996-07-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 27, 1996</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1996-07-27/boxscores_1996-07-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 26, 1996</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1996-07-26/boxscores_1996-07-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 23, 1996</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1996-06-23/boxscores_1996-06-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 22, 1996</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1996-06-22/boxscores_1996-06-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 21, 1996</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1996-06-21/boxscores_1996-06-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 20, 1996</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1996-06-20/boxscores_1996-06-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 23, 1996</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1996-04-23/boxscores_1996-04-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 22, 1996</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1996-04-22/boxscores_1996-04-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 10, 1996</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>7&ndash;9</td><td><a class="bx" href="../../archive/1996-04-10/boxscores_1996-04-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 9, 1996</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>12&ndash;5</td><td><a class="bx" href="../../archive/1996-04-09/boxscores_1996-04-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 8, 1996</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1996-04-08/boxscores_1996-04-08.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">1995 &bull; 5-7</th></tr>
+    <tr><td class="d">Sep 27, 1995 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>9&ndash;2</td><td><a class="bx" href="../../archive/1995-09-27/boxscores_1995-09-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 27, 1995 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1995-09-27/boxscores_1995-09-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 25, 1995</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1995-09-25/boxscores_1995-09-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 3, 1995</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1995-08-03/boxscores_1995-08-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 2, 1995</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1995-08-02/boxscores_1995-08-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 1, 1995</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1995-08-01/boxscores_1995-08-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 2, 1995</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1995-07-02/boxscores_1995-07-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 1, 1995</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1995-07-01/boxscores_1995-07-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 30, 1995</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1995-06-30/boxscores_1995-06-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 7, 1995</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1995-05-07/boxscores_1995-05-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 6, 1995</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>11&ndash;13</td><td><a class="bx" href="../../archive/1995-05-06/boxscores_1995-05-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 5, 1995</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1995-05-05/boxscores_1995-05-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1994 &bull; 4-2</th></tr>
+    <tr><td class="d">Jun 5, 1994</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../archive/1994-06-05/boxscores_1994-06-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 4, 1994</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1994-06-04/boxscores_1994-06-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 3, 1994</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1994-06-03/boxscores_1994-06-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 29, 1994</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../archive/1994-05-29/boxscores_1994-05-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 28, 1994</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1994-05-28/boxscores_1994-05-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 27, 1994</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1994-05-27/boxscores_1994-05-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1993 &bull; 6-6</th></tr>
+    <tr><td class="d">Aug 25, 1993</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1993-08-25/boxscores_1993-08-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 24, 1993</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1993-08-24/boxscores_1993-08-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 23, 1993</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1993-08-23/boxscores_1993-08-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 18, 1993</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>12&ndash;2</td><td><a class="bx" href="../../archive/1993-08-18/boxscores_1993-08-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 17, 1993</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../archive/1993-08-17/boxscores_1993-08-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 16, 1993</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1993-08-16/boxscores_1993-08-16.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 30, 1993</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1993-05-30/boxscores_1993-05-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 29, 1993</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1993-05-29/boxscores_1993-05-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 28, 1993</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1993-05-28/boxscores_1993-05-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 18, 1993</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1993-04-18/boxscores_1993-04-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 17, 1993</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1993-04-17/boxscores_1993-04-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 16, 1993</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1993-04-16/boxscores_1993-04-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1992 &bull; 5-7</th></tr>
+    <tr><td class="d">Sep 6, 1992</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1992-09-06/boxscores_1992-09-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 5, 1992</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1992-09-05/boxscores_1992-09-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 4, 1992</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1992-09-04/boxscores_1992-09-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 3, 1992</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1992-09-03/boxscores_1992-09-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 30, 1992</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1992-08-30/boxscores_1992-08-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 29, 1992</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1992-08-29/boxscores_1992-08-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 28, 1992 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>12&ndash;1</td><td><a class="bx" href="../../archive/1992-08-28/boxscores_1992-08-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 28, 1992 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1992-08-28/boxscores_1992-08-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 27, 1992</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1992-05-27/boxscores_1992-05-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 1992</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1992-05-25/boxscores_1992-05-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 7, 1992</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1992-05-07/boxscores_1992-05-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 6, 1992</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1992-05-06/boxscores_1992-05-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1991 &bull; 7-5</th></tr>
+    <tr><td class="d">Sep 1, 1991</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1991-09-01/boxscores_1991-09-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 31, 1991</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1991-08-31/boxscores_1991-08-31.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 30, 1991</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1991-08-30/boxscores_1991-08-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 25, 1991</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1991-08-25/boxscores_1991-08-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 24, 1991</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/1991-08-24/boxscores_1991-08-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 23, 1991</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1991-08-23/boxscores_1991-08-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 19, 1991</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1991-06-19/boxscores_1991-06-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 18, 1991</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1991-06-18/boxscores_1991-06-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 17, 1991</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>10&ndash;6</td><td><a class="bx" href="../../archive/1991-06-17/boxscores_1991-06-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 6, 1991</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1991-06-06/boxscores_1991-06-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 5, 1991</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>10&ndash;11</td><td><a class="bx" href="../../archive/1991-06-05/boxscores_1991-06-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 4, 1991</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1991-06-04/boxscores_1991-06-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1990 &bull; 6-6</th></tr>
+    <tr><td class="d">Jul 15, 1990</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1990-07-15/boxscores_1990-07-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 14, 1990</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1990-07-14/boxscores_1990-07-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 13, 1990</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1990-07-13/boxscores_1990-07-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 12, 1990 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1990-07-12/boxscores_1990-07-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 12, 1990 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>10&ndash;3</td><td><a class="bx" href="../../archive/1990-07-12/boxscores_1990-07-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 1, 1990</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1990-07-01/boxscores_1990-07-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 30, 1990</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1990-06-30/boxscores_1990-06-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 29, 1990</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1990-06-29/boxscores_1990-06-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 28, 1990</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1990-06-28/boxscores_1990-06-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 29, 1990</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1990-05-29/boxscores_1990-05-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 3, 1990</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1990-05-03/boxscores_1990-05-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 2, 1990</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1990-05-02/boxscores_1990-05-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1989 &bull; 8-4</th></tr>
+    <tr><td class="d">Jul 9, 1989</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1989-07-09/boxscores_1989-07-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 8, 1989</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1989-07-08/boxscores_1989-07-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 7, 1989</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1989-07-07/boxscores_1989-07-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 6, 1989</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;10</td><td><a class="bx" href="../../archive/1989-07-06/boxscores_1989-07-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 2, 1989</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1989-07-02/boxscores_1989-07-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 1, 1989</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1989-07-01/boxscores_1989-07-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 30, 1989</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../archive/1989-06-30/boxscores_1989-06-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 10, 1989</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../archive/1989-05-10/boxscores_1989-05-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 9, 1989</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1989-05-09/boxscores_1989-05-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 8, 1989</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1989-05-08/boxscores_1989-05-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 4, 1989</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1989-05-04/boxscores_1989-05-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 3, 1989</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1989-05-03/boxscores_1989-05-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1988 &bull; 7-4</th></tr>
+    <tr><td class="d">Jul 19, 1988</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;11</td><td><a class="bx" href="../../archive/1988-07-19/boxscores_1988-07-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 18, 1988</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1988-07-18/boxscores_1988-07-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 6, 1988</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1988-07-06/boxscores_1988-07-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 5, 1988</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1988-07-05/boxscores_1988-07-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 4, 1988</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1988-07-04/boxscores_1988-07-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 8, 1988</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1988-05-08/boxscores_1988-05-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 7, 1988</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1988-05-07/boxscores_1988-05-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 6, 1988</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1988-05-06/boxscores_1988-05-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 1, 1988</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>11&ndash;0</td><td><a class="bx" href="../../archive/1988-05-01/boxscores_1988-05-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 30, 1988</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1988-04-30/boxscores_1988-04-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 29, 1988</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1988-04-29/boxscores_1988-04-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1987 &bull; 5-7</th></tr>
+    <tr><td class="d">Jul 19, 1987</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1987-07-19/boxscores_1987-07-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 18, 1987</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1987-07-18/boxscores_1987-07-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 17, 1987</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1987-07-17/boxscores_1987-07-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 16, 1987</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>9&ndash;0</td><td><a class="bx" href="../../archive/1987-07-16/boxscores_1987-07-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 5, 1987</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1987-07-05/boxscores_1987-07-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 4, 1987</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1987-07-04/boxscores_1987-07-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 3, 1987</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1987-07-03/boxscores_1987-07-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 2, 1987</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1987-07-02/boxscores_1987-07-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 12, 1987</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1987-05-12/boxscores_1987-05-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 11, 1987</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;12</td><td><a class="bx" href="../../archive/1987-05-11/boxscores_1987-05-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 6, 1987</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1987-05-06/boxscores_1987-05-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 5, 1987</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1987-05-05/boxscores_1987-05-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1986 &bull; 8-4</th></tr>
+    <tr><td class="d">Jul 23, 1986</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1986-07-23/boxscores_1986-07-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 22, 1986</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1986-07-22/boxscores_1986-07-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 21, 1986</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1986-07-21/boxscores_1986-07-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 9, 1986</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;11</td><td><a class="bx" href="../../archive/1986-07-09/boxscores_1986-07-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 8, 1986</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1986-07-08/boxscores_1986-07-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 7, 1986</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1986-07-07/boxscores_1986-07-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 11, 1986</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1986-05-11/boxscores_1986-05-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 10, 1986</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1986-05-10/boxscores_1986-05-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 9, 1986</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1986-05-09/boxscores_1986-05-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 4, 1986</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1986-05-04/boxscores_1986-05-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 3, 1986</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1986-05-03/boxscores_1986-05-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 2, 1986</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1986-05-02/boxscores_1986-05-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1985 &bull; 8-4</th></tr>
+    <tr><td class="d">Jul 24, 1985</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1985-07-24/boxscores_1985-07-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 23, 1985</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../archive/1985-07-23/boxscores_1985-07-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 22, 1985</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1985-07-22/boxscores_1985-07-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 10, 1985</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1985-07-10/boxscores_1985-07-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 9, 1985</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>11&ndash;2</td><td><a class="bx" href="../../archive/1985-07-09/boxscores_1985-07-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 8, 1985</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1985-07-08/boxscores_1985-07-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 5, 1985</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1985-05-05/boxscores_1985-05-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 4, 1985</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;14</td><td><a class="bx" href="../../archive/1985-05-04/boxscores_1985-05-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 3, 1985</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1985-05-03/boxscores_1985-05-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 14, 1985</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1985-04-14/boxscores_1985-04-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 13, 1985</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1985-04-13/boxscores_1985-04-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 12, 1985</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1985-04-12/boxscores_1985-04-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1984 &bull; 9-3</th></tr>
+    <tr><td class="d">Jul 22, 1984</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1984-07-22/boxscores_1984-07-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 21, 1984</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1984-07-21/boxscores_1984-07-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 20, 1984</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1984-07-20/boxscores_1984-07-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 19, 1984</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../archive/1984-07-19/boxscores_1984-07-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 8, 1984</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1984-07-08/boxscores_1984-07-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 7, 1984</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>14&ndash;4</td><td><a class="bx" href="../../archive/1984-07-07/boxscores_1984-07-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 6, 1984 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1984-07-06/boxscores_1984-07-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 6, 1984 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1984-07-06/boxscores_1984-07-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 5, 1984</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1984-07-05/boxscores_1984-07-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 7, 1984</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;11</td><td><a class="bx" href="../../archive/1984-05-07/boxscores_1984-05-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 4, 1984</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1984-04-04/boxscores_1984-04-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 2, 1984</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1984-04-02/boxscores_1984-04-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1983 &bull; 5-7</th></tr>
+    <tr><td class="d">Jul 24, 1983</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1983-07-24/boxscores_1983-07-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 23, 1983</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1983-07-23/boxscores_1983-07-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 22, 1983</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1983-07-22/boxscores_1983-07-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 21, 1983</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1983-07-21/boxscores_1983-07-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 14, 1983</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1983-07-14/boxscores_1983-07-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 13, 1983</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1983-07-13/boxscores_1983-07-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 12, 1983</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1983-07-12/boxscores_1983-07-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 8, 1983</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>10&ndash;5</td><td><a class="bx" href="../../archive/1983-05-08/boxscores_1983-05-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 7, 1983</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1983-05-07/boxscores_1983-05-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 6, 1983</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1983-05-06/boxscores_1983-05-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 27, 1983</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1983-04-27/boxscores_1983-04-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 26, 1983</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/1983-04-26/boxscores_1983-04-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1982 &bull; 5-7</th></tr>
+    <tr><td class="d">Sep 5, 1982</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1982-09-05/boxscores_1982-09-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 4, 1982</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1982-09-04/boxscores_1982-09-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 3, 1982</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1982-09-03/boxscores_1982-09-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 19, 1982</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1982-08-19/boxscores_1982-08-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 18, 1982</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1982-08-18/boxscores_1982-08-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 17, 1982</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1982-08-17/boxscores_1982-08-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 6, 1982</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1982-06-06/boxscores_1982-06-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 5, 1982</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1982-06-05/boxscores_1982-06-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 4, 1982</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1982-06-04/boxscores_1982-06-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 19, 1982</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1982-05-19/boxscores_1982-05-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 18, 1982</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1982-05-18/boxscores_1982-05-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 17, 1982</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1982-05-17/boxscores_1982-05-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1981 &bull; 3-7</th></tr>
+    <tr><td class="d">Aug 30, 1981</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1981-08-30/boxscores_1981-08-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 29, 1981</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1981-08-29/boxscores_1981-08-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 28, 1981</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1981-08-28/boxscores_1981-08-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 24, 1981</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1981-08-24/boxscores_1981-08-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 23, 1981</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1981-08-23/boxscores_1981-08-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 22, 1981</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1981-08-22/boxscores_1981-08-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 21, 1981</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1981-08-21/boxscores_1981-08-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 11, 1981</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1981-06-11/boxscores_1981-06-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 10, 1981</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1981-06-10/boxscores_1981-06-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 9, 1981</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1981-06-09/boxscores_1981-06-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1980 &bull; 4-8</th></tr>
+    <tr><td class="d">Jul 27, 1980</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;10</td><td><a class="bx" href="../../archive/1980-07-27/boxscores_1980-07-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 26, 1980</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1980-07-26/boxscores_1980-07-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 25, 1980</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1980-07-25/boxscores_1980-07-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 20, 1980</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1980-07-20/boxscores_1980-07-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 19, 1980</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>13&ndash;3</td><td><a class="bx" href="../../archive/1980-07-19/boxscores_1980-07-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 18, 1980 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1980-07-18/boxscores_1980-07-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 18, 1980 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1980-07-18/boxscores_1980-07-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 14, 1980</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1980-05-14/boxscores_1980-05-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 13, 1980</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;15</td><td><a class="bx" href="../../archive/1980-05-13/boxscores_1980-05-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 7, 1980</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1980-05-07/boxscores_1980-05-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 6, 1980</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>10&ndash;12</td><td><a class="bx" href="../../archive/1980-05-06/boxscores_1980-05-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 5, 1980</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1980-05-05/boxscores_1980-05-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1979 &bull; 4-8</th></tr>
+    <tr><td class="d">Aug 26, 1979</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;8</td><td><a class="bx" href="../../archive/1979-08-26/boxscores_1979-08-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 25, 1979</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1979-08-25/boxscores_1979-08-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 24, 1979</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1979-08-24/boxscores_1979-08-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 19, 1979</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1979-08-19/boxscores_1979-08-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 18, 1979</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1979-08-18/boxscores_1979-08-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 17, 1979</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1979-08-17/boxscores_1979-08-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 13, 1979</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1979-06-13/boxscores_1979-06-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 12, 1979</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>12&ndash;6</td><td><a class="bx" href="../../archive/1979-06-12/boxscores_1979-06-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 11, 1979</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1979-06-11/boxscores_1979-06-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 6, 1979</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1979-06-06/boxscores_1979-06-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 5, 1979</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1979-06-05/boxscores_1979-06-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 4, 1979</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1979-06-04/boxscores_1979-06-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1978 &bull; 5-7</th></tr>
+    <tr><td class="d">Jul 26, 1978</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>12&ndash;3</td><td><a class="bx" href="../../archive/1978-07-26/boxscores_1978-07-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 25, 1978</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>9&ndash;2</td><td><a class="bx" href="../../archive/1978-07-25/boxscores_1978-07-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 24, 1978</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1978-07-24/boxscores_1978-07-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 16, 1978</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1978-07-16/boxscores_1978-07-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 15, 1978</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1978-07-15/boxscores_1978-07-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 14, 1978</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1978-07-14/boxscores_1978-07-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 13, 1978</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1978-07-13/boxscores_1978-07-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 9, 1978</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1978-05-09/boxscores_1978-05-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 8, 1978</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1978-05-08/boxscores_1978-05-08.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 30, 1978</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1978-04-30/boxscores_1978-04-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 29, 1978</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>7&ndash;14</td><td><a class="bx" href="../../archive/1978-04-29/boxscores_1978-04-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 28, 1978</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1978-04-28/boxscores_1978-04-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1977 &bull; 2-10</th></tr>
+    <tr><td class="d">Aug 25, 1977</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1977-08-25/boxscores_1977-08-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 24, 1977</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;11</td><td><a class="bx" href="../../archive/1977-08-24/boxscores_1977-08-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 21, 1977</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1977-08-21/boxscores_1977-08-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 20, 1977</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1977-08-20/boxscores_1977-08-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 19, 1977 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1977-08-19/boxscores_1977-08-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 19, 1977 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1977-08-19/boxscores_1977-08-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 8, 1977</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1977-06-08/boxscores_1977-06-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 7, 1977</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>8&ndash;0</td><td><a class="bx" href="../../archive/1977-06-07/boxscores_1977-06-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 22, 1977 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1977-05-22/boxscores_1977-05-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 22, 1977 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1977-05-22/boxscores_1977-05-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 21, 1977</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1977-05-21/boxscores_1977-05-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 20, 1977</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1977-05-20/boxscores_1977-05-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1976 &bull; 6-6</th></tr>
+    <tr><td class="d">Aug 15, 1976</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1976-08-15/boxscores_1976-08-15.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 14, 1976</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1976-08-14/boxscores_1976-08-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 13, 1976</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1976-08-13/boxscores_1976-08-13.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 21, 1976</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../archive/1976-07-21/boxscores_1976-07-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 20, 1976</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1976-07-20/boxscores_1976-07-20.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 16, 1976 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1976-05-16/boxscores_1976-05-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 16, 1976 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1976-05-16/boxscores_1976-05-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 15, 1976</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1976-05-15/boxscores_1976-05-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 14, 1976</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1976-05-14/boxscores_1976-05-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 6, 1976</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1976-05-06/boxscores_1976-05-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 5, 1976</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1976-05-05/boxscores_1976-05-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 4, 1976</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1976-05-04/boxscores_1976-05-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1975 &bull; 4-8</th></tr>
+    <tr><td class="d">Jul 24, 1975</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1975-07-24/boxscores_1975-07-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 23, 1975</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1975-07-23/boxscores_1975-07-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 22, 1975</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1975-07-22/boxscores_1975-07-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 13, 1975</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1975-07-13/boxscores_1975-07-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 12, 1975</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1975-07-12/boxscores_1975-07-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 11, 1975 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1975-07-11/boxscores_1975-07-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 11, 1975 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1975-07-11/boxscores_1975-07-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 21, 1975</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;11</td><td><a class="bx" href="../../archive/1975-05-21/boxscores_1975-05-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 20, 1975</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1975-05-20/boxscores_1975-05-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 11, 1975</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1975-05-11/boxscores_1975-05-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 10, 1975</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1975-05-10/boxscores_1975-05-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 9, 1975</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1975-05-09/boxscores_1975-05-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1974 &bull; 3-9</th></tr>
+    <tr><td class="d">Aug 18, 1974</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1974-08-18/boxscores_1974-08-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 17, 1974</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1974-08-17/boxscores_1974-08-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 16, 1974</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1974-08-16/boxscores_1974-08-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 11, 1974</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;10</td><td><a class="bx" href="../../archive/1974-08-11/boxscores_1974-08-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 10, 1974</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1974-08-10/boxscores_1974-08-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 9, 1974</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1974-08-09/boxscores_1974-08-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 6, 1974</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1974-06-06/boxscores_1974-06-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 4, 1974</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1974-06-04/boxscores_1974-06-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 3, 1974</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1974-06-03/boxscores_1974-06-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 29, 1974</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1974-05-29/boxscores_1974-05-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 28, 1974</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1974-05-28/boxscores_1974-05-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 27, 1974</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1974-05-27/boxscores_1974-05-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1973 &bull; 4-8</th></tr>
+    <tr><td class="d">Aug 20, 1973</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1973-08-20/boxscores_1973-08-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 19, 1973</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1973-08-19/boxscores_1973-08-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 18, 1973</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>12&ndash;1</td><td><a class="bx" href="../../archive/1973-08-18/boxscores_1973-08-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 17, 1973</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1973-08-17/boxscores_1973-08-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 15, 1973</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1973-07-15/boxscores_1973-07-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 14, 1973</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1973-07-14/boxscores_1973-07-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 13, 1973 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1973-07-13/boxscores_1973-07-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 13, 1973 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1973-07-13/boxscores_1973-07-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 5, 1973</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1973-06-05/boxscores_1973-06-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 4, 1973</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1973-06-04/boxscores_1973-06-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 3, 1973</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1973-05-03/boxscores_1973-05-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 2, 1973</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1973-05-02/boxscores_1973-05-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1972 &bull; 4-8</th></tr>
+    <tr><td class="d">Aug 30, 1972</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1972-08-30/boxscores_1972-08-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 29, 1972</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1972-08-29/boxscores_1972-08-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 28, 1972</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1972-08-28/boxscores_1972-08-28.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 20, 1972</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1972-08-20/boxscores_1972-08-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 19, 1972</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1972-08-19/boxscores_1972-08-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 18, 1972</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1972-08-18/boxscores_1972-08-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 18, 1972</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1972-06-18/boxscores_1972-06-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 17, 1972</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1972-06-17/boxscores_1972-06-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 16, 1972</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1972-06-16/boxscores_1972-06-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 8, 1972</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1972-06-08/boxscores_1972-06-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 7, 1972</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1972-06-07/boxscores_1972-06-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 6, 1972</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1972-06-06/boxscores_1972-06-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1971 &bull; 4-8</th></tr>
+    <tr><td class="d">Aug 4, 1971</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1971-08-04/boxscores_1971-08-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 3, 1971 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1971-08-03/boxscores_1971-08-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 3, 1971 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1971-08-03/boxscores_1971-08-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 2, 1971</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1971-08-02/boxscores_1971-08-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 11, 1971 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1971-07-11/boxscores_1971-07-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 11, 1971 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1971-07-11/boxscores_1971-07-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 10, 1971</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1971-07-10/boxscores_1971-07-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 9, 1971</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1971-07-09/boxscores_1971-07-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 21, 1971</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1971-04-21/boxscores_1971-04-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 20, 1971</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1971-04-20/boxscores_1971-04-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 11, 1971</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1971-04-11/boxscores_1971-04-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 10, 1971</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1971-04-10/boxscores_1971-04-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1970 &bull; 4-8</th></tr>
+    <tr><td class="d">Aug 23, 1970 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1970-08-23/boxscores_1970-08-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 23, 1970 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1970-08-23/boxscores_1970-08-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 22, 1970</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1970-08-22/boxscores_1970-08-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 21, 1970</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1970-08-21/boxscores_1970-08-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 13, 1970</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1970-08-13/boxscores_1970-08-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 12, 1970</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1970-08-12/boxscores_1970-08-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 11, 1970</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1970-08-11/boxscores_1970-08-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 17, 1970</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1970-06-17/boxscores_1970-06-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 16, 1970</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../archive/1970-06-16/boxscores_1970-06-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 7, 1970</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;10</td><td><a class="bx" href="../../archive/1970-06-07/boxscores_1970-06-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 6, 1970</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1970-06-06/boxscores_1970-06-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 5, 1970</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1970-06-05/boxscores_1970-06-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1969 &bull; 6-6</th></tr>
+    <tr><td class="d">Aug 6, 1969</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1969-08-06/boxscores_1969-08-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 5, 1969 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>10&ndash;1</td><td><a class="bx" href="../../archive/1969-08-05/boxscores_1969-08-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 5, 1969 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1969-08-05/boxscores_1969-08-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 4, 1969</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1969-08-04/boxscores_1969-08-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 27, 1969</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1969-07-27/boxscores_1969-07-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 26, 1969</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1969-07-26/boxscores_1969-07-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 25, 1969</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1969-07-25/boxscores_1969-07-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 24, 1969</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1969-07-24/boxscores_1969-07-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 17, 1969</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>11&ndash;3</td><td><a class="bx" href="../../archive/1969-05-17/boxscores_1969-05-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 16, 1969</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>10&ndash;9</td><td><a class="bx" href="../../archive/1969-05-16/boxscores_1969-05-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 7, 1969</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1969-05-07/boxscores_1969-05-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 6, 1969</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../archive/1969-05-06/boxscores_1969-05-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1968 &bull; 8-10</th></tr>
+    <tr><td class="d">Aug 29, 1968</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1968-08-29/boxscores_1968-08-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 28, 1968 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1968-08-28/boxscores_1968-08-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 28, 1968 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1968-08-28/boxscores_1968-08-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 25, 1968</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1968-08-25/boxscores_1968-08-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 24, 1968</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>7&ndash;10</td><td><a class="bx" href="../../archive/1968-08-24/boxscores_1968-08-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 23, 1968</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1968-08-23/boxscores_1968-08-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 28, 1968</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1968-07-28/boxscores_1968-07-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 27, 1968</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1968-07-27/boxscores_1968-07-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 26, 1968</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1968-07-26/boxscores_1968-07-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 26, 1968</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1968-06-26/boxscores_1968-06-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 25, 1968</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1968-06-25/boxscores_1968-06-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 24, 1968</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1968-06-24/boxscores_1968-06-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 16, 1968</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1968-05-16/boxscores_1968-05-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 15, 1968</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1968-05-15/boxscores_1968-05-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 14, 1968</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1968-05-14/boxscores_1968-05-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 28, 1968</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1968-04-28/boxscores_1968-04-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 27, 1968</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1968-04-27/boxscores_1968-04-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 26, 1968</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1968-04-26/boxscores_1968-04-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1967 &bull; 6-12</th></tr>
+    <tr><td class="d">Sep 10, 1967</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1967-09-10/boxscores_1967-09-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 1967</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1967-09-09/boxscores_1967-09-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 8, 1967 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1967-09-08/boxscores_1967-09-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 8, 1967 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1967-09-08/boxscores_1967-09-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 4, 1967</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1967-09-04/boxscores_1967-09-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 15, 1967</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1967-07-15/boxscores_1967-07-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 14, 1967</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1967-07-14/boxscores_1967-07-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 13, 1967 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1967-07-13/boxscores_1967-07-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 13, 1967 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1967-07-13/boxscores_1967-07-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 14, 1967</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1967-06-14/boxscores_1967-06-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 13, 1967 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1967-06-13/boxscores_1967-06-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 13, 1967 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../archive/1967-06-13/boxscores_1967-06-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 10, 1967</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1967-05-10/boxscores_1967-05-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 9, 1967</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1967-05-09/boxscores_1967-05-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 30, 1967 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1967-04-30/boxscores_1967-04-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 30, 1967 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1967-04-30/boxscores_1967-04-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 29, 1967</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/1967-04-29/boxscores_1967-04-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 28, 1967</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1967-04-28/boxscores_1967-04-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1966 &bull; 7-10</th></tr>
+    <tr><td class="d">Sep 25, 1966</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1966-09-25/boxscores_1966-09-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 24, 1966</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1966-09-24/boxscores_1966-09-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 23, 1966</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/1966-09-23/boxscores_1966-09-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 6, 1966</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1966-09-06/boxscores_1966-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 5, 1966 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1966-09-05/boxscores_1966-09-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 5, 1966 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1966-09-05/boxscores_1966-09-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 19, 1966 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1966-06-19/boxscores_1966-06-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 19, 1966 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1966-06-19/boxscores_1966-06-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 18, 1966</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1966-06-18/boxscores_1966-06-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 17, 1966 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1966-06-17/boxscores_1966-06-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 17, 1966 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1966-06-17/boxscores_1966-06-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 12, 1966</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1966-06-12/boxscores_1966-06-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 11, 1966 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1966-06-11/boxscores_1966-06-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 11, 1966 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1966-06-11/boxscores_1966-06-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 10, 1966</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1966-06-10/boxscores_1966-06-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 18, 1966</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1966-05-18/boxscores_1966-05-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 17, 1966</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../archive/1966-05-17/boxscores_1966-05-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1965 &bull; 7-11</th></tr>
+    <tr><td class="d">Sep 16, 1965</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1965-09-16/boxscores_1965-09-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 15, 1965</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1965-09-15/boxscores_1965-09-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 14, 1965</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>6&ndash;13</td><td><a class="bx" href="../../archive/1965-09-14/boxscores_1965-09-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 9, 1965</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1965-09-09/boxscores_1965-09-09.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 8, 1965</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;11</td><td><a class="bx" href="../../archive/1965-09-08/boxscores_1965-09-08.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 1, 1965</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1965-07-01/boxscores_1965-07-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 30, 1965</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1965-06-30/boxscores_1965-06-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 16, 1965</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1965-06-16/boxscores_1965-06-16.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 15, 1965</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1965-06-15/boxscores_1965-06-15.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 14, 1965</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1965-06-14/boxscores_1965-06-14.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 16, 1965 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../archive/1965-05-16/boxscores_1965-05-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 16, 1965 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1965-05-16/boxscores_1965-05-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 15, 1965</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>7&ndash;12</td><td><a class="bx" href="../../archive/1965-05-15/boxscores_1965-05-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 14, 1965</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1965-05-14/boxscores_1965-05-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 2, 1965 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../archive/1965-05-02/boxscores_1965-05-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 2, 1965 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;9</td><td><a class="bx" href="../../archive/1965-05-02/boxscores_1965-05-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 1, 1965</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1965-05-01/boxscores_1965-05-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 30, 1965</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1965-04-30/boxscores_1965-04-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">1964 &bull; 7-11</th></tr>
+    <tr><td class="d">Sep 27, 1964 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1964-09-27/boxscores_1964-09-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 27, 1964 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1964-09-27/boxscores_1964-09-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 26, 1964</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1964-09-26/boxscores_1964-09-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 25, 1964 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1964-09-25/boxscores_1964-09-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 25, 1964 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1964-09-25/boxscores_1964-09-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 26, 1964</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1964-08-26/boxscores_1964-08-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 25, 1964</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1964-08-25/boxscores_1964-08-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 23, 1964</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1964-07-23/boxscores_1964-07-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 22, 1964</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1964-07-22/boxscores_1964-07-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 21, 1964</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1964-07-21/boxscores_1964-07-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 12, 1964 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1964-07-12/boxscores_1964-07-12.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 12, 1964 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1964-07-12/boxscores_1964-07-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 7, 1964</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1964-05-07/boxscores_1964-05-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 6, 1964</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>4&ndash;12</td><td><a class="bx" href="../../archive/1964-05-06/boxscores_1964-05-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 3, 1964 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1964-05-03/boxscores_1964-05-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 3, 1964 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1964-05-03/boxscores_1964-05-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 2, 1964</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1964-05-02/boxscores_1964-05-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 1, 1964</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1964-05-01/boxscores_1964-05-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">1963 &bull; 8-10</th></tr>
+    <tr><td class="d">Sep 8, 1963</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1963-09-08/boxscores_1963-09-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 7, 1963</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1963-09-07/boxscores_1963-09-07.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 6, 1963</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1963-09-06/boxscores_1963-09-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 3, 1963</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1963-09-03/boxscores_1963-09-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 2, 1963 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1963-09-02/boxscores_1963-09-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 2, 1963 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1963-09-02/boxscores_1963-09-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 16, 1963 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;10</td><td><a class="bx" href="../../archive/1963-06-16/boxscores_1963-06-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 16, 1963 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>5&ndash;11</td><td><a class="bx" href="../../archive/1963-06-16/boxscores_1963-06-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 15, 1963</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1963-06-15/boxscores_1963-06-15.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 14, 1963</td><td><span class="opp">at Reds</span></td><td class="result-W">W</td><td>10&ndash;3</td><td><a class="bx" href="../../archive/1963-06-14/boxscores_1963-06-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 11, 1963</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1963-06-11/boxscores_1963-06-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 10, 1963</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1963-06-10/boxscores_1963-06-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 12, 1963 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>13&ndash;12</td><td><a class="bx" href="../../archive/1963-05-12/boxscores_1963-05-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 12, 1963 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1963-05-12/boxscores_1963-05-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 11, 1963</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1963-05-11/boxscores_1963-05-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 10, 1963</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1963-05-10/boxscores_1963-05-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 17, 1963</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1963-04-17/boxscores_1963-04-17.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 16, 1963</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1963-04-16/boxscores_1963-04-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1962 &bull; 5-13</th></tr>
+    <tr><td class="d">Sep 16, 1962</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1962-09-16/boxscores_1962-09-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 15, 1962</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../archive/1962-09-15/boxscores_1962-09-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 14, 1962</td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>10&ndash;9</td><td><a class="bx" href="../../archive/1962-09-14/boxscores_1962-09-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 12, 1962</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1962-08-12/boxscores_1962-08-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 11, 1962</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1962-08-11/boxscores_1962-08-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 10, 1962</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1962-08-10/boxscores_1962-08-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 5, 1962 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1962-08-05/boxscores_1962-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 5, 1962 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1962-08-05/boxscores_1962-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1962 <span class="gm">Game 2</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1962-08-04/boxscores_1962-08-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 4, 1962 <span class="gm">Game 1</span></td><td><span class="opp">vs Reds</span></td><td class="result-W">W</td><td>9&ndash;1</td><td><a class="bx" href="../../archive/1962-08-04/boxscores_1962-08-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 3, 1962</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../archive/1962-08-03/boxscores_1962-08-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 22, 1962 <span class="gm">Game 2</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1962-07-22/boxscores_1962-07-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 22, 1962 <span class="gm">Game 1</span></td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>4&ndash;11</td><td><a class="bx" href="../../archive/1962-07-22/boxscores_1962-07-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 21, 1962</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1962-07-21/boxscores_1962-07-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 20, 1962</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1962-07-20/boxscores_1962-07-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 1, 1962</td><td><span class="opp">vs Reds</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1962-05-01/boxscores_1962-05-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1962</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1962-04-25/boxscores_1962-04-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 24, 1962</td><td><span class="opp">at Reds</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1962-04-24/boxscores_1962-04-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+  </table>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>
