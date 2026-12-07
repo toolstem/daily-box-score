@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>September 1904 &mdash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Archive</div>
+  <div class="nameplate">
+    <h1><a href="../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../index.html">&larr; All months</a></div>
+  <h2 class="section">September 1904</h2>
+
+  <div class="filterrow">
+    <label for="teamFilter">Show games for:</label>
+    <select id="teamFilter">
+      <option value="">All teams</option>
+      <option value="BOS">Boston Americans (BOS)</option>
+      <option value="BSN">Boston Beaneaters (BSN)</option>
+      <option value="BRO">Brooklyn Superbas (BRO)</option>
+      <option value="CHC">Chicago Cubs (CHC)</option>
+      <option value="CWS">Chicago White Sox (CWS)</option>
+      <option value="CIN">Cincinnati Reds (CIN)</option>
+      <option value="CLE">Cleveland Naps (CLE)</option>
+      <option value="DET">Detroit Tigers (DET)</option>
+      <option value="NYG">New York Giants (NYG)</option>
+      <option value="NYH">New York Highlanders (NYH)</option>
+      <option value="PHA">Philadelphia Athletics (PHA)</option>
+      <option value="PHI">Philadelphia Phillies (PHI)</option>
+      <option value="PIT">Pittsburgh Pirates (PIT)</option>
+      <option value="SLB">St. Louis Browns (SLB)</option>
+      <option value="STL">St. Louis Cardinals (STL)</option>
+      <option value="WSH">Washington Senators (WSH)</option>
+    </select>
+  </div>
+
+  <table class="archive" id="editions">
+    <tr><th>Date</th><th>Games</th><th>Teams</th><th>Edition</th></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CLE,CWS,DET,NYG,NYH,PHA,PIT,SLB,STL,WSH"><td>Friday, September 30, 1904</td><td>10</td><td class="teams">BOS BRO BSN CHC CLE CWS DET NYG NYH PHA PIT SLB STL WSH</td><td><a href="1904-09-30/boxscores_1904-09-30.pdf">PDF (24 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PHI,SLB,STL,WSH"><td>Thursday, September 29, 1904</td><td>9</td><td class="teams">BOS BRO CHC CIN CLE CWS DET NYG NYH PHA PHI SLB STL WSH</td><td><a href="1904-09-29/boxscores_1904-09-29.pdf">PDF (19 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,STL,WSH"><td>Wednesday, September 28, 1904</td><td>10</td><td class="teams">BOS BRO BSN CHC CIN CLE CWS DET NYG NYH PHA PHI PIT SLB STL WSH</td><td><a href="1904-09-28/boxscores_1904-09-28.pdf">PDF (23 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,STL,WSH"><td>Tuesday, September 27, 1904</td><td>9</td><td class="teams">BOS BRO BSN CHC CIN CLE CWS DET NYG NYH PHA PHI PIT SLB STL WSH</td><td><a href="1904-09-27/boxscores_1904-09-27.pdf">PDF (21 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PIT,SLB,WSH"><td>Monday, September 26, 1904</td><td>11</td><td class="teams">BOS BRO BSN CHC CIN CLE CWS DET NYG NYH PHA PIT SLB WSH</td><td><a href="1904-09-26/boxscores_1904-09-26.pdf">PDF (24 KB)</a></td></tr>
+    <tr data-teams="CWS,PHA,SLB,WSH"><td>Sunday, September 25, 1904</td><td>3</td><td class="teams">CWS PHA SLB WSH</td><td><a href="1904-09-25/boxscores_1904-09-25.pdf">PDF (8 KB)</a></td></tr>
+    <tr data-teams="BRO,BSN,CHC,CIN,CWS,NYG,PHA,PHI,PIT,STL"><td>Saturday, September 24, 1904</td><td>8</td><td class="teams">BRO BSN CHC CIN CWS NYG PHA PHI PIT STL</td><td><a href="1904-09-24/boxscores_1904-09-24.pdf">PDF (18 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,DET,NYG,NYH,PHI,PIT,STL"><td>Friday, September 23, 1904</td><td>6</td><td class="teams">BOS BRO BSN CHC CIN CLE DET NYG NYH PHI PIT STL</td><td><a href="1904-09-23/boxscores_1904-09-23.pdf">PDF (14 KB)</a></td></tr>
+    <tr data-teams="BRO,BSN,CHC,CIN,NYG,PHI,PIT,STL"><td>Thursday, September 22, 1904</td><td>8</td><td class="teams">BRO BSN CHC CIN NYG PHI PIT STL</td><td><a href="1904-09-22/boxscores_1904-09-22.pdf">PDF (18 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,STL,WSH"><td>Wednesday, September 21, 1904</td><td>12</td><td class="teams">BOS BRO BSN CHC CIN CLE CWS DET NYG NYH PHA PHI PIT SLB STL WSH</td><td><a href="1904-09-21/boxscores_1904-09-21.pdf">PDF (27 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CLE,NYH,PHA,PIT,SLB,STL,WSH"><td>Tuesday, September 20, 1904</td><td>8</td><td class="teams">BOS BRO BSN CLE NYH PHA PIT SLB STL WSH</td><td><a href="1904-09-20/boxscores_1904-09-20.pdf">PDF (18 KB)</a></td></tr>
+    <tr data-teams="BOS,BSN,CLE,CWS,DET,NYH,PHA,PHI,SLB,WSH"><td>Monday, September 19, 1904</td><td>6</td><td class="teams">BOS BSN CLE CWS DET NYH PHA PHI SLB WSH</td><td><a href="1904-09-19/boxscores_1904-09-19.pdf">PDF (14 KB)</a></td></tr>
+    <tr data-teams="CHC,CIN,CWS,DET"><td>Sunday, September 18, 1904</td><td>2</td><td class="teams">CHC CIN CWS DET</td><td><a href="1904-09-18/boxscores_1904-09-18.pdf">PDF (7 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,STL,WSH"><td>Saturday, September 17, 1904</td><td>12</td><td class="teams">BOS BRO BSN CHC CIN CLE CWS DET NYG NYH PHA PHI PIT SLB STL WSH</td><td><a href="1904-09-17/boxscores_1904-09-17.pdf">PDF (26 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PIT,SLB,STL,WSH"><td>Friday, September 16, 1904</td><td>10</td><td class="teams">BOS BRO CHC CIN CLE CWS DET NYG NYH PHA PIT SLB STL WSH</td><td><a href="1904-09-16/boxscores_1904-09-16.pdf">PDF (23 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,DET,NYG,NYH,PHA,PHI,WSH"><td>Thursday, September 15, 1904</td><td>9</td><td class="teams">BOS BRO BSN CHC CIN CLE DET NYG NYH PHA PHI WSH</td><td><a href="1904-09-15/boxscores_1904-09-15.pdf">PDF (21 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,CLE,CWS,DET,NYH,PHI,SLB"><td>Wednesday, September 14, 1904</td><td>7</td><td class="teams">BOS BRO CLE CWS DET NYH PHI SLB</td><td><a href="1904-09-14/boxscores_1904-09-14.pdf">PDF (17 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CIN,NYG,PHA,PHI,PIT"><td>Tuesday, September 13, 1904</td><td>6</td><td class="teams">BOS BRO BSN CIN NYG PHA PHI PIT</td><td><a href="1904-09-13/boxscores_1904-09-13.pdf">PDF (13 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,WSH"><td>Monday, September 12, 1904</td><td>9</td><td class="teams">BOS BRO BSN CHC CLE CWS DET NYG NYH PHA PHI PIT SLB WSH</td><td><a href="1904-09-12/boxscores_1904-09-12.pdf">PDF (21 KB)</a></td></tr>
+    <tr data-teams="CHC,CIN,DET,PIT,SLB,STL"><td>Sunday, September 11, 1904</td><td>5</td><td class="teams">CHC CIN DET PIT SLB STL</td><td><a href="1904-09-11/boxscores_1904-09-11.pdf">PDF (13 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,STL,WSH"><td>Saturday, September 10, 1904</td><td>14</td><td class="teams">BOS BRO BSN CHC CIN CLE CWS DET NYG NYH PHA PHI PIT SLB STL WSH</td><td><a href="1904-09-10/boxscores_1904-09-10.pdf">PDF (30 KB)</a></td></tr>
+    <tr data-teams="BOS,CHC,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,WSH"><td>Friday, September 9, 1904</td><td>10</td><td class="teams">BOS CHC CLE CWS DET NYG NYH PHA PHI PIT SLB WSH</td><td><a href="1904-09-09/boxscores_1904-09-09.pdf">PDF (20 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CIN,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,WSH"><td>Thursday, September 8, 1904</td><td>13</td><td class="teams">BOS BRO BSN CIN CLE CWS DET NYG NYH PHA PHI PIT SLB WSH</td><td><a href="1904-09-08/boxscores_1904-09-08.pdf">PDF (28 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,STL,WSH"><td>Wednesday, September 7, 1904</td><td>11</td><td class="teams">BOS BRO BSN CHC CIN CLE CWS DET NYG NYH PHA PHI PIT SLB STL WSH</td><td><a href="1904-09-07/boxscores_1904-09-07.pdf">PDF (24 KB)</a></td></tr>
+    <tr data-teams="BOS,BSN,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PIT,SLB,STL,WSH"><td>Tuesday, September 6, 1904</td><td>10</td><td class="teams">BOS BSN CHC CIN CLE CWS DET NYG NYH PHA PIT SLB STL WSH</td><td><a href="1904-09-06/boxscores_1904-09-06.pdf">PDF (23 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CIN,CLE,CWS,DET,NYG,NYH,PHA,PHI,PIT,SLB,STL,WSH"><td>Monday, September 5, 1904</td><td>16</td><td class="teams">BOS BRO BSN CHC CIN CLE CWS DET NYG NYH PHA PHI PIT SLB STL WSH</td><td><a href="1904-09-05/boxscores_1904-09-05.pdf">PDF (33 KB)</a></td></tr>
+    <tr data-teams="CHC,CIN,PIT,STL"><td>Sunday, September 4, 1904</td><td>2</td><td class="teams">CHC CIN PIT STL</td><td><a href="1904-09-04/boxscores_1904-09-04.pdf">PDF (7 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,BSN,CHC,CLE,CWS,DET,NYG,NYH,PHA,PHI,SLB,STL,WSH"><td>Saturday, September 3, 1904</td><td>9</td><td class="teams">BOS BRO BSN CHC CLE CWS DET NYG NYH PHA PHI SLB STL WSH</td><td><a href="1904-09-03/boxscores_1904-09-03.pdf">PDF (20 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,CHC,CLE,CWS,DET,NYH,PIT,STL,WSH"><td>Friday, September 2, 1904</td><td>5</td><td class="teams">BOS BRO CHC CLE CWS DET NYH PIT STL WSH</td><td><a href="1904-09-02/boxscores_1904-09-02.pdf">PDF (13 KB)</a></td></tr>
+    <tr data-teams="BOS,BRO,CHC,CLE,CWS,DET,NYH,PHA,PHI,SLB,STL,WSH"><td>Thursday, September 1, 1904</td><td>7</td><td class="teams">BOS BRO CHC CLE CWS DET NYH PHA PHI SLB STL WSH</td><td><a href="1904-09-01/boxscores_1904-09-01.pdf">PDF (16 KB)</a></td></tr>
+  </table>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+<script>
+document.getElementById('teamFilter').addEventListener('change', function() {
+  var t = this.value;
+  document.querySelectorAll('#editions tr[data-teams]').forEach(function(tr) {
+    var teams = tr.getAttribute('data-teams').split(',');
+    tr.style.display = (!t || teams.indexOf(t) !== -1) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

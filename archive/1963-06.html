@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>June 1963 &mdash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Archive</div>
+  <div class="nameplate">
+    <h1><a href="../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../index.html">&larr; All months</a></div>
+  <h2 class="section">June 1963</h2>
+
+  <div class="filterrow">
+    <label for="teamFilter">Show games for:</label>
+    <select id="teamFilter">
+      <option value="">All teams</option>
+      <option value="BAL">Baltimore Orioles (BAL)</option>
+      <option value="BOS">Boston Red Sox (BOS)</option>
+      <option value="CHC">Chicago Cubs (CHC)</option>
+      <option value="CWS">Chicago White Sox (CWS)</option>
+      <option value="CIN">Cincinnati Reds (CIN)</option>
+      <option value="CLE">Cleveland Indians (CLE)</option>
+      <option value="DET">Detroit Tigers (DET)</option>
+      <option value="HOU">Houston Colt .45&#x27;s (HOU)</option>
+      <option value="KCA">Kansas City Athletics (KCA)</option>
+      <option value="LAA">Los Angeles Angels (LAA)</option>
+      <option value="LAD">Los Angeles Dodgers (LAD)</option>
+      <option value="MLN">Milwaukee Braves (MLN)</option>
+      <option value="MIN">Minnesota Twins (MIN)</option>
+      <option value="NYM">New York Mets (NYM)</option>
+      <option value="NYY">New York Yankees (NYY)</option>
+      <option value="PHI">Philadelphia Phillies (PHI)</option>
+      <option value="PIT">Pittsburgh Pirates (PIT)</option>
+      <option value="SF">San Francisco Giants (SF)</option>
+      <option value="STL">St. Louis Cardinals (STL)</option>
+      <option value="WSA">Washington Senators (WSA)</option>
+    </select>
+  </div>
+
+  <table class="archive" id="editions">
+    <tr><th>Date</th><th>Games</th><th>Teams</th><th>Edition</th></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Sunday, June 30, 1963</td><td>13</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-30/boxscores_1963-06-30.pdf">PDF (42 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MLN,NYM,NYY,PIT,SF,STL"><td>Saturday, June 29, 1963</td><td>8</td><td class="teams">BAL BOS CIN CLE CWS DET HOU KCA LAA LAD MLN NYM NYY PIT SF STL</td><td><a href="1963-06-29/boxscores_1963-06-29.pdf">PDF (27 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Friday, June 28, 1963</td><td>12</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-28/boxscores_1963-06-28.pdf">PDF (39 KB)</a></td></tr>
+    <tr data-teams="BOS,CLE,CWS,DET,KCA,MIN,NYY,PHI,PIT,WSA"><td>Thursday, June 27, 1963</td><td>5</td><td class="teams">BOS CLE CWS DET KCA MIN NYY PHI PIT WSA</td><td><a href="1963-06-27/boxscores_1963-06-27.pdf">PDF (19 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL"><td>Wednesday, June 26, 1963</td><td>10</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU LAA LAD MIN MLN NYM NYY PHI PIT SF STL</td><td><a href="1963-06-26/boxscores_1963-06-26.pdf">PDF (36 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Tuesday, June 25, 1963</td><td>11</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-25/boxscores_1963-06-25.pdf">PDF (34 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYY,SF,STL,WSA"><td>Monday, June 24, 1963</td><td>8</td><td class="teams">BAL BOS CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYY SF STL WSA</td><td><a href="1963-06-24/boxscores_1963-06-24.pdf">PDF (27 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Sunday, June 23, 1963</td><td>13</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-23/boxscores_1963-06-23.pdf">PDF (42 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Saturday, June 22, 1963</td><td>11</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-22/boxscores_1963-06-22.pdf">PDF (34 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Friday, June 21, 1963</td><td>11</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-21/boxscores_1963-06-21.pdf">PDF (36 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,MIN,MLN,NYY,PHI,PIT,WSA"><td>Thursday, June 20, 1963</td><td>7</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU MIN MLN NYY PHI PIT WSA</td><td><a href="1963-06-20/boxscores_1963-06-20.pdf">PDF (25 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Wednesday, June 19, 1963</td><td>12</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-19/boxscores_1963-06-19.pdf">PDF (41 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Tuesday, June 18, 1963</td><td>10</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-18/boxscores_1963-06-18.pdf">PDF (32 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CIN,CLE,LAD,MLN,NYM,PHI,PIT,SF,STL,WSA"><td>Monday, June 17, 1963</td><td>6</td><td class="teams">BAL BOS CIN CLE LAD MLN NYM PHI PIT SF STL WSA</td><td><a href="1963-06-17/boxscores_1963-06-17.pdf">PDF (19 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Sunday, June 16, 1963</td><td>20</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-16/boxscores_1963-06-16.pdf">PDF (64 KB)</a></td></tr>
+    <tr data-teams="CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,SF,WSA"><td>Saturday, June 15, 1963</td><td>8</td><td class="teams">CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI SF WSA</td><td><a href="1963-06-15/boxscores_1963-06-15.pdf">PDF (26 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Friday, June 14, 1963</td><td>11</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-14/boxscores_1963-06-14.pdf">PDF (34 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,DET,HOU,KCA,LAD,MIN,NYY,PHI,PIT,SF,STL,WSA"><td>Thursday, June 13, 1963</td><td>8</td><td class="teams">BAL BOS CHC CIN CLE DET HOU KCA LAD MIN NYY PHI PIT SF STL WSA</td><td><a href="1963-06-13/boxscores_1963-06-13.pdf">PDF (25 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Wednesday, June 12, 1963</td><td>12</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-12/boxscores_1963-06-12.pdf">PDF (35 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,PHI,PIT,SF,STL"><td>Tuesday, June 11, 1963</td><td>9</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM PHI PIT SF STL</td><td><a href="1963-06-11/boxscores_1963-06-11.pdf">PDF (33 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,DET,HOU,KCA,LAA,LAD,MLN,NYM,NYY,PHI,SF,WSA"><td>Monday, June 10, 1963</td><td>9</td><td class="teams">BAL BOS CHC CIN CLE DET HOU KCA LAA LAD MLN NYM NYY PHI SF WSA</td><td><a href="1963-06-10/boxscores_1963-06-10.pdf">PDF (28 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Sunday, June 9, 1963</td><td>13</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-09/boxscores_1963-06-09.pdf">PDF (45 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Saturday, June 8, 1963</td><td>10</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-08/boxscores_1963-06-08.pdf">PDF (33 KB)</a></td></tr>
+    <tr data-teams="CHC,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PIT,SF,STL,WSA"><td>Friday, June 7, 1963</td><td>8</td><td class="teams">CHC CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PIT SF STL WSA</td><td><a href="1963-06-07/boxscores_1963-06-07.pdf">PDF (26 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,NYY,PHI,PIT,SF,STL,WSA"><td>Thursday, June 6, 1963</td><td>6</td><td class="teams">BAL BOS CHC CIN NYY PHI PIT SF STL WSA</td><td><a href="1963-06-06/boxscores_1963-06-06.pdf">PDF (24 KB)</a></td></tr>
+    <tr data-teams="BAL,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL"><td>Wednesday, June 5, 1963</td><td>12</td><td class="teams">BAL CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL</td><td><a href="1963-06-05/boxscores_1963-06-05.pdf">PDF (42 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,SF,WSA"><td>Tuesday, June 4, 1963</td><td>8</td><td class="teams">BAL BOS CHC CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY SF WSA</td><td><a href="1963-06-04/boxscores_1963-06-04.pdf">PDF (25 KB)</a></td></tr>
+    <tr data-teams="CWS,HOU,KCA,LAA,LAD,MIN"><td>Monday, June 3, 1963</td><td>3</td><td class="teams">CWS HOU KCA LAA LAD MIN</td><td><a href="1963-06-03/boxscores_1963-06-03.pdf">PDF (10 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Sunday, June 2, 1963</td><td>14</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-02/boxscores_1963-06-02.pdf">PDF (46 KB)</a></td></tr>
+    <tr data-teams="BAL,BOS,CHC,CIN,CLE,CWS,DET,HOU,KCA,LAA,LAD,MIN,MLN,NYM,NYY,PHI,PIT,SF,STL,WSA"><td>Saturday, June 1, 1963</td><td>10</td><td class="teams">BAL BOS CHC CIN CLE CWS DET HOU KCA LAA LAD MIN MLN NYM NYY PHI PIT SF STL WSA</td><td><a href="1963-06-01/boxscores_1963-06-01.pdf">PDF (30 KB)</a></td></tr>
+  </table>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+<script>
+document.getElementById('teamFilter').addEventListener('change', function() {
+  var t = this.value;
+  document.querySelectorAll('#editions tr[data-teams]').forEach(function(tr) {
+    var teams = tr.getAttribute('data-teams').split(',');
+    tr.style.display = (!t || teams.indexOf(t) !== -1) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
