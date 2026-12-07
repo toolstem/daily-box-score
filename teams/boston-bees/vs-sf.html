@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boston Bees vs San Francisco Giants 1936&ndash;1940 &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../boston-bees.html">&larr; Boston Bees</a> &bull; <a href="opponents.html">All opponents</a></div>
+  <h2 class="section">Boston Bees vs San Francisco Giants</h2>
+  <p class="teampagesub">All games: 44-63 &bull; 107 games</p>
+  <p class="sub2"><span class="span">played as New York Giants</span></p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">1940 &bull; 7-15</th></tr>
+    <tr><td class="d">Sep 29, 1940</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>0&ndash;14</td><td><a class="bx" href="../../archive/1940-09-29/boxscores_1940-09-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 28, 1940</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>1&ndash;11</td><td><a class="bx" href="../../archive/1940-09-28/boxscores_1940-09-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 22, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1940-09-22/boxscores_1940-09-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 22, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1940-09-22/boxscores_1940-09-22.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 21, 1940</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1940-09-21/boxscores_1940-09-21.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 5, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1940-09-05/boxscores_1940-09-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 5, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1940-09-05/boxscores_1940-09-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 4, 1940</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1940-09-04/boxscores_1940-09-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 15, 1940</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>12&ndash;1</td><td><a class="bx" href="../../archive/1940-08-15/boxscores_1940-08-15.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 14, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../archive/1940-08-14/boxscores_1940-08-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 14, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1940-08-14/boxscores_1940-08-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 13, 1940</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1940-08-13/boxscores_1940-08-13.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 2, 1940</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1940-07-02/boxscores_1940-07-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 1, 1940</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1940-07-01/boxscores_1940-07-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 27, 1940</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1940-05-27/boxscores_1940-05-27.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 26, 1940</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../archive/1940-05-26/boxscores_1940-05-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 24, 1940</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1940-05-24/boxscores_1940-05-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 13, 1940</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>5&ndash;11</td><td><a class="bx" href="../../archive/1940-05-13/boxscores_1940-05-13.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 12, 1940</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1940-05-12/boxscores_1940-05-12.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 11, 1940</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>2&ndash;10</td><td><a class="bx" href="../../archive/1940-05-11/boxscores_1940-05-11.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 26, 1940</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1940-04-26/boxscores_1940-04-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 25, 1940</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>1&ndash;9</td><td><a class="bx" href="../../archive/1940-04-25/boxscores_1940-04-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">1939 &bull; 10-11</th></tr>
+    <tr><td class="d">Oct 1, 1939</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1939-10-01/boxscores_1939-10-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 30, 1939</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1939-09-30/boxscores_1939-09-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 25, 1939</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1939-09-25/boxscores_1939-09-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 24, 1939 <span class="gm">Game 2</span></td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1939-09-24/boxscores_1939-09-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 24, 1939 <span class="gm">Game 1</span></td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1939-09-24/boxscores_1939-09-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 23, 1939</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1939-09-23/boxscores_1939-09-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 7, 1939</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1939-09-07/boxscores_1939-09-07.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 6, 1939</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>4&ndash;10</td><td><a class="bx" href="../../archive/1939-09-06/boxscores_1939-09-06.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 10, 1939</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1939-08-10/boxscores_1939-08-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 9, 1939 <span class="gm">Game 2</span></td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1939-08-09/boxscores_1939-08-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 9, 1939 <span class="gm">Game 1</span></td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1939-08-09/boxscores_1939-08-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 5, 1939</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>7&ndash;11</td><td><a class="bx" href="../../archive/1939-07-05/boxscores_1939-07-05.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 4, 1939 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1939-07-04/boxscores_1939-07-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 4, 1939 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1939-07-04/boxscores_1939-07-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 29, 1939</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1939-06-29/boxscores_1939-06-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 1, 1939</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1939-05-01/boxscores_1939-05-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 30, 1939</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1939-04-30/boxscores_1939-04-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 29, 1939</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../archive/1939-04-29/boxscores_1939-04-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 23, 1939</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1939-04-23/boxscores_1939-04-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 22, 1939</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1939-04-22/boxscores_1939-04-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 21, 1939</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>10&ndash;3</td><td><a class="bx" href="../../archive/1939-04-21/boxscores_1939-04-21.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">1938 &bull; 8-14</th></tr>
+    <tr><td class="d">Oct 2, 1938</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1938-10-02/boxscores_1938-10-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Oct 1, 1938</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>5&ndash;13</td><td><a class="bx" href="../../archive/1938-10-01/boxscores_1938-10-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 25, 1938 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1938-09-25/boxscores_1938-09-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 25, 1938 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1938-09-25/boxscores_1938-09-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 24, 1938 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1938-09-24/boxscores_1938-09-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 24, 1938 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>8&ndash;9</td><td><a class="bx" href="../../archive/1938-09-24/boxscores_1938-09-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 8, 1938</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1938-09-08/boxscores_1938-09-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 7, 1938</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1938-09-07/boxscores_1938-09-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 6, 1938</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1938-09-06/boxscores_1938-09-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 10, 1938</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1938-08-10/boxscores_1938-08-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 9, 1938</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1938-08-09/boxscores_1938-08-09.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 10, 1938</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1938-07-10/boxscores_1938-07-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 9, 1938</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../archive/1938-07-09/boxscores_1938-07-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 8, 1938</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1938-07-08/boxscores_1938-07-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 3, 1938 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1938-07-03/boxscores_1938-07-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 3, 1938 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1938-07-03/boxscores_1938-07-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 30, 1938 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1938-05-30/boxscores_1938-05-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 30, 1938 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../archive/1938-05-30/boxscores_1938-05-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 28, 1938</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1938-04-28/boxscores_1938-04-28.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 21, 1938</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1938-04-21/boxscores_1938-04-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 20, 1938</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1938-04-20/boxscores_1938-04-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 19, 1938</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>1&ndash;13</td><td><a class="bx" href="../../archive/1938-04-19/boxscores_1938-04-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1937 &bull; 10-10</th></tr>
+    <tr><td class="d">Sep 27, 1937 <span class="gm">Game 2</span></td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1937-09-27/boxscores_1937-09-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 27, 1937 <span class="gm">Game 1</span></td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1937-09-27/boxscores_1937-09-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 12, 1937 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1937-09-12/boxscores_1937-09-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 12, 1937 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1937-09-12/boxscores_1937-09-12.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 10, 1937</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1937-09-10/boxscores_1937-09-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 19, 1937</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1937-08-19/boxscores_1937-08-19.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 18, 1937</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>1&ndash;9</td><td><a class="bx" href="../../archive/1937-08-18/boxscores_1937-08-18.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 17, 1937</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1937-08-17/boxscores_1937-08-17.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 12, 1937</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1937-08-12/boxscores_1937-08-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 10, 1937</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/1937-08-10/boxscores_1937-08-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 5, 1937 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1937-07-05/boxscores_1937-07-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 5, 1937 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1937-07-05/boxscores_1937-07-05.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 3, 1937</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1937-07-03/boxscores_1937-07-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 2, 1937</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1937-07-02/boxscores_1937-07-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 3, 1937</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1937-05-03/boxscores_1937-05-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 2, 1937</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1937-05-02/boxscores_1937-05-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 1, 1937</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1937-05-01/boxscores_1937-05-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 25, 1937</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1937-04-25/boxscores_1937-04-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 24, 1937</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1937-04-24/boxscores_1937-04-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 23, 1937</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1937-04-23/boxscores_1937-04-23.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">1936 &bull; 9-13</th></tr>
+    <tr><td class="d">Sep 25, 1936</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1936-09-25/boxscores_1936-09-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 24, 1936 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1936-09-24/boxscores_1936-09-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 24, 1936 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1936-09-24/boxscores_1936-09-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 6, 1936</td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1936-09-06/boxscores_1936-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 5, 1936 <span class="gm">Game 2</span></td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1936-09-05/boxscores_1936-09-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 5, 1936 <span class="gm">Game 1</span></td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1936-09-05/boxscores_1936-09-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 23, 1936 <span class="gm">Game 2</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1936-08-23/boxscores_1936-08-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 23, 1936 <span class="gm">Game 1</span></td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1936-08-23/boxscores_1936-08-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 21, 1936</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1936-08-21/boxscores_1936-08-21.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 5, 1936</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1936-08-05/boxscores_1936-08-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 4, 1936</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1936-08-04/boxscores_1936-08-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 4, 1936 <span class="gm">Game 2</span></td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>11&ndash;3</td><td><a class="bx" href="../../archive/1936-07-04/boxscores_1936-07-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 4, 1936 <span class="gm">Game 1</span></td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1936-07-04/boxscores_1936-07-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 2, 1936</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1936-07-02/boxscores_1936-07-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 1, 1936</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1936-07-01/boxscores_1936-07-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 30, 1936</td><td><span class="opp">vs Giants</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1936-06-30/boxscores_1936-06-30.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 29, 1936</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>0&ndash;15</td><td><a class="bx" href="../../archive/1936-05-29/boxscores_1936-05-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 28, 1936 <span class="gm">Game 2</span></td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1936-05-28/boxscores_1936-05-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 28, 1936 <span class="gm">Game 1</span></td><td><span class="opp">at Giants</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1936-05-28/boxscores_1936-05-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 25, 1936</td><td><span class="opp">at Giants</span></td><td class="result-L">L</td><td>5&ndash;11</td><td><a class="bx" href="../../archive/1936-04-25/boxscores_1936-04-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 19, 1936</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1936-04-19/boxscores_1936-04-19.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 17, 1936</td><td><span class="opp">vs Giants</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1936-04-17/boxscores_1936-04-17.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+  </table>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>
