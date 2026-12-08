@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. Louis Cardinals vs Miami Marlins 1993&ndash;2026 &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../stl.html">&larr; St. Louis Cardinals</a> &bull; <a href="opponents.html">All opponents</a></div>
+  <h2 class="section">St. Louis Cardinals vs Miami Marlins</h2>
+  <p class="teampagesub">All games: 140-96 &bull; 236 games</p>
+  <p class="sub2"><span class="span">played as Florida Marlins, Miami Marlins</span></p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">2026 &bull; 2-4</th></tr>
+    <tr><td class="d">Jun 28, 2026</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2026-06-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 27, 2026</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2026-06-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 26, 2026</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2026-06-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 22, 2026</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 21, 2026</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 20, 2026</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2025 &bull; 3-3</th></tr>
+    <tr><td class="d">Aug 20, 2025</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2025-08-20.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 19, 2025</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2025-08-19.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 18, 2025</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2025-08-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 30, 2025</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2025-07-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 29, 2025</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2025-07-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 28, 2025</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2025-07-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2024 &bull; 3-3</th></tr>
+    <tr><td class="d">Jun 19, 2024</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2024-06-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 18, 2024</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>8&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2024-06-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 17, 2024</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2024-06-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 7, 2024</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2024-04-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 6, 2024</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2024-04-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 4, 2024</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2024-04-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">2023 &bull; 4-3</th></tr>
+    <tr><td class="d">Jul 19, 2023</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-19.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 18, 2023</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 17, 2023</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 6, 2023</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 5, 2023</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>9&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 4, 2023</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>2&ndash;15</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 3, 2023</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2022 &bull; 4-2</th></tr>
+    <tr><td class="d">Jun 29, 2022</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 28, 2022</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 27, 2022</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>9&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 21, 2022</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2022-04-21.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 20, 2022</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2022-04-20.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 19, 2022</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2022-04-19.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">2021 &bull; 6-0</th></tr>
+    <tr><td class="d">Jun 16, 2021</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2021-06-16.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jun 15, 2021</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2021-06-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 14, 2021</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2021-06-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 7, 2021</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2021-04-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 6, 2021</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2021-04-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 5, 2021</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2021-04-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2019 &bull; 4-3</th></tr>
+    <tr><td class="d">Jun 20, 2019</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 19, 2019</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 18, 2019</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 17, 2019</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 12, 2019</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-12.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 11, 2019</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-11.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 10, 2019</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2019-06-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2018 &bull; 3-3</th></tr>
+    <tr><td class="d">Aug 8, 2018</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-08.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 7, 2018</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-07.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Aug 6, 2018</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2018-08-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 7, 2018</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2018-06-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 6, 2018</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2018-06-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 5, 2018</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2018-06-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2017 &bull; 5-2</th></tr>
+    <tr><td class="d">Jul 6, 2017</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2017-07-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 5, 2017</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2017-07-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 4, 2017</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2017-07-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 3, 2017</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>14&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2017-07-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 10, 2017</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2017-05-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 9, 2017</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2017-05-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 8, 2017</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2017-05-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2016 &bull; 3-4</th></tr>
+    <tr><td class="d">Jul 31, 2016</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-31.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 30, 2016</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 29, 2016</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>11&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 28, 2016</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 17, 2016</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 16, 2016</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 15, 2016</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2016-07-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2015 &bull; 5-1</th></tr>
+    <tr><td class="d">Aug 16, 2015</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2015-08-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 15, 2015</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2015-08-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 14, 2015</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2015-08-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 25, 2015</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2015-06-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 24, 2015</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2015-06-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 23, 2015</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2015-06-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">2014 &bull; 2-4</th></tr>
+    <tr><td class="d">Aug 13, 2014</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2014-08-13.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 12, 2014</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2014-08-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 11, 2014</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2014-08-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 6, 2014</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2014-07-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 5, 2014</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2014-07-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 4, 2014</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2014-07-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2013 &bull; 4-2</th></tr>
+    <tr><td class="d">Jul 7, 2013</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2013-07-07.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 6, 2013</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2013-07-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 5, 2013</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2013-07-05.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jun 16, 2013</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2013-06-16.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jun 15, 2013</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>13&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2013-06-15.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jun 14, 2013</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2013-06-14.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr class="mhead"><th colspan="5">2012 &bull; 5-2</th></tr>
+    <tr><td class="d">Jul 8, 2012</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2012-07-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 7, 2012</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2012-07-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 6, 2012</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2012-07-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 27, 2012</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2012-06-27.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 26, 2012</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2012-06-26.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 25, 2012</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2012-06-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 4, 2012</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2012-04-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">2011 &bull; 6-2</th></tr>
+    <tr><td class="d">Aug 7, 2011</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 6, 2011</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 5, 2011</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 2011</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2011-08-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 5, 2011</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2011-05-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 4, 2011</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2011-05-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 3, 2011</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2011-05-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 2, 2011</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2011-05-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2010 &bull; 2-3</th></tr>
+    <tr><td class="d">Sep 20, 2010</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2010-09-20.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 7, 2010</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2010-08-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 6, 2010</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2010-08-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 20, 2010</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2010-05-20.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 19, 2010</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2010-05-19.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr class="mhead"><th colspan="5">2009 &bull; 3-3</th></tr>
+    <tr><td class="d">Sep 16, 2009</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2009-09-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 15, 2009</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2009-09-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 14, 2009</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>11&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2009-09-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 11, 2009</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2009-06-11.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 10, 2009</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>13&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2009-06-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 9, 2009</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2009-06-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">2008 &bull; 5-2</th></tr>
+    <tr><td class="d">Sep 7, 2008</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2008-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 6, 2008</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2008-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 5, 2008</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2008-09-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 14, 2008</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2008-08-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 13, 2008</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2008-08-13.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 12, 2008</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2008-08-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 11, 2008</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2008-08-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2007 &bull; 4-2</th></tr>
+    <tr><td class="d">Aug 23, 2007</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;11</td><td><a class="bx" href="../../pdfs/boxscores_2007-08-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 22, 2007</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2007-08-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 21, 2007</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2007-08-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 18, 2007</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2007-07-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 17, 2007</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2007-07-17.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 16, 2007</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2007-07-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2006 &bull; 5-1</th></tr>
+    <tr><td class="d">Aug 31, 2006</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2006-08-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 30, 2006</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>13&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2006-08-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 29, 2006</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>1&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2006-08-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 7, 2006</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>9&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2006-05-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 6, 2006</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2006-05-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 5, 2006</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2006-05-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2005 &bull; 4-3</th></tr>
+    <tr><td class="d">Aug 31, 2005</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>10&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2005-08-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 30, 2005</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2005-08-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 29, 2005</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2005-08-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 4, 2005</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2005-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 3, 2005</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>9&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2005-08-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 2, 2005</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2005-08-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 1, 2005</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2005-08-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2004 &bull; 4-2</th></tr>
+    <tr><td class="d">Aug 12, 2004</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2004-08-12.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 11, 2004</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2004-08-11.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 10, 2004</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2004-08-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 16, 2004</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2004-05-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 15, 2004</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2004-05-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 14, 2004</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2004-05-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">2003 &bull; 3-3</th></tr>
+    <tr><td class="d">Aug 7, 2003</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2003-08-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 6, 2003</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2003-08-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 5, 2003</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2003-08-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 27, 2003</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2003-04-27.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Apr 26, 2003</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2003-04-26.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 25, 2003</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>9&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2003-04-25.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr class="mhead"><th colspan="5">2002 &bull; 2-4</th></tr>
+    <tr><td class="d">Aug 1, 2002</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2002-08-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 31, 2002</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2002-07-31.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 30, 2002</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2002-07-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 2, 2002</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2002-05-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 1, 2002</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2002-05-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 30, 2002</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2002-04-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2001 &bull; 3-3</th></tr>
+    <tr><td class="d">Aug 5, 2001</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2001-08-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 4, 2001</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2001-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 3, 2001 <span class="gm">Game 2</span></td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2001-08-03.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Aug 3, 2001 <span class="gm">Game 1</span></td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2001-08-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 2, 2001</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2001-05-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 1, 2001</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2001-05-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2000 &bull; 6-3</th></tr>
+    <tr><td class="d">Aug 30, 2000</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/2000-08-30/boxscores_2000-08-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 29, 2000</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/2000-08-29/boxscores_2000-08-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 28, 2000</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/2000-08-28/boxscores_2000-08-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 9, 2000</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/2000-08-09/boxscores_2000-08-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 8, 2000</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/2000-08-08/boxscores_2000-08-08.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Aug 7, 2000</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/2000-08-07/boxscores_2000-08-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 25, 2000</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/2000-05-25/boxscores_2000-05-25.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 24, 2000</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/2000-05-24/boxscores_2000-05-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 23, 2000</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>10&ndash;3</td><td><a class="bx" href="../../archive/2000-05-23/boxscores_2000-05-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">1999 &bull; 4-3</th></tr>
+    <tr><td class="d">Sep 1, 1999</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../archive/1999-09-01/boxscores_1999-09-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 31, 1999</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../archive/1999-08-31/boxscores_1999-08-31.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 30, 1999</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1999-08-30/boxscores_1999-08-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 3, 1999</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1999-06-03/boxscores_1999-06-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 2, 1999</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>2&ndash;10</td><td><a class="bx" href="../../archive/1999-06-02/boxscores_1999-06-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 1, 1999</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1999-06-01/boxscores_1999-06-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 31, 1999</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1999-05-31/boxscores_1999-05-31.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1998 &bull; 5-4</th></tr>
+    <tr><td class="d">Sep 2, 1998</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>14&ndash;4</td><td><a class="bx" href="../../archive/1998-09-02/boxscores_1998-09-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 1, 1998</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1998-09-01/boxscores_1998-09-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 31, 1998</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1998-08-31/boxscores_1998-08-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 26, 1998</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1998-08-26/boxscores_1998-08-26.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 25, 1998</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1998-08-25/boxscores_1998-08-25.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 18, 1998</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1998-05-18/boxscores_1998-05-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 17, 1998</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>13&ndash;4</td><td><a class="bx" href="../../archive/1998-05-17/boxscores_1998-05-17.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 16, 1998</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1998-05-16/boxscores_1998-05-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 15, 1998</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1998-05-15/boxscores_1998-05-15.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">1997 &bull; 6-5</th></tr>
+    <tr><td class="d">Aug 24, 1997</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1997-08-24/boxscores_1997-08-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 23, 1997</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1997-08-23/boxscores_1997-08-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 22, 1997</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1997-08-22/boxscores_1997-08-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 27, 1997</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1997-07-27/boxscores_1997-07-27.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 26, 1997</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1997-07-26/boxscores_1997-07-26.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 25, 1997</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1997-07-25/boxscores_1997-07-25.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 1, 1997</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1997-05-01/boxscores_1997-05-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 30, 1997</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1997-04-30/boxscores_1997-04-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 17, 1997</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1997-04-17/boxscores_1997-04-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 16, 1997</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1997-04-16/boxscores_1997-04-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 15, 1997</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../archive/1997-04-15/boxscores_1997-04-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1996 &bull; 6-6</th></tr>
+    <tr><td class="d">Aug 29, 1996</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>9&ndash;10</td><td><a class="bx" href="../../archive/1996-08-29/boxscores_1996-08-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 28, 1996</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1996-08-28/boxscores_1996-08-28.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 27, 1996</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1996-08-27/boxscores_1996-08-27.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 18, 1996</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1996-08-18/boxscores_1996-08-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 17, 1996</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1996-08-17/boxscores_1996-08-17.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 16, 1996</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1996-08-16/boxscores_1996-08-16.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 26, 1996</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1996-05-26/boxscores_1996-05-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 25, 1996</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1996-05-25/boxscores_1996-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 24, 1996</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1996-05-24/boxscores_1996-05-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 15, 1996</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../archive/1996-05-15/boxscores_1996-05-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 14, 1996</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>5&ndash;11</td><td><a class="bx" href="../../archive/1996-05-14/boxscores_1996-05-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 13, 1996</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1996-05-13/boxscores_1996-05-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1995 &bull; 3-4</th></tr>
+    <tr><td class="d">Jul 30, 1995</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1995-07-30/boxscores_1995-07-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 29, 1995</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1995-07-29/boxscores_1995-07-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 28, 1995</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../archive/1995-07-28/boxscores_1995-07-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 9, 1995</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../archive/1995-07-09/boxscores_1995-07-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 8, 1995</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1995-07-08/boxscores_1995-07-08.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 7, 1995</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1995-07-07/boxscores_1995-07-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 6, 1995</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1995-07-06/boxscores_1995-07-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">1994 &bull; 7-3</th></tr>
+    <tr><td class="d">Aug 11, 1994</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1994-08-11/boxscores_1994-08-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 10, 1994</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>12&ndash;4</td><td><a class="bx" href="../../archive/1994-08-10/boxscores_1994-08-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 9, 1994</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1994-08-09/boxscores_1994-08-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 8, 1994</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../archive/1994-08-08/boxscores_1994-08-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 15, 1994</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>3&ndash;13</td><td><a class="bx" href="../../archive/1994-06-15/boxscores_1994-06-15.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 14, 1994</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/1994-06-14/boxscores_1994-06-14.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 13, 1994</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1994-06-13/boxscores_1994-06-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 22, 1994</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>10&ndash;9</td><td><a class="bx" href="../../archive/1994-05-22/boxscores_1994-05-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 21, 1994</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1994-05-21/boxscores_1994-05-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 20, 1994</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1994-05-20/boxscores_1994-05-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1993 &bull; 9-4</th></tr>
+    <tr><td class="d">Sep 26, 1993</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>10&ndash;7</td><td><a class="bx" href="../../archive/1993-09-26/boxscores_1993-09-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 25, 1993</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1993-09-25/boxscores_1993-09-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 24, 1993</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../archive/1993-09-24/boxscores_1993-09-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 5, 1993</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>16&ndash;6</td><td><a class="bx" href="../../archive/1993-08-05/boxscores_1993-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1993</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1993-08-04/boxscores_1993-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 3, 1993</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1993-08-03/boxscores_1993-08-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 2, 1993</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1993-08-02/boxscores_1993-08-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 23, 1993</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1993-06-23/boxscores_1993-06-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 22, 1993</td><td><span class="opp">at Marlins</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1993-06-22/boxscores_1993-06-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 21, 1993</td><td><span class="opp">at Marlins</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1993-06-21/boxscores_1993-06-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 16, 1993</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1993-05-16/boxscores_1993-05-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 15, 1993</td><td><span class="opp">vs Marlins</span></td><td class="result-L">L</td><td>0&ndash;8</td><td><a class="bx" href="../../archive/1993-05-15/boxscores_1993-05-15.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 14, 1993</td><td><span class="opp">vs Marlins</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1993-05-14/boxscores_1993-05-14.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+  </table>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files (1993&ndash;2000) and the official MLB Stats API (2001&ndash;present). Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>

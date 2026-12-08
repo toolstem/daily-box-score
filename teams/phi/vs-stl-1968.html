@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philadelphia Phillies vs St. Louis Cardinals 1968&ndash;1993 &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../phi.html">&larr; Philadelphia Phillies</a> &bull; <a href="opponents.html">All opponents</a></div>
+  <h2 class="section">Philadelphia Phillies vs St. Louis Cardinals</h2>
+  <p class="teampagesub">All games: 915-1167-7 &bull; 2089 games</p>
+  <p class="navline">Years: <a href="vs-stl.html">1994&ndash;2026</a> &bull; 1968&ndash;1993 &bull; <a href="vs-stl-1946.html">1946&ndash;1967</a> &bull; <a href="vs-stl-1923.html">1923&ndash;1945</a> &bull; <a href="vs-stl-1901.html">1901&ndash;1922</a></p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">1993 &bull; 8-5</th></tr>
+    <tr><td class="d">Oct 3, 1993</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1993-10-03/boxscores_1993-10-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Oct 2, 1993</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1993-10-02/boxscores_1993-10-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Oct 1, 1993</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1993-10-01/boxscores_1993-10-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 29, 1993</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1993-07-29/boxscores_1993-07-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 28, 1993</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>14&ndash;6</td><td><a class="bx" href="../../archive/1993-07-28/boxscores_1993-07-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 27, 1993</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>10&ndash;7</td><td><a class="bx" href="../../archive/1993-07-27/boxscores_1993-07-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 1, 1993</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;14</td><td><a class="bx" href="../../archive/1993-07-01/boxscores_1993-07-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 30, 1993</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;9</td><td><a class="bx" href="../../archive/1993-06-30/boxscores_1993-06-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 29, 1993</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>13&ndash;10</td><td><a class="bx" href="../../archive/1993-06-29/boxscores_1993-06-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 28, 1993</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1993-06-28/boxscores_1993-06-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 9, 1993</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1993-05-09/boxscores_1993-05-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 8, 1993</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1993-05-08/boxscores_1993-05-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 7, 1993</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1993-05-07/boxscores_1993-05-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1992 &bull; 7-11</th></tr>
+    <tr><td class="d">Oct 4, 1992</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1992-10-04/boxscores_1992-10-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Oct 3, 1992</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1992-10-03/boxscores_1992-10-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Oct 2, 1992</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1992-10-02/boxscores_1992-10-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 27, 1992 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1992-09-27/boxscores_1992-09-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 27, 1992 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1992-09-27/boxscores_1992-09-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 26, 1992 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>10&ndash;0</td><td><a class="bx" href="../../archive/1992-09-26/boxscores_1992-09-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 26, 1992 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1992-09-26/boxscores_1992-09-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 12, 1992</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1992-08-12/boxscores_1992-08-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 11, 1992</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1992-08-11/boxscores_1992-08-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 5, 1992</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1992-08-05/boxscores_1992-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1992</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;9</td><td><a class="bx" href="../../archive/1992-08-04/boxscores_1992-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 3, 1992</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1992-08-03/boxscores_1992-08-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 14, 1992</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1992-06-14/boxscores_1992-06-14.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 13, 1992</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1992-06-13/boxscores_1992-06-13.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 12, 1992</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../archive/1992-06-12/boxscores_1992-06-12.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 7, 1992</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1992-06-07/boxscores_1992-06-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 6, 1992</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1992-06-06/boxscores_1992-06-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 5, 1992</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1992-06-05/boxscores_1992-06-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1991 &bull; 6-12</th></tr>
+    <tr><td class="d">Sep 17, 1991</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1991-09-17/boxscores_1991-09-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 16, 1991</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1991-09-16/boxscores_1991-09-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 10, 1991</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1991-09-10/boxscores_1991-09-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 9, 1991</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1991-09-09/boxscores_1991-09-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 4, 1991</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1991-07-04/boxscores_1991-07-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 3, 1991</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1991-07-03/boxscores_1991-07-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 2, 1991</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1991-07-02/boxscores_1991-07-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 1, 1991</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1991-07-01/boxscores_1991-07-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 27, 1991</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1991-06-27/boxscores_1991-06-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 26, 1991</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;14</td><td><a class="bx" href="../../archive/1991-06-26/boxscores_1991-06-26.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 25, 1991</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>9&ndash;10</td><td><a class="bx" href="../../archive/1991-06-25/boxscores_1991-06-25.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 21, 1991</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1991-04-21/boxscores_1991-04-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 20, 1991 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1991-04-20/boxscores_1991-04-20.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 20, 1991 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;12</td><td><a class="bx" href="../../archive/1991-04-20/boxscores_1991-04-20.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 19, 1991</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1991-04-19/boxscores_1991-04-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 14, 1991</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>7&ndash;11</td><td><a class="bx" href="../../archive/1991-04-14/boxscores_1991-04-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 13, 1991</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1991-04-13/boxscores_1991-04-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 12, 1991</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../archive/1991-04-12/boxscores_1991-04-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1990 &bull; 10-8</th></tr>
+    <tr><td class="d">Sep 27, 1990</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1990-09-27/boxscores_1990-09-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 26, 1990</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1990-09-26/boxscores_1990-09-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 25, 1990</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1990-09-25/boxscores_1990-09-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 20, 1990</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1990-09-20/boxscores_1990-09-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 19, 1990</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1990-09-19/boxscores_1990-09-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 18, 1990</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1990-09-18/boxscores_1990-09-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 2, 1990</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1990-08-02/boxscores_1990-08-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 1, 1990</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>11&ndash;10</td><td><a class="bx" href="../../archive/1990-08-01/boxscores_1990-08-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 31, 1990</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1990-07-31/boxscores_1990-07-31.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 6, 1990</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>11&ndash;12</td><td><a class="bx" href="../../archive/1990-06-06/boxscores_1990-06-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 5, 1990</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;6</td><td><a class="bx" href="../../archive/1990-06-05/boxscores_1990-06-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 4, 1990</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1990-06-04/boxscores_1990-06-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 22, 1990</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1990-04-22/boxscores_1990-04-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 21, 1990</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1990-04-21/boxscores_1990-04-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 20, 1990</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1990-04-20/boxscores_1990-04-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 15, 1990</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1990-04-15/boxscores_1990-04-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 14, 1990</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1990-04-14/boxscores_1990-04-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 13, 1990</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;11</td><td><a class="bx" href="../../archive/1990-04-13/boxscores_1990-04-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1989 &bull; 7-11</th></tr>
+    <tr><td class="d">Sep 24, 1989</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1989-09-24/boxscores_1989-09-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 23, 1989</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;11</td><td><a class="bx" href="../../archive/1989-09-23/boxscores_1989-09-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 22, 1989</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1989-09-22/boxscores_1989-09-22.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 17, 1989 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1989-09-17/boxscores_1989-09-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 17, 1989 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../archive/1989-09-17/boxscores_1989-09-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 15, 1989 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1989-09-15/boxscores_1989-09-15.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 15, 1989 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1989-09-15/boxscores_1989-09-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 6, 1989</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1989-08-06/boxscores_1989-08-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 5, 1989</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1989-08-05/boxscores_1989-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1989</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1989-08-04/boxscores_1989-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 28, 1989</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1989-06-28/boxscores_1989-06-28.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 27, 1989</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1989-06-27/boxscores_1989-06-27.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 26, 1989</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1989-06-26/boxscores_1989-06-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 22, 1989</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>11&ndash;2</td><td><a class="bx" href="../../archive/1989-06-22/boxscores_1989-06-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 20, 1989 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1989-06-20/boxscores_1989-06-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 20, 1989 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1989-06-20/boxscores_1989-06-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 9, 1989</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;15</td><td><a class="bx" href="../../archive/1989-04-09/boxscores_1989-04-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 8, 1989</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1989-04-08/boxscores_1989-04-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1988 &bull; 6-12</th></tr>
+    <tr><td class="d">Sep 15, 1988</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1988-09-15/boxscores_1988-09-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 14, 1988</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>9&ndash;2</td><td><a class="bx" href="../../archive/1988-09-14/boxscores_1988-09-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 8, 1988</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1988-09-08/boxscores_1988-09-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 7, 1988</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1988-09-07/boxscores_1988-09-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 11, 1988</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1988-08-11/boxscores_1988-08-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 10, 1988</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1988-08-10/boxscores_1988-08-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 9, 1988</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1988-08-09/boxscores_1988-08-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1988</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1988-08-04/boxscores_1988-08-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 3, 1988</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1988-08-03/boxscores_1988-08-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 2, 1988</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1988-08-02/boxscores_1988-08-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 26, 1988</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1988-06-26/boxscores_1988-06-26.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 25, 1988</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1988-06-25/boxscores_1988-06-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 24, 1988</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1988-06-24/boxscores_1988-06-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 23, 1988</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1988-06-23/boxscores_1988-06-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 5, 1988</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1988-06-05/boxscores_1988-06-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 4, 1988</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1988-06-04/boxscores_1988-06-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 3, 1988</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1988-06-03/boxscores_1988-06-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 2, 1988</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1988-06-02/boxscores_1988-06-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1987 &bull; 8-10</th></tr>
+    <tr><td class="d">Sep 22, 1987</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1987-09-22/boxscores_1987-09-22.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 21, 1987</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1987-09-21/boxscores_1987-09-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 15, 1987</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1987-09-15/boxscores_1987-09-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 14, 1987</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1987-09-14/boxscores_1987-09-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 16, 1987</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1987-08-16/boxscores_1987-08-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 15, 1987</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1987-08-15/boxscores_1987-08-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 14, 1987</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1987-08-14/boxscores_1987-08-14.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 13, 1987</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1987-08-13/boxscores_1987-08-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 9, 1987</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1987-08-09/boxscores_1987-08-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 8, 1987</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>5&ndash;9</td><td><a class="bx" href="../../archive/1987-08-08/boxscores_1987-08-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 7, 1987</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>15&ndash;5</td><td><a class="bx" href="../../archive/1987-08-07/boxscores_1987-08-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 6, 1987</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1987-08-06/boxscores_1987-08-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 25, 1987</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1987-06-25/boxscores_1987-06-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 24, 1987</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1987-06-24/boxscores_1987-06-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 23, 1987</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1987-06-23/boxscores_1987-06-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 10, 1987</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1987-06-10/boxscores_1987-06-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 9, 1987</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1987-06-09/boxscores_1987-06-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 8, 1987</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>8&ndash;12</td><td><a class="bx" href="../../archive/1987-06-08/boxscores_1987-06-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1986 &bull; 6-12</th></tr>
+    <tr><td class="d">Sep 25, 1986</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1986-09-25/boxscores_1986-09-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 24, 1986</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1986-09-24/boxscores_1986-09-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 18, 1986</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1986-09-18/boxscores_1986-09-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 17, 1986</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1986-09-17/boxscores_1986-09-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 7, 1986</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1986-08-07/boxscores_1986-08-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 6, 1986</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1986-08-06/boxscores_1986-08-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 5, 1986</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1986-08-05/boxscores_1986-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1986</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1986-08-04/boxscores_1986-08-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 30, 1986</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1986-07-30/boxscores_1986-07-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 29, 1986</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>12&ndash;7</td><td><a class="bx" href="../../archive/1986-07-29/boxscores_1986-07-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 28, 1986</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1986-07-28/boxscores_1986-07-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 29, 1986</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1986-06-29/boxscores_1986-06-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 28, 1986</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1986-06-28/boxscores_1986-06-28.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 27, 1986</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1986-06-27/boxscores_1986-06-27.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 22, 1986</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1986-06-22/boxscores_1986-06-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 21, 1986</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../archive/1986-06-21/boxscores_1986-06-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 20, 1986</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1986-06-20/boxscores_1986-06-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 19, 1986</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1986-06-19/boxscores_1986-06-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1985 &bull; 8-10</th></tr>
+    <tr><td class="d">Sep 26, 1985</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1985-09-26/boxscores_1985-09-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 25, 1985</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1985-09-25/boxscores_1985-09-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 19, 1985</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1985-09-19/boxscores_1985-09-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 18, 1985</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/1985-09-18/boxscores_1985-09-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 11, 1985</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1985-08-11/boxscores_1985-08-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 10, 1985 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;13</td><td><a class="bx" href="../../archive/1985-08-10/boxscores_1985-08-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 10, 1985 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1985-08-10/boxscores_1985-08-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 9, 1985</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1985-08-09/boxscores_1985-08-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 5, 1985</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;1</td><td><a class="bx" href="../../archive/1985-08-05/boxscores_1985-08-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 4, 1985</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../archive/1985-08-04/boxscores_1985-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 3, 1985</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1985-08-03/boxscores_1985-08-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 2, 1985</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1985-08-02/boxscores_1985-08-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 27, 1985</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1985-06-27/boxscores_1985-06-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 26, 1985</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1985-06-26/boxscores_1985-06-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 25, 1985</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1985-06-25/boxscores_1985-06-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 20, 1985</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1985-06-20/boxscores_1985-06-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 19, 1985</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1985-06-19/boxscores_1985-06-19.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 18, 1985</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1985-06-18/boxscores_1985-06-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">1984 &bull; 8-10</th></tr>
+    <tr><td class="d">Sep 13, 1984</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1984-09-13/boxscores_1984-09-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 12, 1984 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1984-09-12/boxscores_1984-09-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 12, 1984 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1984-09-12/boxscores_1984-09-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 6, 1984</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1984-09-06/boxscores_1984-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 5, 1984</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1984-09-05/boxscores_1984-09-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 11, 1984</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/1984-08-11/boxscores_1984-08-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 10, 1984</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1984-08-10/boxscores_1984-08-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 9, 1984</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1984-08-09/boxscores_1984-08-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 5, 1984</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1984-08-05/boxscores_1984-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1984</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1984-08-04/boxscores_1984-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 3, 1984</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1984-08-03/boxscores_1984-08-03.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Aug 2, 1984</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1984-08-02/boxscores_1984-08-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 13, 1984</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1984-06-13/boxscores_1984-06-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 12, 1984</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1984-06-12/boxscores_1984-06-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 11, 1984</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1984-06-11/boxscores_1984-06-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 6, 1984</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1984-06-06/boxscores_1984-06-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 5, 1984</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1984-06-05/boxscores_1984-06-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 4, 1984</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1984-06-04/boxscores_1984-06-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">1983 &bull; 14-4</th></tr>
+    <tr><td class="d">Sep 25, 1983</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1983-09-25/boxscores_1983-09-25.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 24, 1983</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;6</td><td><a class="bx" href="../../archive/1983-09-24/boxscores_1983-09-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 23, 1983</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1983-09-23/boxscores_1983-09-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 18, 1983</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1983-09-18/boxscores_1983-09-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 17, 1983</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1983-09-17/boxscores_1983-09-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 16, 1983</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1983-09-16/boxscores_1983-09-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 14, 1983</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1983-08-14/boxscores_1983-08-14.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 13, 1983</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1983-08-13/boxscores_1983-08-13.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 12, 1983</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1983-08-12/boxscores_1983-08-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 7, 1983</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1983-08-07/boxscores_1983-08-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 6, 1983</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1983-08-06/boxscores_1983-08-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 5, 1983</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>10&ndash;7</td><td><a class="bx" href="../../archive/1983-08-05/boxscores_1983-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 15, 1983</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1983-06-15/boxscores_1983-06-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 14, 1983</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1983-06-14/boxscores_1983-06-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 13, 1983</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1983-06-13/boxscores_1983-06-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 9, 1983</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1983-06-09/boxscores_1983-06-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 8, 1983</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1983-06-08/boxscores_1983-06-08.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 7, 1983</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1983-06-07/boxscores_1983-06-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">1982 &bull; 7-11</th></tr>
+    <tr><td class="d">Sep 21, 1982</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1982-09-21/boxscores_1982-09-21.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Sep 20, 1982</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1982-09-20/boxscores_1982-09-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 15, 1982</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;8</td><td><a class="bx" href="../../archive/1982-09-15/boxscores_1982-09-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 14, 1982</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1982-09-14/boxscores_1982-09-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 13, 1982</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1982-09-13/boxscores_1982-09-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 30, 1982</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1982-06-30/boxscores_1982-06-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 29, 1982</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;15</td><td><a class="bx" href="../../archive/1982-06-29/boxscores_1982-06-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 28, 1982</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1982-06-28/boxscores_1982-06-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 24, 1982</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1982-06-24/boxscores_1982-06-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 23, 1982</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1982-06-23/boxscores_1982-06-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 22, 1982</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1982-06-22/boxscores_1982-06-22.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 21, 1982</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1982-06-21/boxscores_1982-06-21.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 25, 1982</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1982-04-25/boxscores_1982-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 24, 1982</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1982-04-24/boxscores_1982-04-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 23, 1982</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1982-04-23/boxscores_1982-04-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 18, 1982</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1982-04-18/boxscores_1982-04-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 17, 1982</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../archive/1982-04-17/boxscores_1982-04-17.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 16, 1982</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1982-04-16/boxscores_1982-04-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr class="mhead"><th colspan="5">1981 &bull; 7-6</th></tr>
+    <tr><td class="d">Oct 1, 1981</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1981-10-01/boxscores_1981-10-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 30, 1981</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../archive/1981-09-30/boxscores_1981-09-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 24, 1981</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>14&ndash;6</td><td><a class="bx" href="../../archive/1981-09-24/boxscores_1981-09-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 23, 1981</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1981-09-23/boxscores_1981-09-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 13, 1981</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1981-08-13/boxscores_1981-08-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 12, 1981</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;11</td><td><a class="bx" href="../../archive/1981-08-12/boxscores_1981-08-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 11, 1981</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1981-08-11/boxscores_1981-08-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 10, 1981</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1981-08-10/boxscores_1981-08-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 31, 1981</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/1981-05-31/boxscores_1981-05-31.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 30, 1981</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1981-05-30/boxscores_1981-05-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 29, 1981</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;11</td><td><a class="bx" href="../../archive/1981-05-29/boxscores_1981-05-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 12, 1981</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1981-04-12/boxscores_1981-04-12.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 11, 1981</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1981-04-11/boxscores_1981-04-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1980 &bull; 9-9</th></tr>
+    <tr><td class="d">Sep 23, 1980</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1980-09-23/boxscores_1980-09-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 22, 1980</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1980-09-22/boxscores_1980-09-22.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 14, 1980</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1980-09-14/boxscores_1980-09-14.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 13, 1980</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1980-09-13/boxscores_1980-09-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 12, 1980 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1980-09-12/boxscores_1980-09-12.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 12, 1980 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1980-09-12/boxscores_1980-09-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 7, 1980</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1980-08-07/boxscores_1980-08-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 6, 1980</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;14</td><td><a class="bx" href="../../archive/1980-08-06/boxscores_1980-08-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 6, 1980</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1980-07-06/boxscores_1980-07-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 5, 1980</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1980-07-05/boxscores_1980-07-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 4, 1980</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1980-07-04/boxscores_1980-07-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 3, 1980 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../archive/1980-07-03/boxscores_1980-07-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 3, 1980 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1980-07-03/boxscores_1980-07-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 27, 1980</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;10</td><td><a class="bx" href="../../archive/1980-04-27/boxscores_1980-04-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 26, 1980</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../archive/1980-04-26/boxscores_1980-04-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 25, 1980</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1980-04-25/boxscores_1980-04-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 16, 1980</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1980-04-16/boxscores_1980-04-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 15, 1980</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1980-04-15/boxscores_1980-04-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1979 &bull; 7-11-1</th></tr>
+    <tr><td class="d">Sep 26, 1979</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>11&ndash;5</td><td><a class="bx" href="../../archive/1979-09-26/boxscores_1979-09-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 25, 1979</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1979-09-25/boxscores_1979-09-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 24, 1979</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1979-09-24/boxscores_1979-09-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 18, 1979</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1979-09-18/boxscores_1979-09-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 17, 1979</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1979-09-17/boxscores_1979-09-17.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 29, 1979</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1979-07-29/boxscores_1979-07-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 28, 1979</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1979-07-28/boxscores_1979-07-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 27, 1979</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1979-07-27/boxscores_1979-07-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 1, 1979 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1979-07-01/boxscores_1979-07-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 1, 1979 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>7&ndash;13</td><td><a class="bx" href="../../archive/1979-07-01/boxscores_1979-07-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 30, 1979</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1979-06-30/boxscores_1979-06-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 29, 1979 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1979-06-29/boxscores_1979-06-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 29, 1979 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1979-06-29/boxscores_1979-06-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 23, 1979</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1979-05-23/boxscores_1979-05-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 22, 1979</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1979-05-22/boxscores_1979-05-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 21, 1979</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1979-05-21/boxscores_1979-05-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 8, 1979</td><td><span class="opp">at Cardinals</span></td><td class="result-T">T</td><td>2&ndash;2</td><td><a class="bx" href="../../archive/1979-04-08/boxscores_1979-04-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 7, 1979</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1979-04-07/boxscores_1979-04-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 6, 1979</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1979-04-06/boxscores_1979-04-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1978 &bull; 10-8</th></tr>
+    <tr><td class="d">Sep 10, 1978</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../archive/1978-09-10/boxscores_1978-09-10.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 9, 1978</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1978-09-09/boxscores_1978-09-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 8, 1978 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1978-09-08/boxscores_1978-09-08.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 8, 1978 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1978-09-08/boxscores_1978-09-08.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 4, 1978 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1978-09-04/boxscores_1978-09-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Sep 4, 1978 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1978-09-04/boxscores_1978-09-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Aug 9, 1978</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1978-08-09/boxscores_1978-08-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 8, 1978 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1978-08-08/boxscores_1978-08-08.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 8, 1978 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1978-08-08/boxscores_1978-08-08.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 7, 1978</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1978-08-07/boxscores_1978-08-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 22, 1978</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1978-06-22/boxscores_1978-06-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 20, 1978</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1978-06-20/boxscores_1978-06-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 16, 1978</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1978-04-16/boxscores_1978-04-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 15, 1978</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1978-04-15/boxscores_1978-04-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 14, 1978</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1978-04-14/boxscores_1978-04-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 9, 1978</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>12&ndash;3</td><td><a class="bx" href="../../archive/1978-04-09/boxscores_1978-04-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 8, 1978</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../archive/1978-04-08/boxscores_1978-04-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 7, 1978</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1978-04-07/boxscores_1978-04-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1977 &bull; 11-7</th></tr>
+    <tr><td class="d">Sep 18, 1977</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;12</td><td><a class="bx" href="../../archive/1977-09-18/boxscores_1977-09-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 17, 1977</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1977-09-17/boxscores_1977-09-17.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 16, 1977</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>12&ndash;6</td><td><a class="bx" href="../../archive/1977-09-16/boxscores_1977-09-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 11, 1977</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1977-09-11/boxscores_1977-09-11.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 10, 1977</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1977-09-10/boxscores_1977-09-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 1977</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../archive/1977-09-09/boxscores_1977-09-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 14, 1977</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1977-07-14/boxscores_1977-07-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 13, 1977</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1977-07-13/boxscores_1977-07-13.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 12, 1977</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1977-07-12/boxscores_1977-07-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 26, 1977</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1977-06-26/boxscores_1977-06-26.pdf#page=7" aria-label="Box score, page 7">p.&nbsp;7</a></td></tr>
+    <tr><td class="d">Jun 25, 1977</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1977-06-25/boxscores_1977-06-25.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jun 24, 1977</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1977-06-24/boxscores_1977-06-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 26, 1977</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1977-05-26/boxscores_1977-05-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 1977</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1977-05-25/boxscores_1977-05-25.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 24, 1977</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1977-05-24/boxscores_1977-05-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 24, 1977</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1977-04-24/boxscores_1977-04-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 23, 1977</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../archive/1977-04-23/boxscores_1977-04-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 22, 1977</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;10</td><td><a class="bx" href="../../archive/1977-04-22/boxscores_1977-04-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1976 &bull; 12-6</th></tr>
+    <tr><td class="d">Sep 29, 1976</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1976-09-29/boxscores_1976-09-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 28, 1976</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1976-09-28/boxscores_1976-09-28.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 27, 1976</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;1</td><td><a class="bx" href="../../archive/1976-09-27/boxscores_1976-09-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 23, 1976</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1976-09-23/boxscores_1976-09-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 22, 1976</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1976-09-22/boxscores_1976-09-22.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 21, 1976</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1976-09-21/boxscores_1976-09-21.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 8, 1976</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1976-08-08/boxscores_1976-08-08.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 7, 1976</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1976-08-07/boxscores_1976-08-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 6, 1976</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1976-08-06/boxscores_1976-08-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 5, 1976</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1976-08-05/boxscores_1976-08-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 27, 1976</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1976-06-27/boxscores_1976-06-27.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 26, 1976</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1976-06-26/boxscores_1976-06-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 25, 1976</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>12&ndash;4</td><td><a class="bx" href="../../archive/1976-06-25/boxscores_1976-06-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 3, 1976</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1976-06-03/boxscores_1976-06-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 2, 1976</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1976-06-02/boxscores_1976-06-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 23, 1976</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1976-05-23/boxscores_1976-05-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 22, 1976</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1976-05-22/boxscores_1976-05-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 21, 1976</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1976-05-21/boxscores_1976-05-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1975 &bull; 10-8</th></tr>
+    <tr><td class="d">Sep 16, 1975</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1975-09-16/boxscores_1975-09-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 15, 1975</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1975-09-15/boxscores_1975-09-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 1975</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1975-09-09/boxscores_1975-09-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 8, 1975</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1975-09-08/boxscores_1975-09-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 27, 1975</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../archive/1975-07-27/boxscores_1975-07-27.pdf#page=7" aria-label="Box score, page 7">p.&nbsp;7</a></td></tr>
+    <tr><td class="d">Jul 26, 1975</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1975-07-26/boxscores_1975-07-26.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 25, 1975 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1975-07-25/boxscores_1975-07-25.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 25, 1975 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1975-07-25/boxscores_1975-07-25.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 3, 1975</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1975-07-03/boxscores_1975-07-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 2, 1975</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1975-07-02/boxscores_1975-07-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 1, 1975</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1975-07-01/boxscores_1975-07-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 30, 1975</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1975-06-30/boxscores_1975-06-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 8, 1975</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1975-05-08/boxscores_1975-05-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 7, 1975</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1975-05-07/boxscores_1975-05-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 5, 1975</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;11</td><td><a class="bx" href="../../archive/1975-05-05/boxscores_1975-05-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 13, 1975</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1975-04-13/boxscores_1975-04-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 12, 1975</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1975-04-12/boxscores_1975-04-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 11, 1975</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1975-04-11/boxscores_1975-04-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1974 &bull; 9-9</th></tr>
+    <tr><td class="d">Sep 15, 1974</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1974-09-15/boxscores_1974-09-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 14, 1974</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1974-09-14/boxscores_1974-09-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 13, 1974</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1974-09-13/boxscores_1974-09-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 10, 1974</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1974-09-10/boxscores_1974-09-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 1974</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../archive/1974-09-09/boxscores_1974-09-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 5, 1974</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1974-08-05/boxscores_1974-08-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 4, 1974 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;11</td><td><a class="bx" href="../../archive/1974-08-04/boxscores_1974-08-04.pdf#page=7" aria-label="Box score, page 7">p.&nbsp;7</a></td></tr>
+    <tr><td class="d">Aug 4, 1974 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/1974-08-04/boxscores_1974-08-04.pdf#page=7" aria-label="Box score, page 7">p.&nbsp;7</a></td></tr>
+    <tr><td class="d">Aug 3, 1974</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1974-08-03/boxscores_1974-08-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 31, 1974</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>8&ndash;9</td><td><a class="bx" href="../../archive/1974-07-31/boxscores_1974-07-31.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 30, 1974</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1974-07-30/boxscores_1974-07-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 22, 1974</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1974-05-22/boxscores_1974-05-22.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 21, 1974</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1974-05-21/boxscores_1974-05-21.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 20, 1974</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1974-05-20/boxscores_1974-05-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 18, 1974</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1974-04-18/boxscores_1974-04-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 17, 1974</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>12&ndash;5</td><td><a class="bx" href="../../archive/1974-04-17/boxscores_1974-04-17.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 16, 1974</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>10&ndash;3</td><td><a class="bx" href="../../archive/1974-04-16/boxscores_1974-04-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 15, 1974</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1974-04-15/boxscores_1974-04-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1973 &bull; 9-9</th></tr>
+    <tr><td class="d">Sep 30, 1973</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1973-09-30/boxscores_1973-09-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 29, 1973</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1973-09-29/boxscores_1973-09-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 28, 1973</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1973-09-28/boxscores_1973-09-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 21, 1973</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;12</td><td><a class="bx" href="../../archive/1973-09-21/boxscores_1973-09-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 20, 1973</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1973-09-20/boxscores_1973-09-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 19, 1973</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1973-09-19/boxscores_1973-09-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 2, 1973</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1973-07-02/boxscores_1973-07-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 1, 1973</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1973-07-01/boxscores_1973-07-01.pdf#page=7" aria-label="Box score, page 7">p.&nbsp;7</a></td></tr>
+    <tr><td class="d">Jun 30, 1973</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>8&ndash;9</td><td><a class="bx" href="../../archive/1973-06-30/boxscores_1973-06-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 29, 1973</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1973-06-29/boxscores_1973-06-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 26, 1973 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1973-06-26/boxscores_1973-06-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 26, 1973 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>10&ndash;3</td><td><a class="bx" href="../../archive/1973-06-26/boxscores_1973-06-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 25, 1973</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1973-06-25/boxscores_1973-06-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 15, 1973</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1973-05-15/boxscores_1973-05-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 14, 1973</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>10&ndash;5</td><td><a class="bx" href="../../archive/1973-05-14/boxscores_1973-05-14.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 22, 1973 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1973-04-22/boxscores_1973-04-22.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Apr 22, 1973 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1973-04-22/boxscores_1973-04-22.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Apr 21, 1973</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1973-04-21/boxscores_1973-04-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">1972 &bull; 8-7</th></tr>
+    <tr><td class="d">Sep 21, 1972</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1972-09-21/boxscores_1972-09-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 20, 1972</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1972-09-20/boxscores_1972-09-20.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 19, 1972</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1972-09-19/boxscores_1972-09-19.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 7, 1972</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1972-09-07/boxscores_1972-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 6, 1972</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1972-09-06/boxscores_1972-09-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 6, 1972</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;6</td><td><a class="bx" href="../../archive/1972-08-06/boxscores_1972-08-06.pdf#page=7" aria-label="Box score, page 7">p.&nbsp;7</a></td></tr>
+    <tr><td class="d">Aug 5, 1972</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1972-08-05/boxscores_1972-08-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1972</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1972-08-04/boxscores_1972-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 2, 1972</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1972-07-02/boxscores_1972-07-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 1, 1972 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1972-07-01/boxscores_1972-07-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 1, 1972 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1972-07-01/boxscores_1972-07-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 30, 1972</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1972-06-30/boxscores_1972-06-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 19, 1972</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1972-04-19/boxscores_1972-04-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 18, 1972</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1972-04-18/boxscores_1972-04-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 17, 1972</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1972-04-17/boxscores_1972-04-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1971 &bull; 7-11</th></tr>
+    <tr><td class="d">Sep 14, 1971</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1971-09-14/boxscores_1971-09-14.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 13, 1971</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1971-09-13/boxscores_1971-09-13.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 7, 1971</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1971-09-07/boxscores_1971-09-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 6, 1971 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1971-09-06/boxscores_1971-09-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 6, 1971 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1971-09-06/boxscores_1971-09-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 1, 1971</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../archive/1971-08-01/boxscores_1971-08-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 31, 1971</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1971-07-31/boxscores_1971-07-31.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 30, 1971</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1971-07-30/boxscores_1971-07-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 22, 1971</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;8</td><td><a class="bx" href="../../archive/1971-07-22/boxscores_1971-07-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 21, 1971</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1971-07-21/boxscores_1971-07-21.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 20, 1971</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1971-07-20/boxscores_1971-07-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 5, 1971</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1971-05-05/boxscores_1971-05-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 4, 1971</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1971-05-04/boxscores_1971-05-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 3, 1971</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1971-05-03/boxscores_1971-05-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 25, 1971</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1971-04-25/boxscores_1971-04-25.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 24, 1971</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1971-04-24/boxscores_1971-04-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 23, 1971</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1971-04-23/boxscores_1971-04-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 22, 1971</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1971-04-22/boxscores_1971-04-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1970 &bull; 8-10</th></tr>
+    <tr><td class="d">Sep 20, 1970</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1970-09-20/boxscores_1970-09-20.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 19, 1970</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>10&ndash;6</td><td><a class="bx" href="../../archive/1970-09-19/boxscores_1970-09-19.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 18, 1970</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;7</td><td><a class="bx" href="../../archive/1970-09-18/boxscores_1970-09-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 8, 1970</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1970-09-08/boxscores_1970-09-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 7, 1970 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1970-09-07/boxscores_1970-09-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 7, 1970 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1970-09-07/boxscores_1970-09-07.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1970</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1970-08-04/boxscores_1970-08-04.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 3, 1970</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1970-08-03/boxscores_1970-08-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 28, 1970 <span class="gm">Game 2</span></td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1970-06-28/boxscores_1970-06-28.pdf#page=7" aria-label="Box score, page 7">p.&nbsp;7</a></td></tr>
+    <tr><td class="d">Jun 28, 1970 <span class="gm">Game 1</span></td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1970-06-28/boxscores_1970-06-28.pdf#page=7" aria-label="Box score, page 7">p.&nbsp;7</a></td></tr>
+    <tr><td class="d">Jun 27, 1970</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>8&ndash;9</td><td><a class="bx" href="../../archive/1970-06-27/boxscores_1970-06-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 26, 1970</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/1970-06-26/boxscores_1970-06-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 24, 1970</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1970-05-24/boxscores_1970-05-24.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 23, 1970</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1970-05-23/boxscores_1970-05-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 22, 1970</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1970-05-22/boxscores_1970-05-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 21, 1970</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1970-05-21/boxscores_1970-05-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 12, 1970</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;9</td><td><a class="bx" href="../../archive/1970-05-12/boxscores_1970-05-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 11, 1970</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1970-05-11/boxscores_1970-05-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1969 &bull; 7-11</th></tr>
+    <tr><td class="d">Oct 2, 1969</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1969-10-02/boxscores_1969-10-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Oct 1, 1969</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1969-10-01/boxscores_1969-10-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 30, 1969</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1969-09-30/boxscores_1969-09-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 1969</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1969-09-09/boxscores_1969-09-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 8, 1969</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1969-09-08/boxscores_1969-09-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 17, 1969</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>3&ndash;11</td><td><a class="bx" href="../../archive/1969-07-17/boxscores_1969-07-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 16, 1969</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1969-07-16/boxscores_1969-07-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 15, 1969</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1969-07-15/boxscores_1969-07-15.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 10, 1969</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;9</td><td><a class="bx" href="../../archive/1969-07-10/boxscores_1969-07-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 9, 1969 <span class="gm">Game 2</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1969-07-09/boxscores_1969-07-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 9, 1969 <span class="gm">Game 1</span></td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1969-07-09/boxscores_1969-07-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 8, 1969</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1969-07-08/boxscores_1969-07-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 4, 1969</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1969-05-04/boxscores_1969-05-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 3, 1969</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1969-05-03/boxscores_1969-05-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 2, 1969</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1969-05-02/boxscores_1969-05-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 27, 1969</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1969-04-27/boxscores_1969-04-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 26, 1969</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>4&ndash;10</td><td><a class="bx" href="../../archive/1969-04-26/boxscores_1969-04-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1969</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1969-04-25/boxscores_1969-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1968 &bull; 8-10</th></tr>
+    <tr><td class="d">Sep 25, 1968</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1968-09-25/boxscores_1968-09-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 24, 1968</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1968-09-24/boxscores_1968-09-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 22, 1968</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1968-08-22/boxscores_1968-08-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 21, 1968</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1968-08-21/boxscores_1968-08-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 20, 1968</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1968-08-20/boxscores_1968-08-20.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 19, 1968</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1968-08-19/boxscores_1968-08-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 1, 1968</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1968-08-01/boxscores_1968-08-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 31, 1968</td><td><span class="opp">vs Cardinals</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1968-07-31/boxscores_1968-07-31.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 25, 1968</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1968-07-25/boxscores_1968-07-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 24, 1968</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1968-07-24/boxscores_1968-07-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 23, 1968</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>5&ndash;11</td><td><a class="bx" href="../../archive/1968-07-23/boxscores_1968-07-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 22, 1968</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1968-07-22/boxscores_1968-07-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 26, 1968</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../archive/1968-05-26/boxscores_1968-05-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 25, 1968</td><td><span class="opp">at Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1968-05-25/boxscores_1968-05-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 24, 1968</td><td><span class="opp">at Cardinals</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1968-05-24/boxscores_1968-05-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 19, 1968</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1968-05-19/boxscores_1968-05-19.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 18, 1968</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1968-05-18/boxscores_1968-05-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 17, 1968</td><td><span class="opp">vs Cardinals</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1968-05-17/boxscores_1968-05-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+  </table>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>San Diego Padres vs Colorado Rockies 2020&ndash;2026 &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../sd.html">&larr; San Diego Padres</a> &bull; <a href="opponents.html">All opponents</a></div>
+  <h2 class="section">San Diego Padres vs Colorado Rockies</h2>
+  <p class="teampagesub">All games: 274-280 &bull; 554 games</p>
+  <p class="navline">Years: 2020&ndash;2026 &bull; <a href="vs-col-1993.html">1993&ndash;2019</a></p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">2026 &bull; 11-2</th></tr>
+    <tr><td class="d">Sep 17, 2026</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>9&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2026-09-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 16, 2026</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2026-09-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 15, 2026</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2026-09-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 14, 2026</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2026-09-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 29, 2026</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2026-07-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 28, 2026</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2026-07-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 23, 2026</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>10&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 22, 2026</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 21, 2026</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 12, 2026</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 11, 2026</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 10, 2026</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 9, 2026</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2026-04-09.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">2025 &bull; 10-3</th></tr>
+    <tr><td class="d">Sep 14, 2025</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>9&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2025-09-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 13, 2025</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>11&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2025-09-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 12, 2025</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2025-09-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 11, 2025</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2025-09-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 7, 2025</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2025-09-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 6, 2025</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>10&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2025-09-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 5, 2025</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2025-09-05.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 11, 2025</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2025-05-11.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 10, 2025</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>21&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2025-05-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 9, 2025</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>13&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2025-05-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 13, 2025</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2025-04-13.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 12, 2025</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2025-04-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 11, 2025</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>8&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2025-04-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2024 &bull; 5-8</th></tr>
+    <tr><td class="d">Aug 18, 2024</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2024-08-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 17, 2024</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2024-08-17.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 16, 2024</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2024-08-16.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 4, 2024</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2024-08-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 3, 2024</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2024-08-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 2, 2024</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2024-08-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 15, 2024</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>0&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2024-05-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 14, 2024</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2024-05-14.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 13, 2024</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2024-05-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 25, 2024</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>9&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2024-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 24, 2024</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2024-04-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 23, 2024</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2024-04-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 22, 2024</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2024-04-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2023 &bull; 9-4</th></tr>
+    <tr><td class="d">Sep 20, 2023</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2023-09-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 19, 2023</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>2&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2023-09-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 18, 2023</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>11&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2023-09-18.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 2, 2023</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2023-08-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 1, 2023</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2023-08-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 31, 2023</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2023-07-31.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 11, 2023</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2023-06-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 10, 2023</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2023-06-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 9, 2023</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>9&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2023-06-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 2, 2023</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2023-04-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 1, 2023</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2023-04-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Mar 31, 2023</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2023-03-31.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Mar 30, 2023</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2023-03-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2022 &bull; 9-10</th></tr>
+    <tr><td class="d">Sep 25, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>13&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2022-09-25.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 24, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2022-09-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 23, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2022-09-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 2022</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2022-08-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 3, 2022</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>9&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2022-08-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 2, 2022 <span class="gm">Game 2</span></td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>13&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2022-08-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 2, 2022 <span class="gm">Game 1</span></td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2022-08-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 1, 2022</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2022-08-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 14, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-14.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 13, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>6&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-13.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 12, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-12.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 11, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2022-07-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 19, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 18, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 17, 2022</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>4&ndash;10</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-17.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 12, 2022</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 11, 2022 <span class="gm">Game 2</span></td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 11, 2022 <span class="gm">Game 1</span></td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 10, 2022</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>9&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2022-06-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">2021 &bull; 8-11</th></tr>
+    <tr><td class="d">Aug 18, 2021</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2021-08-18.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 17, 2021</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2021-08-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 16, 2021</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2021-08-16.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 1, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2021-08-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 31, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-31.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 30, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>4&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 29, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 11, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 10, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 9, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2021-07-09.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 16, 2021</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2021-06-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 15, 2021</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../pdfs/boxscores_2021-06-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 14, 2021</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2021-06-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 19, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2021-05-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 18, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2021-05-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 17, 2021</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2021-05-17.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 12, 2021 <span class="gm">Game 2</span></td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2021-05-12.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 12, 2021 <span class="gm">Game 1</span></td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2021-05-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 11, 2021</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../pdfs/boxscores_2021-05-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">2020 &bull; 7-3</th></tr>
+    <tr><td class="d">Sep 9, 2020</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 8, 2020</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>14&ndash;5</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 7, 2020</td><td><span class="opp">vs Rockies</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2020-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 31, 2020</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>6&ndash;0</td><td><a class="bx" href="../../pdfs/boxscores_2020-08-31.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 30, 2020</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>13&ndash;2</td><td><a class="bx" href="../../pdfs/boxscores_2020-08-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 29, 2020</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2020-08-29.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Aug 28, 2020</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../pdfs/boxscores_2020-08-28.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 2, 2020</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../pdfs/boxscores_2020-08-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 1, 2020</td><td><span class="opp">at Rockies</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../pdfs/boxscores_2020-08-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 31, 2020</td><td><span class="opp">at Rockies</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../pdfs/boxscores_2020-07-31.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+  </table>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from the official MLB Stats API. Never invented; missing data stays blank.
+  </div>
+</div>
+</body>
+</html>

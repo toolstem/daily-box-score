@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1940 St. Louis Browns &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../index.html">&larr; All teams</a> &bull; <a href="opponents.html">By opponent</a></div>
+  <h2 class="section">1940 St. Louis Browns</h2>
+  <p class="sub2">(now <a href="../bal.html">Baltimore Orioles</a>)</p>
+  <p class="teampagesub">Regular season 67-87-2</p>
+  <p class="navline"><a href="1939.html">&larr; 1939</a> &bull; <a href="../st-louis-browns.html">All St. Louis Browns seasons</a> &bull; <a href="1941.html">1941 &rarr;</a></p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">April 1940</th></tr>
+    <tr><td class="d">Apr 16, 1940</td><td><span class="opp">at Tigers</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1940-04-16/boxscores_1940-04-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 18, 1940</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1940-04-18/boxscores_1940-04-18.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 20, 1940</td><td><span class="opp">vs White Sox</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../archive/1940-04-20/boxscores_1940-04-20.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 21, 1940</td><td><span class="opp">vs White Sox</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1940-04-21/boxscores_1940-04-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 22, 1940</td><td><span class="opp">vs Indians</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1940-04-22/boxscores_1940-04-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 24, 1940</td><td><span class="opp">vs Indians</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1940-04-24/boxscores_1940-04-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1940</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1940-04-25/boxscores_1940-04-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 27, 1940</td><td><span class="opp">at White Sox</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1940-04-27/boxscores_1940-04-27.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 28, 1940</td><td><span class="opp">at White Sox</span></td><td class="result-W">W</td><td>11&ndash;8</td><td><a class="bx" href="../../archive/1940-04-28/boxscores_1940-04-28.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 30, 1940</td><td><span class="opp">at Yankees</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1940-04-30/boxscores_1940-04-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">May 1940</th></tr>
+    <tr><td class="d">May 1, 1940</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1940-05-01/boxscores_1940-05-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 3, 1940</td><td><span class="opp">at Red Sox</span></td><td class="result-L">L</td><td>8&ndash;9</td><td><a class="bx" href="../../archive/1940-05-03/boxscores_1940-05-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 4, 1940</td><td><span class="opp">at Red Sox</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1940-05-04/boxscores_1940-05-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 5, 1940</td><td><span class="opp">at Senators</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1940-05-05/boxscores_1940-05-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 6, 1940</td><td><span class="opp">at Senators</span></td><td class="result-W">W</td><td>11&ndash;9</td><td><a class="bx" href="../../archive/1940-05-06/boxscores_1940-05-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 7, 1940</td><td><span class="opp">at Senators</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1940-05-07/boxscores_1940-05-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 8, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../archive/1940-05-08/boxscores_1940-05-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 9, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1940-05-09/boxscores_1940-05-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 10, 1940</td><td><span class="opp">at Indians</span></td><td class="result-L">L</td><td>4&ndash;9</td><td><a class="bx" href="../../archive/1940-05-10/boxscores_1940-05-10.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 11, 1940</td><td><span class="opp">at Indians</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1940-05-11/boxscores_1940-05-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 12, 1940</td><td><span class="opp">at Indians</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1940-05-12/boxscores_1940-05-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 16, 1940</td><td><span class="opp">vs Red Sox</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1940-05-16/boxscores_1940-05-16.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 19, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../archive/1940-05-19/boxscores_1940-05-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 20, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1940-05-20/boxscores_1940-05-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 22, 1940</td><td><span class="opp">vs Senators</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1940-05-22/boxscores_1940-05-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 23, 1940</td><td><span class="opp">vs Senators</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1940-05-23/boxscores_1940-05-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 24, 1940</td><td><span class="opp">vs Indians</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1940-05-24/boxscores_1940-05-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 26, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Indians</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1940-05-26/boxscores_1940-05-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 26, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Indians</span></td><td class="result-L">L</td><td>1&ndash;13</td><td><a class="bx" href="../../archive/1940-05-26/boxscores_1940-05-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 27, 1940</td><td><span class="opp">vs White Sox</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1940-05-27/boxscores_1940-05-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 28, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs White Sox</span></td><td class="result-W">W</td><td>10&ndash;9</td><td><a class="bx" href="../../archive/1940-05-28/boxscores_1940-05-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 28, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs White Sox</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1940-05-28/boxscores_1940-05-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 29, 1940</td><td><span class="opp">vs White Sox</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1940-05-29/boxscores_1940-05-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 30, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1940-05-30/boxscores_1940-05-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 30, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>6&ndash;15</td><td><a class="bx" href="../../archive/1940-05-30/boxscores_1940-05-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr class="mhead"><th colspan="5">June 1940</th></tr>
+    <tr><td class="d">Jun 1, 1940</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1940-06-01/boxscores_1940-06-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 2, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>4&ndash;13</td><td><a class="bx" href="../../archive/1940-06-02/boxscores_1940-06-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 2, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>1&ndash;11</td><td><a class="bx" href="../../archive/1940-06-02/boxscores_1940-06-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 3, 1940</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1940-06-03/boxscores_1940-06-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 4, 1940</td><td><span class="opp">at Red Sox</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1940-06-04/boxscores_1940-06-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 5, 1940</td><td><span class="opp">at Red Sox</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1940-06-05/boxscores_1940-06-05.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 6, 1940</td><td><span class="opp">at Red Sox</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1940-06-06/boxscores_1940-06-06.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 7, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1940-06-07/boxscores_1940-06-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 8, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>15&ndash;1</td><td><a class="bx" href="../../archive/1940-06-08/boxscores_1940-06-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 9, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1940-06-09/boxscores_1940-06-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 9, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1940-06-09/boxscores_1940-06-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 10, 1940</td><td><span class="opp">at Senators</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1940-06-10/boxscores_1940-06-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 11, 1940</td><td><span class="opp">at Senators</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1940-06-11/boxscores_1940-06-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 12, 1940</td><td><span class="opp">at Senators</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1940-06-12/boxscores_1940-06-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 14, 1940</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>3&ndash;12</td><td><a class="bx" href="../../archive/1940-06-14/boxscores_1940-06-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 15, 1940</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1940-06-15/boxscores_1940-06-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 16, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>12&ndash;6</td><td><a class="bx" href="../../archive/1940-06-16/boxscores_1940-06-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 16, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1940-06-16/boxscores_1940-06-16.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 18, 1940</td><td><span class="opp">vs Red Sox</span></td><td class="result-W">W</td><td>11&ndash;7</td><td><a class="bx" href="../../archive/1940-06-18/boxscores_1940-06-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 19, 1940</td><td><span class="opp">vs Red Sox</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1940-06-19/boxscores_1940-06-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 20, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Red Sox</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1940-06-20/boxscores_1940-06-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 20, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Red Sox</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../archive/1940-06-20/boxscores_1940-06-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 21, 1940</td><td><span class="opp">vs Senators</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1940-06-21/boxscores_1940-06-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 22, 1940</td><td><span class="opp">vs Senators</span></td><td class="result-L">L</td><td>10&ndash;11</td><td><a class="bx" href="../../archive/1940-06-22/boxscores_1940-06-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 23, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Senators</span></td><td class="result-L">L</td><td>5&ndash;12</td><td><a class="bx" href="../../archive/1940-06-23/boxscores_1940-06-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 23, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Senators</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1940-06-23/boxscores_1940-06-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 24, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1940-06-24/boxscores_1940-06-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 25, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>12&ndash;10</td><td><a class="bx" href="../../archive/1940-06-25/boxscores_1940-06-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 26, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;9</td><td><a class="bx" href="../../archive/1940-06-26/boxscores_1940-06-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 27, 1940</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1940-06-27/boxscores_1940-06-27.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 29, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;9</td><td><a class="bx" href="../../archive/1940-06-29/boxscores_1940-06-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 29, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Tigers</span></td><td class="result-T">T</td><td>9&ndash;9</td><td><a class="bx" href="../../archive/1940-06-29/boxscores_1940-06-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 30, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1940-06-30/boxscores_1940-06-30.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jun 30, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;10</td><td><a class="bx" href="../../archive/1940-06-30/boxscores_1940-06-30.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr class="mhead"><th colspan="5">July 1940</th></tr>
+    <tr><td class="d">Jul 1, 1940</td><td><span class="opp">at Indians</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1940-07-01/boxscores_1940-07-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 2, 1940</td><td><span class="opp">at Indians</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1940-07-02/boxscores_1940-07-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 3, 1940</td><td><span class="opp">at Indians</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1940-07-03/boxscores_1940-07-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 4, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at White Sox</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1940-07-04/boxscores_1940-07-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 4, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at White Sox</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1940-07-04/boxscores_1940-07-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 5, 1940</td><td><span class="opp">at White Sox</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../archive/1940-07-05/boxscores_1940-07-05.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 6, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;11</td><td><a class="bx" href="../../archive/1940-07-06/boxscores_1940-07-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 6, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1940-07-06/boxscores_1940-07-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 7, 1940</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1940-07-07/boxscores_1940-07-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 11, 1940</td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1940-07-11/boxscores_1940-07-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 13, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>4&ndash;10</td><td><a class="bx" href="../../archive/1940-07-13/boxscores_1940-07-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 13, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>6&ndash;12</td><td><a class="bx" href="../../archive/1940-07-13/boxscores_1940-07-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 14, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Red Sox</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1940-07-14/boxscores_1940-07-14.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 14, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Red Sox</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1940-07-14/boxscores_1940-07-14.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 15, 1940</td><td><span class="opp">at Red Sox</span></td><td class="result-L">L</td><td>6&ndash;10</td><td><a class="bx" href="../../archive/1940-07-15/boxscores_1940-07-15.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 18, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;10</td><td><a class="bx" href="../../archive/1940-07-18/boxscores_1940-07-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 19, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;7</td><td><a class="bx" href="../../archive/1940-07-19/boxscores_1940-07-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 20, 1940</td><td><span class="opp">at Senators</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1940-07-20/boxscores_1940-07-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 21, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Senators</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1940-07-21/boxscores_1940-07-21.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 21, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Senators</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1940-07-21/boxscores_1940-07-21.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 23, 1940</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../archive/1940-07-23/boxscores_1940-07-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 24, 1940</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>14&ndash;12</td><td><a class="bx" href="../../archive/1940-07-24/boxscores_1940-07-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 25, 1940</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>8&ndash;13</td><td><a class="bx" href="../../archive/1940-07-25/boxscores_1940-07-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 26, 1940</td><td><span class="opp">vs Red Sox</span></td><td class="result-L">L</td><td>7&ndash;14</td><td><a class="bx" href="../../archive/1940-07-26/boxscores_1940-07-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 27, 1940</td><td><span class="opp">vs Red Sox</span></td><td class="result-W">W</td><td>13&ndash;5</td><td><a class="bx" href="../../archive/1940-07-27/boxscores_1940-07-27.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 28, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Red Sox</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1940-07-28/boxscores_1940-07-28.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 28, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Red Sox</span></td><td class="result-L">L</td><td>10&ndash;13</td><td><a class="bx" href="../../archive/1940-07-28/boxscores_1940-07-28.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 30, 1940</td><td><span class="opp">vs Senators</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../archive/1940-07-30/boxscores_1940-07-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 31, 1940</td><td><span class="opp">vs Senators</span></td><td class="result-L">L</td><td>5&ndash;13</td><td><a class="bx" href="../../archive/1940-07-31/boxscores_1940-07-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">August 1940</th></tr>
+    <tr><td class="d">Aug 2, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1940-08-02/boxscores_1940-08-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 3, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>7&ndash;11</td><td><a class="bx" href="../../archive/1940-08-03/boxscores_1940-08-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 4, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1940-08-04/boxscores_1940-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 4, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1940-08-04/boxscores_1940-08-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 5, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1940-08-05/boxscores_1940-08-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 5, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1940-08-05/boxscores_1940-08-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 6, 1940</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1940-08-06/boxscores_1940-08-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 7, 1940</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1940-08-07/boxscores_1940-08-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 8, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Indians</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1940-08-08/boxscores_1940-08-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 8, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Indians</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1940-08-08/boxscores_1940-08-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 9, 1940</td><td><span class="opp">vs Indians</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1940-08-09/boxscores_1940-08-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 11, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Indians</span></td><td class="result-L">L</td><td>4&ndash;12</td><td><a class="bx" href="../../archive/1940-08-11/boxscores_1940-08-11.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 11, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Indians</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1940-08-11/boxscores_1940-08-11.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 12, 1940</td><td><span class="opp">vs White Sox</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1940-08-12/boxscores_1940-08-12.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 13, 1940</td><td><span class="opp">vs White Sox</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1940-08-13/boxscores_1940-08-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 14, 1940</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>7&ndash;13</td><td><a class="bx" href="../../archive/1940-08-14/boxscores_1940-08-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 15, 1940</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1940-08-15/boxscores_1940-08-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 16, 1940</td><td><span class="opp">at Indians</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1940-08-16/boxscores_1940-08-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 17, 1940</td><td><span class="opp">at Indians</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1940-08-17/boxscores_1940-08-17.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 18, 1940</td><td><span class="opp">at Indians</span></td><td class="result-T">T</td><td>2&ndash;2</td><td><a class="bx" href="../../archive/1940-08-18/boxscores_1940-08-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 20, 1940</td><td><span class="opp">at Senators</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1940-08-20/boxscores_1940-08-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 21, 1940</td><td><span class="opp">at Senators</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1940-08-21/boxscores_1940-08-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 22, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1940-08-22/boxscores_1940-08-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 23, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1940-08-23/boxscores_1940-08-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 24, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1940-08-24/boxscores_1940-08-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 25, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Red Sox</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1940-08-25/boxscores_1940-08-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 25, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Red Sox</span></td><td class="result-L">L</td><td>3&ndash;17</td><td><a class="bx" href="../../archive/1940-08-25/boxscores_1940-08-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 26, 1940</td><td><span class="opp">at Red Sox</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1940-08-26/boxscores_1940-08-26.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 29, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>3&ndash;10</td><td><a class="bx" href="../../archive/1940-08-29/boxscores_1940-08-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 29, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Yankees</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1940-08-29/boxscores_1940-08-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 31, 1940</td><td><span class="opp">vs Tigers</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1940-08-31/boxscores_1940-08-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">September 1940</th></tr>
+    <tr><td class="d">Sep 1, 1940</td><td><span class="opp">vs Tigers</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1940-09-01/boxscores_1940-09-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 2, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Indians</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1940-09-02/boxscores_1940-09-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 2, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Indians</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1940-09-02/boxscores_1940-09-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 4, 1940</td><td><span class="opp">at White Sox</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1940-09-04/boxscores_1940-09-04.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 5, 1940</td><td><span class="opp">at White Sox</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1940-09-05/boxscores_1940-09-05.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 6, 1940</td><td><span class="opp">at White Sox</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1940-09-06/boxscores_1940-09-06.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 7, 1940</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1940-09-07/boxscores_1940-09-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 8, 1940</td><td><span class="opp">at Tigers</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1940-09-08/boxscores_1940-09-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 10, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1940-09-10/boxscores_1940-09-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 11, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1940-09-11/boxscores_1940-09-11.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 12, 1940</td><td><span class="opp">vs Senators</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1940-09-12/boxscores_1940-09-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 13, 1940</td><td><span class="opp">vs Senators</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1940-09-13/boxscores_1940-09-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 14, 1940</td><td><span class="opp">vs Senators</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1940-09-14/boxscores_1940-09-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 15, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>10&ndash;5</td><td><a class="bx" href="../../archive/1940-09-15/boxscores_1940-09-15.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 15, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1940-09-15/boxscores_1940-09-15.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Sep 16, 1940</td><td><span class="opp">vs Yankees</span></td><td class="result-W">W</td><td>16&ndash;4</td><td><a class="bx" href="../../archive/1940-09-16/boxscores_1940-09-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 17, 1940</td><td><span class="opp">vs Yankees</span></td><td class="result-L">L</td><td>0&ndash;9</td><td><a class="bx" href="../../archive/1940-09-17/boxscores_1940-09-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 18, 1940</td><td><span class="opp">vs Red Sox</span></td><td class="result-W">W</td><td>11&ndash;2</td><td><a class="bx" href="../../archive/1940-09-18/boxscores_1940-09-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 19, 1940</td><td><span class="opp">vs Red Sox</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1940-09-19/boxscores_1940-09-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 20, 1940</td><td><span class="opp">vs White Sox</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1940-09-20/boxscores_1940-09-20.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 21, 1940</td><td><span class="opp">vs White Sox</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1940-09-21/boxscores_1940-09-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 22, 1940</td><td><span class="opp">vs White Sox</span></td><td class="result-L">L</td><td>0&ndash;10</td><td><a class="bx" href="../../archive/1940-09-22/boxscores_1940-09-22.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 24, 1940</td><td><span class="opp">at Indians</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1940-09-24/boxscores_1940-09-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 25, 1940</td><td><span class="opp">at Indians</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1940-09-25/boxscores_1940-09-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 27, 1940</td><td><span class="opp">at White Sox</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1940-09-27/boxscores_1940-09-27.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 28, 1940</td><td><span class="opp">at White Sox</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1940-09-28/boxscores_1940-09-28.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 29, 1940</td><td><span class="opp">at White Sox</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1940-09-29/boxscores_1940-09-29.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+  </table>
+  <p class="navline"><a href="1939.html">&larr; 1939</a> &bull; <a href="../st-louis-browns.html">All St. Louis Browns seasons</a> &bull; <a href="1941.html">1941 &rarr;</a></p>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>

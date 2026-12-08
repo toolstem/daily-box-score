@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philadelphia Athletics &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="index.html">&larr; All teams</a></div>
+  <h2 class="section">Philadelphia Athletics</h2>
+  <p class="sub2">(now <a href="ath.html">Athletics</a>)</p>
+  <p class="teampagesub">1901&ndash;1954 &bull; 8212 games &bull; regular season 3885-4247-80</p>
+  <p class="navline"><a href="philadelphia-athletics/opponents.html">Games by opponent</a></p>
+  <h2 class="section">Seasons</h2>
+  <div class="decade">1950s</div>
+  <div class="yeargrid">
+    <a href="philadelphia-athletics/1954.html"><span class="yy">1954</span><span class="wl">51-103-2</span></a>
+    <a href="philadelphia-athletics/1953.html"><span class="yy">1953</span><span class="wl">59-95-3</span></a>
+    <a href="philadelphia-athletics/1952.html"><span class="yy">1952</span><span class="wl">79-75-1</span></a>
+    <a href="philadelphia-athletics/1951.html"><span class="yy">1951</span><span class="wl">70-84</span></a>
+    <a href="philadelphia-athletics/1950.html"><span class="yy">1950</span><span class="wl">52-102</span></a>
+  </div>
+  <div class="decade">1940s</div>
+  <div class="yeargrid">
+    <a href="philadelphia-athletics/1949.html"><span class="yy">1949</span><span class="wl">81-73</span></a>
+    <a href="philadelphia-athletics/1948.html"><span class="yy">1948</span><span class="wl">84-70</span></a>
+    <a href="philadelphia-athletics/1947.html"><span class="yy">1947</span><span class="wl">78-76-2</span></a>
+    <a href="philadelphia-athletics/1946.html"><span class="yy">1946</span><span class="wl">49-105-1</span></a>
+    <a href="philadelphia-athletics/1945.html"><span class="yy">1945</span><span class="wl">52-98-3</span></a>
+    <a href="philadelphia-athletics/1944.html"><span class="yy">1944</span><span class="wl">72-82-1</span></a>
+    <a href="philadelphia-athletics/1943.html"><span class="yy">1943</span><span class="wl">49-105-1</span></a>
+    <a href="philadelphia-athletics/1942.html"><span class="yy">1942</span><span class="wl">55-99</span></a>
+    <a href="philadelphia-athletics/1941.html"><span class="yy">1941</span><span class="wl">64-90</span></a>
+    <a href="philadelphia-athletics/1940.html"><span class="yy">1940</span><span class="wl">54-100</span></a>
+  </div>
+  <div class="decade">1930s</div>
+  <div class="yeargrid">
+    <a href="philadelphia-athletics/1939.html"><span class="yy">1939</span><span class="wl">55-97-1</span></a>
+    <a href="philadelphia-athletics/1938.html"><span class="yy">1938</span><span class="wl">53-99-2</span></a>
+    <a href="philadelphia-athletics/1937.html"><span class="yy">1937</span><span class="wl">54-97-3</span></a>
+    <a href="philadelphia-athletics/1936.html"><span class="yy">1936</span><span class="wl">53-100-1</span></a>
+    <a href="philadelphia-athletics/1935.html"><span class="yy">1935</span><span class="wl">58-91</span></a>
+    <a href="philadelphia-athletics/1934.html"><span class="yy">1934</span><span class="wl">68-82-3</span></a>
+    <a href="philadelphia-athletics/1933.html"><span class="yy">1933</span><span class="wl">79-72-1</span></a>
+    <a href="philadelphia-athletics/1932.html"><span class="yy">1932</span><span class="wl">94-60</span></a>
+    <a href="philadelphia-athletics/1931.html"><span class="yy">1931</span><span class="wl">107-45-1</span></a>
+    <a href="philadelphia-athletics/1930.html"><span class="yy">1930</span><span class="wl">102-52</span></a>
+  </div>
+  <div class="decade">1920s</div>
+  <div class="yeargrid">
+    <a href="philadelphia-athletics/1929.html"><span class="yy">1929</span><span class="wl">104-46-1</span></a>
+    <a href="philadelphia-athletics/1928.html"><span class="yy">1928</span><span class="wl">98-55</span></a>
+    <a href="philadelphia-athletics/1927.html"><span class="yy">1927</span><span class="wl">91-63-1</span></a>
+    <a href="philadelphia-athletics/1926.html"><span class="yy">1926</span><span class="wl">83-67</span></a>
+    <a href="philadelphia-athletics/1925.html"><span class="yy">1925</span><span class="wl">88-64-1</span></a>
+    <a href="philadelphia-athletics/1924.html"><span class="yy">1924</span><span class="wl">71-81</span></a>
+    <a href="philadelphia-athletics/1923.html"><span class="yy">1923</span><span class="wl">69-83-1</span></a>
+    <a href="philadelphia-athletics/1922.html"><span class="yy">1922</span><span class="wl">65-89-1</span></a>
+    <a href="philadelphia-athletics/1921.html"><span class="yy">1921</span><span class="wl">53-100-2</span></a>
+    <a href="philadelphia-athletics/1920.html"><span class="yy">1920</span><span class="wl">48-106-2</span></a>
+  </div>
+  <div class="decade">1910s</div>
+  <div class="yeargrid">
+    <a href="philadelphia-athletics/1919.html"><span class="yy">1919</span><span class="wl">36-104</span></a>
+    <a href="philadelphia-athletics/1918.html"><span class="yy">1918</span><span class="wl">52-76-2</span></a>
+    <a href="philadelphia-athletics/1917.html"><span class="yy">1917</span><span class="wl">55-98-1</span></a>
+    <a href="philadelphia-athletics/1916.html"><span class="yy">1916</span><span class="wl">36-117-1</span></a>
+    <a href="philadelphia-athletics/1915.html"><span class="yy">1915</span><span class="wl">43-109-2</span></a>
+    <a href="philadelphia-athletics/1914.html"><span class="yy">1914</span><span class="wl">98-53-6</span></a>
+    <a href="philadelphia-athletics/1913.html"><span class="yy">1913</span><span class="wl">96-57</span></a>
+    <a href="philadelphia-athletics/1912.html"><span class="yy">1912</span><span class="wl">90-62-1</span></a>
+    <a href="philadelphia-athletics/1911.html"><span class="yy">1911</span><span class="wl">101-50-1</span></a>
+    <a href="philadelphia-athletics/1910.html"><span class="yy">1910</span><span class="wl">102-48-5</span></a>
+  </div>
+  <div class="decade">1900s</div>
+  <div class="yeargrid">
+    <a href="philadelphia-athletics/1909.html"><span class="yy">1909</span><span class="wl">95-58</span></a>
+    <a href="philadelphia-athletics/1908.html"><span class="yy">1908</span><span class="wl">68-85-4</span></a>
+    <a href="philadelphia-athletics/1907.html"><span class="yy">1907</span><span class="wl">88-57-5</span></a>
+    <a href="philadelphia-athletics/1906.html"><span class="yy">1906</span><span class="wl">78-66-5</span></a>
+    <a href="philadelphia-athletics/1905.html"><span class="yy">1905</span><span class="wl">92-56-4</span></a>
+    <a href="philadelphia-athletics/1904.html"><span class="yy">1904</span><span class="wl">81-70-4</span></a>
+    <a href="philadelphia-athletics/1903.html"><span class="yy">1903</span><span class="wl">75-60-2</span></a>
+    <a href="philadelphia-athletics/1902.html"><span class="yy">1902</span><span class="wl">83-53-1</span></a>
+    <a href="philadelphia-athletics/1901.html"><span class="yy">1901</span><span class="wl">74-62-1</span></a>
+  </div>
+  <h2 class="section">Other Names of This Club</h2>
+  <ul class="names">
+    <li><a href="kansas-city-athletics.html">Kansas City Athletics</a> <span class="span">1955&ndash;1967</span></li>
+    <li><a href="oakland-athletics.html">Oakland Athletics</a> <span class="span">1968&ndash;2024</span></li>
+    <li><a href="ath.html">Athletics</a> <span class="span">2025&ndash;present</span></li>
+  </ul>
+  <p class="sub2">Records count the games in this archive; a few early games may be missing.</p>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>
