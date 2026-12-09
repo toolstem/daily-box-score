@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Washington Senators vs Athletics 1923&ndash;1943 &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../washington-senators-1901.html">&larr; Washington Senators</a> &bull; <a href="opponents.html">All opponents</a></div>
+  <h2 class="section">Washington Senators vs Athletics</h2>
+  <p class="teampagesub">All games: 636-646-23 &bull; 1305 games</p>
+  <p class="sub2"><span class="span">played as Philadelphia Athletics, Kansas City Athletics</span></p>
+  <p class="navline">Years: <a href="vs-ath.html">1944&ndash;1960</a> &bull; 1923&ndash;1943 &bull; <a href="vs-ath-1901.html">1901&ndash;1922</a></p>
+  <table class="archive">
+    <tr><th>Date</th><th>Game</th><th>W/L</th><th>Score</th><th>Box</th></tr>
+    <tr class="mhead"><th colspan="5">1943 &bull; 17-5</th></tr>
+    <tr><td class="d">Sep 12, 1943 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../archive/1943-09-12/boxscores_1943-09-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 12, 1943 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1943-09-12/boxscores_1943-09-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 11, 1943</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;1</td><td><a class="bx" href="../../archive/1943-09-11/boxscores_1943-09-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 10, 1943</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1943-09-10/boxscores_1943-09-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 29, 1943 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1943-08-29/boxscores_1943-08-29.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Aug 29, 1943 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1943-08-29/boxscores_1943-08-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 28, 1943</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1943-08-28/boxscores_1943-08-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 27, 1943 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1943-06-27/boxscores_1943-06-27.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jun 27, 1943 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>9&ndash;0</td><td><a class="bx" href="../../archive/1943-06-27/boxscores_1943-06-27.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 26, 1943</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1943-06-26/boxscores_1943-06-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 25, 1943</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1943-06-25/boxscores_1943-06-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 19, 1943</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1943-06-19/boxscores_1943-06-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 18, 1943</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1943-06-18/boxscores_1943-06-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 6, 1943</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/1943-05-06/boxscores_1943-05-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 5, 1943</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;1</td><td><a class="bx" href="../../archive/1943-05-05/boxscores_1943-05-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 4, 1943</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1943-05-04/boxscores_1943-05-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 29, 1943</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1943-04-29/boxscores_1943-04-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 28, 1943</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1943-04-28/boxscores_1943-04-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 27, 1943</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1943-04-27/boxscores_1943-04-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1943 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1943-04-25/boxscores_1943-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1943 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>12&ndash;2</td><td><a class="bx" href="../../archive/1943-04-25/boxscores_1943-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 20, 1943</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1943-04-20/boxscores_1943-04-20.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">1942 &bull; 12-10</th></tr>
+    <tr><td class="d">Sep 20, 1942 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1942-09-20/boxscores_1942-09-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 20, 1942 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>11&ndash;9</td><td><a class="bx" href="../../archive/1942-09-20/boxscores_1942-09-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 19, 1942 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>11&ndash;9</td><td><a class="bx" href="../../archive/1942-09-19/boxscores_1942-09-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 19, 1942 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1942-09-19/boxscores_1942-09-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 20, 1942 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1942-08-20/boxscores_1942-08-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 20, 1942 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1942-08-20/boxscores_1942-08-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 19, 1942</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;8</td><td><a class="bx" href="../../archive/1942-08-19/boxscores_1942-08-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 18, 1942</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1942-08-18/boxscores_1942-08-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 11, 1942</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1942-08-11/boxscores_1942-08-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 4, 1942 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>12&ndash;2</td><td><a class="bx" href="../../archive/1942-07-04/boxscores_1942-07-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 4, 1942 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1942-07-04/boxscores_1942-07-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 3, 1942</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1942-07-03/boxscores_1942-07-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 26, 1942</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1942-05-26/boxscores_1942-05-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 25, 1942</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1942-05-25/boxscores_1942-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 26, 1942 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1942-04-26/boxscores_1942-04-26.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 26, 1942 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1942-04-26/boxscores_1942-04-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 25, 1942</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>10&ndash;7</td><td><a class="bx" href="../../archive/1942-04-25/boxscores_1942-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 24, 1942</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1942-04-24/boxscores_1942-04-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 19, 1942 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1942-04-19/boxscores_1942-04-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 19, 1942 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1942-04-19/boxscores_1942-04-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 18, 1942</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>10&ndash;6</td><td><a class="bx" href="../../archive/1942-04-18/boxscores_1942-04-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 17, 1942</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1942-04-17/boxscores_1942-04-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1941 &bull; 11-11</th></tr>
+    <tr><td class="d">Sep 21, 1941 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1941-09-21/boxscores_1941-09-21.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 21, 1941 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1941-09-21/boxscores_1941-09-21.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 20, 1941</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1941-09-20/boxscores_1941-09-20.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 7, 1941 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1941-09-07/boxscores_1941-09-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 7, 1941 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1941-09-07/boxscores_1941-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 6, 1941 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1941-09-06/boxscores_1941-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 6, 1941 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1941-09-06/boxscores_1941-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 3, 1941</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>9&ndash;8</td><td><a class="bx" href="../../archive/1941-09-03/boxscores_1941-09-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 12, 1941</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../archive/1941-08-12/boxscores_1941-08-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 7, 1941</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1941-08-07/boxscores_1941-08-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 6, 1941</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1941-08-06/boxscores_1941-08-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 2, 1941</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1941-07-02/boxscores_1941-07-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 1, 1941</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;10</td><td><a class="bx" href="../../archive/1941-07-01/boxscores_1941-07-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 30, 1941 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;14</td><td><a class="bx" href="../../archive/1941-05-30/boxscores_1941-05-30.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 30, 1941 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1941-05-30/boxscores_1941-05-30.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 25, 1941</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1941-05-25/boxscores_1941-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 24, 1941 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1941-05-24/boxscores_1941-05-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 24, 1941 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>5&ndash;13</td><td><a class="bx" href="../../archive/1941-05-24/boxscores_1941-05-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 12, 1941</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1941-05-12/boxscores_1941-05-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 11, 1941</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>8&ndash;10</td><td><a class="bx" href="../../archive/1941-05-11/boxscores_1941-05-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 10, 1941</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1941-05-10/boxscores_1941-05-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 23, 1941</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;11</td><td><a class="bx" href="../../archive/1941-04-23/boxscores_1941-04-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1940 &bull; 14-8</th></tr>
+    <tr><td class="d">Sep 22, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1940-09-22/boxscores_1940-09-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 22, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1940-09-22/boxscores_1940-09-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 8, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../archive/1940-09-08/boxscores_1940-09-08.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 8, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1940-09-08/boxscores_1940-09-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 7, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>5&ndash;8</td><td><a class="bx" href="../../archive/1940-09-07/boxscores_1940-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 15, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1940-08-15/boxscores_1940-08-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 15, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1940-08-15/boxscores_1940-08-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 14, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1940-08-14/boxscores_1940-08-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 13, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1940-08-13/boxscores_1940-08-13.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 8, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1940-08-08/boxscores_1940-08-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 6, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>11&ndash;0</td><td><a class="bx" href="../../archive/1940-08-06/boxscores_1940-08-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 4, 1940 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../archive/1940-07-04/boxscores_1940-07-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 4, 1940 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1940-07-04/boxscores_1940-07-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 30, 1940 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>14&ndash;2</td><td><a class="bx" href="../../archive/1940-05-30/boxscores_1940-05-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 30, 1940 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1940-05-30/boxscores_1940-05-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 26, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1940-05-26/boxscores_1940-05-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1940-05-25/boxscores_1940-05-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 12, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1940-05-12/boxscores_1940-05-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 11, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;6</td><td><a class="bx" href="../../archive/1940-05-11/boxscores_1940-05-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 10, 1940</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1940-05-10/boxscores_1940-05-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 26, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1940-04-26/boxscores_1940-04-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1940</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1940-04-25/boxscores_1940-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1939 &bull; 12-8</th></tr>
+    <tr><td class="d">Sep 30, 1939</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../archive/1939-09-30/boxscores_1939-09-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 26, 1939</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;15</td><td><a class="bx" href="../../archive/1939-09-26/boxscores_1939-09-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 8, 1939</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1939-09-08/boxscores_1939-09-08.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 7, 1939</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>10&ndash;1</td><td><a class="bx" href="../../archive/1939-09-07/boxscores_1939-09-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 6, 1939</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1939-09-06/boxscores_1939-09-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 3, 1939</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/1939-09-03/boxscores_1939-09-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 2, 1939</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1939-09-02/boxscores_1939-09-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 9, 1939 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>10&ndash;3</td><td><a class="bx" href="../../archive/1939-07-09/boxscores_1939-07-09.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 9, 1939 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1939-07-09/boxscores_1939-07-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 8, 1939 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1939-07-08/boxscores_1939-07-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 8, 1939 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1939-07-08/boxscores_1939-07-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 6, 1939</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;9</td><td><a class="bx" href="../../archive/1939-07-06/boxscores_1939-07-06.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 2, 1939 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>13&ndash;2</td><td><a class="bx" href="../../archive/1939-07-02/boxscores_1939-07-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 2, 1939 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1939-07-02/boxscores_1939-07-02.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 1, 1939</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1939-07-01/boxscores_1939-07-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 30, 1939 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1939-05-30/boxscores_1939-05-30.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 30, 1939 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1939-05-30/boxscores_1939-05-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 29, 1939</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1939-05-29/boxscores_1939-05-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 27, 1939</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1939-04-27/boxscores_1939-04-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 20, 1939</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1939-04-20/boxscores_1939-04-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1938 &bull; 16-6</th></tr>
+    <tr><td class="d">Oct 2, 1938 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1938-10-02/boxscores_1938-10-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Oct 2, 1938 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1938-10-02/boxscores_1938-10-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 25, 1938 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1938-09-25/boxscores_1938-09-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 25, 1938 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1938-09-25/boxscores_1938-09-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 24, 1938</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1938-09-24/boxscores_1938-09-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 8, 1938</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1938-09-08/boxscores_1938-09-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 7, 1938</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1938-09-07/boxscores_1938-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 3, 1938</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../archive/1938-09-03/boxscores_1938-09-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 2, 1938</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1938-09-02/boxscores_1938-09-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 10, 1938 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1938-07-10/boxscores_1938-07-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 10, 1938 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1938-07-10/boxscores_1938-07-10.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 9, 1938</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1938-07-09/boxscores_1938-07-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 8, 1938</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>11&ndash;0</td><td><a class="bx" href="../../archive/1938-07-08/boxscores_1938-07-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 3, 1938 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>14&ndash;2</td><td><a class="bx" href="../../archive/1938-07-03/boxscores_1938-07-03.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 3, 1938 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1938-07-03/boxscores_1938-07-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 30, 1938 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;9</td><td><a class="bx" href="../../archive/1938-05-30/boxscores_1938-05-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 30, 1938 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1938-05-30/boxscores_1938-05-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 29, 1938</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1938-04-29/boxscores_1938-04-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 28, 1938</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1938-04-28/boxscores_1938-04-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 20, 1938</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>3&ndash;0</td><td><a class="bx" href="../../archive/1938-04-20/boxscores_1938-04-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 19, 1938</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>9&ndash;2</td><td><a class="bx" href="../../archive/1938-04-19/boxscores_1938-04-19.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 18, 1938</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>12&ndash;8</td><td><a class="bx" href="../../archive/1938-04-18/boxscores_1938-04-18.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">1937 &bull; 13-8-3</th></tr>
+    <tr><td class="d">Oct 3, 1937 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1937-10-03/boxscores_1937-10-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Oct 3, 1937 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1937-10-03/boxscores_1937-10-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Oct 2, 1937 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-T">T</td><td>6&ndash;6</td><td><a class="bx" href="../../archive/1937-10-02/boxscores_1937-10-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Oct 2, 1937 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;10</td><td><a class="bx" href="../../archive/1937-10-02/boxscores_1937-10-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 26, 1937</td><td><span class="opp">vs Athletics</span></td><td class="result-T">T</td><td>7&ndash;7</td><td><a class="bx" href="../../archive/1937-09-26/boxscores_1937-09-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 25, 1937</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1937-09-25/boxscores_1937-09-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 10, 1937</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1937-09-10/boxscores_1937-09-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 9, 1937 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>12&ndash;10</td><td><a class="bx" href="../../archive/1937-09-09/boxscores_1937-09-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 9, 1937 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>13&ndash;6</td><td><a class="bx" href="../../archive/1937-09-09/boxscores_1937-09-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 8, 1937 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1937-09-08/boxscores_1937-09-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 8, 1937 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1937-09-08/boxscores_1937-09-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 12, 1937</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1937-08-12/boxscores_1937-08-12.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 11, 1937</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1937-08-11/boxscores_1937-08-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 10, 1937 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1937-08-10/boxscores_1937-08-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 10, 1937 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>15&ndash;7</td><td><a class="bx" href="../../archive/1937-08-10/boxscores_1937-08-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 5, 1937 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-T">T</td><td>2&ndash;2</td><td><a class="bx" href="../../archive/1937-07-05/boxscores_1937-07-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 5, 1937 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1937-07-05/boxscores_1937-07-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 31, 1937 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/1937-05-31/boxscores_1937-05-31.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">May 31, 1937 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1937-05-31/boxscores_1937-05-31.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 2, 1937</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>10&ndash;7</td><td><a class="bx" href="../../archive/1937-05-02/boxscores_1937-05-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 1, 1937</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1937-05-01/boxscores_1937-05-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 24, 1937</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1937-04-24/boxscores_1937-04-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 23, 1937</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;7</td><td><a class="bx" href="../../archive/1937-04-23/boxscores_1937-04-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 19, 1937</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1937-04-19/boxscores_1937-04-19.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr class="mhead"><th colspan="5">1936 &bull; 16-6</th></tr>
+    <tr><td class="d">Sep 6, 1936 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1936-09-06/boxscores_1936-09-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 6, 1936 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1936-09-06/boxscores_1936-09-06.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 5, 1936</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1936-09-05/boxscores_1936-09-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 4, 1936</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1936-09-04/boxscores_1936-09-04.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 23, 1936 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;6</td><td><a class="bx" href="../../archive/1936-08-23/boxscores_1936-08-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 23, 1936 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;3</td><td><a class="bx" href="../../archive/1936-08-23/boxscores_1936-08-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 22, 1936 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1936-08-22/boxscores_1936-08-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 22, 1936 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>12&ndash;8</td><td><a class="bx" href="../../archive/1936-08-22/boxscores_1936-08-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 21, 1936</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1936-08-21/boxscores_1936-08-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 5, 1936</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../archive/1936-08-05/boxscores_1936-08-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 4, 1936</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1936-08-04/boxscores_1936-08-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 2, 1936</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1936-07-02/boxscores_1936-07-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 1, 1936 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>14&ndash;4</td><td><a class="bx" href="../../archive/1936-07-01/boxscores_1936-07-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 1, 1936 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>13&ndash;5</td><td><a class="bx" href="../../archive/1936-07-01/boxscores_1936-07-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 31, 1936</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1936-05-31/boxscores_1936-05-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 28, 1936 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1936-05-28/boxscores_1936-05-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 28, 1936 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1936-05-28/boxscores_1936-05-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 26, 1936</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1936-05-26/boxscores_1936-05-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 26, 1936</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>11&ndash;3</td><td><a class="bx" href="../../archive/1936-04-26/boxscores_1936-04-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1936</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>10&ndash;3</td><td><a class="bx" href="../../archive/1936-04-25/boxscores_1936-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 18, 1936</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1936-04-18/boxscores_1936-04-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 17, 1936</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1936-04-17/boxscores_1936-04-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1935 &bull; 12-10</th></tr>
+    <tr><td class="d">Sep 29, 1935</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>8&ndash;11</td><td><a class="bx" href="../../archive/1935-09-29/boxscores_1935-09-29.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 28, 1935 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;0</td><td><a class="bx" href="../../archive/1935-09-28/boxscores_1935-09-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 28, 1935 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1935-09-28/boxscores_1935-09-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 22, 1935 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>11&ndash;1</td><td><a class="bx" href="../../archive/1935-09-22/boxscores_1935-09-22.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 22, 1935 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>10&ndash;2</td><td><a class="bx" href="../../archive/1935-09-22/boxscores_1935-09-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 21, 1935 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1935-09-21/boxscores_1935-09-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 21, 1935 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1935-09-21/boxscores_1935-09-21.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 6, 1935</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>11&ndash;2</td><td><a class="bx" href="../../archive/1935-08-06/boxscores_1935-08-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 5, 1935</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>10&ndash;7</td><td><a class="bx" href="../../archive/1935-08-05/boxscores_1935-08-05.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 4, 1935 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1935-07-04/boxscores_1935-07-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 4, 1935 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1935-07-04/boxscores_1935-07-04.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 9, 1935</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1935-06-09/boxscores_1935-06-09.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 8, 1935</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1935-06-08/boxscores_1935-06-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 7, 1935</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>11&ndash;6</td><td><a class="bx" href="../../archive/1935-06-07/boxscores_1935-06-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 2, 1935</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1935-06-02/boxscores_1935-06-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 1, 1935 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1935-06-01/boxscores_1935-06-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 1, 1935 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;5</td><td><a class="bx" href="../../archive/1935-06-01/boxscores_1935-06-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1935</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;10</td><td><a class="bx" href="../../archive/1935-04-25/boxscores_1935-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 24, 1935</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1935-04-24/boxscores_1935-04-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 23, 1935</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1935-04-23/boxscores_1935-04-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 18, 1935</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1935-04-18/boxscores_1935-04-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 17, 1935</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1935-04-17/boxscores_1935-04-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1934 &bull; 9-11-2</th></tr>
+    <tr><td class="d">Sep 24, 1934 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1934-09-24/boxscores_1934-09-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 24, 1934 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1934-09-24/boxscores_1934-09-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 23, 1934 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-T">T</td><td>5&ndash;5</td><td><a class="bx" href="../../archive/1934-09-23/boxscores_1934-09-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 23, 1934 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1934-09-23/boxscores_1934-09-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 13, 1934</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;9</td><td><a class="bx" href="../../archive/1934-08-13/boxscores_1934-08-13.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 12, 1934</td><td><span class="opp">vs Athletics</span></td><td class="result-T">T</td><td>1&ndash;1</td><td><a class="bx" href="../../archive/1934-08-12/boxscores_1934-08-12.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 11, 1934</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1934-08-11/boxscores_1934-08-11.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 10, 1934</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../archive/1934-08-10/boxscores_1934-08-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Aug 1, 1934</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>11&ndash;7</td><td><a class="bx" href="../../archive/1934-08-01/boxscores_1934-08-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 31, 1934</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1934-07-31/boxscores_1934-07-31.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 4, 1934 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1934-07-04/boxscores_1934-07-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 4, 1934 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>9&ndash;10</td><td><a class="bx" href="../../archive/1934-07-04/boxscores_1934-07-04.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Jul 3, 1934</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>12&ndash;6</td><td><a class="bx" href="../../archive/1934-07-03/boxscores_1934-07-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 2, 1934</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1934-07-02/boxscores_1934-07-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 7, 1934</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1934-06-07/boxscores_1934-06-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 5, 1934 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1934-06-05/boxscores_1934-06-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 5, 1934 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1934-06-05/boxscores_1934-06-05.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 29, 1934</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1934-04-29/boxscores_1934-04-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 28, 1934</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1934-04-28/boxscores_1934-04-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 22, 1934</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1934-04-22/boxscores_1934-04-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 21, 1934</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;7</td><td><a class="bx" href="../../archive/1934-04-21/boxscores_1934-04-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 20, 1934</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../archive/1934-04-20/boxscores_1934-04-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1933 &bull; 11-11-1</th></tr>
+    <tr><td class="d">Oct 1, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1933-10-01/boxscores_1933-10-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 24, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;11</td><td><a class="bx" href="../../archive/1933-09-24/boxscores_1933-09-24.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 23, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1933-09-23/boxscores_1933-09-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 2, 1933 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1933-09-02/boxscores_1933-09-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 2, 1933 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1933-09-02/boxscores_1933-09-02.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 1, 1933</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;12</td><td><a class="bx" href="../../archive/1933-09-01/boxscores_1933-09-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 6, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>8&ndash;12</td><td><a class="bx" href="../../archive/1933-08-06/boxscores_1933-08-06.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 25, 1933</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1933-07-25/boxscores_1933-07-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 24, 1933 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>10&ndash;6</td><td><a class="bx" href="../../archive/1933-07-24/boxscores_1933-07-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 24, 1933 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1933-07-24/boxscores_1933-07-24.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 13, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>10&ndash;6</td><td><a class="bx" href="../../archive/1933-06-13/boxscores_1933-06-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 11, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>13&ndash;6</td><td><a class="bx" href="../../archive/1933-06-11/boxscores_1933-06-11.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 7, 1933</td><td><span class="opp">at Athletics</span></td><td class="result-T">T</td><td>13&ndash;13</td><td><a class="bx" href="../../archive/1933-06-07/boxscores_1933-06-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 6, 1933</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1933-06-06/boxscores_1933-06-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 5, 1933</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1933-06-05/boxscores_1933-06-05.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 28, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1933-05-28/boxscores_1933-05-28.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 30, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1933-04-30/boxscores_1933-04-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Apr 22, 1933</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>10&ndash;7</td><td><a class="bx" href="../../archive/1933-04-22/boxscores_1933-04-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 21, 1933</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1933-04-21/boxscores_1933-04-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 20, 1933</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;8</td><td><a class="bx" href="../../archive/1933-04-20/boxscores_1933-04-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 14, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1933-04-14/boxscores_1933-04-14.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 13, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>11&ndash;4</td><td><a class="bx" href="../../archive/1933-04-13/boxscores_1933-04-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 12, 1933</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1933-04-12/boxscores_1933-04-12.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1932 &bull; 12-10</th></tr>
+    <tr><td class="d">Sep 25, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1932-09-25/boxscores_1932-09-25.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 24, 1932</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;7</td><td><a class="bx" href="../../archive/1932-09-24/boxscores_1932-09-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 23, 1932</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1932-09-23/boxscores_1932-09-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 4, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1932-09-04/boxscores_1932-09-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 23, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1932-07-23/boxscores_1932-07-23.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jul 22, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;8</td><td><a class="bx" href="../../archive/1932-07-22/boxscores_1932-07-22.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 3, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1932-07-03/boxscores_1932-07-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 2, 1932 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1932-07-02/boxscores_1932-07-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 2, 1932 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1932-07-02/boxscores_1932-07-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 1, 1932</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>7&ndash;5</td><td><a class="bx" href="../../archive/1932-07-01/boxscores_1932-07-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 5, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>7&ndash;11</td><td><a class="bx" href="../../archive/1932-06-05/boxscores_1932-06-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 31, 1932</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1932-05-31/boxscores_1932-05-31.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 30, 1932 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>6&ndash;8</td><td><a class="bx" href="../../archive/1932-05-30/boxscores_1932-05-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 30, 1932 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;13</td><td><a class="bx" href="../../archive/1932-05-30/boxscores_1932-05-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Apr 30, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1932-04-30/boxscores_1932-04-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 29, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1932-04-29/boxscores_1932-04-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 28, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>10&ndash;4</td><td><a class="bx" href="../../archive/1932-04-28/boxscores_1932-04-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 24, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1932-04-24/boxscores_1932-04-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 19, 1932</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1932-04-19/boxscores_1932-04-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 18, 1932</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>15&ndash;7</td><td><a class="bx" href="../../archive/1932-04-18/boxscores_1932-04-18.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 17, 1932</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;11</td><td><a class="bx" href="../../archive/1932-04-17/boxscores_1932-04-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 16, 1932</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1932-04-16/boxscores_1932-04-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1931 &bull; 11-11-1</th></tr>
+    <tr><td class="d">Sep 9, 1931</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1931-09-09/boxscores_1931-09-09.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 8, 1931</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;10</td><td><a class="bx" href="../../archive/1931-09-08/boxscores_1931-09-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 2, 1931</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;2</td><td><a class="bx" href="../../archive/1931-09-02/boxscores_1931-09-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 1, 1931</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1931-09-01/boxscores_1931-09-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 30, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1931-08-30/boxscores_1931-08-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 3, 1931 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1931-08-03/boxscores_1931-08-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 3, 1931 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1931-08-03/boxscores_1931-08-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 2, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>10&ndash;6</td><td><a class="bx" href="../../archive/1931-08-02/boxscores_1931-08-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 1, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1931-08-01/boxscores_1931-08-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 13, 1931 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1931-07-13/boxscores_1931-07-13.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 13, 1931 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;12</td><td><a class="bx" href="../../archive/1931-07-13/boxscores_1931-07-13.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 8, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1931-07-08/boxscores_1931-07-08.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 7, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1931-07-07/boxscores_1931-07-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 6, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-T">T</td><td>0&ndash;0</td><td><a class="bx" href="../../archive/1931-07-06/boxscores_1931-07-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 5, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1931-07-05/boxscores_1931-07-05.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 3, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1931-05-03/boxscores_1931-05-03.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1931</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1931-04-25/boxscores_1931-04-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 24, 1931</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;10</td><td><a class="bx" href="../../archive/1931-04-24/boxscores_1931-04-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 22, 1931</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;5</td><td><a class="bx" href="../../archive/1931-04-22/boxscores_1931-04-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 18, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1931-04-18/boxscores_1931-04-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 16, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1931-04-16/boxscores_1931-04-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 15, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;1</td><td><a class="bx" href="../../archive/1931-04-15/boxscores_1931-04-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 14, 1931</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1931-04-14/boxscores_1931-04-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1930 &bull; 12-10</th></tr>
+    <tr><td class="d">Sep 28, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1930-09-28/boxscores_1930-09-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 7, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1930-09-07/boxscores_1930-09-07.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 26, 1930</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>9&ndash;10</td><td><a class="bx" href="../../archive/1930-08-26/boxscores_1930-08-26.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 25, 1930</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1930-08-25/boxscores_1930-08-25.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 24, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1930-08-24/boxscores_1930-08-24.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Aug 7, 1930</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1930-08-07/boxscores_1930-08-07.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Aug 6, 1930</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;1</td><td><a class="bx" href="../../archive/1930-08-06/boxscores_1930-08-06.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 31, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1930-07-31/boxscores_1930-07-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 30, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1930-07-30/boxscores_1930-07-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 1, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>6&ndash;9</td><td><a class="bx" href="../../archive/1930-06-01/boxscores_1930-06-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 31, 1930</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;7</td><td><a class="bx" href="../../archive/1930-05-31/boxscores_1930-05-31.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 30, 1930 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>11&ndash;15</td><td><a class="bx" href="../../archive/1930-05-30/boxscores_1930-05-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 30, 1930 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1930-05-30/boxscores_1930-05-30.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 18, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1930-05-18/boxscores_1930-05-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 17, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>16&ndash;5</td><td><a class="bx" href="../../archive/1930-05-17/boxscores_1930-05-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 16, 1930 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1930-05-16/boxscores_1930-05-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 16, 1930 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1930-05-16/boxscores_1930-05-16.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 27, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>11&ndash;6</td><td><a class="bx" href="../../archive/1930-04-27/boxscores_1930-04-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 26, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1930-04-26/boxscores_1930-04-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 25, 1930</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1930-04-25/boxscores_1930-04-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 21, 1930</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1930-04-21/boxscores_1930-04-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 19, 1930</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;9</td><td><a class="bx" href="../../archive/1930-04-19/boxscores_1930-04-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1929 &bull; 4-16</th></tr>
+    <tr><td class="d">Sep 22, 1929</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1929-09-22/boxscores_1929-09-22.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 1, 1929</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>12&ndash;3</td><td><a class="bx" href="../../archive/1929-09-01/boxscores_1929-09-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 3, 1929</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;9</td><td><a class="bx" href="../../archive/1929-07-03/boxscores_1929-07-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jul 2, 1929 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1929-07-02/boxscores_1929-07-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 2, 1929 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1929-07-02/boxscores_1929-07-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 30, 1929</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>12&ndash;2</td><td><a class="bx" href="../../archive/1929-06-30/boxscores_1929-06-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 18, 1929</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1929-06-18/boxscores_1929-06-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 26, 1929</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1929-05-26/boxscores_1929-05-26.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 25, 1929</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1929-05-25/boxscores_1929-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 24, 1929</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;10</td><td><a class="bx" href="../../archive/1929-05-24/boxscores_1929-05-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 23, 1929 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>8&ndash;9</td><td><a class="bx" href="../../archive/1929-05-23/boxscores_1929-05-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 23, 1929 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>8&ndash;9</td><td><a class="bx" href="../../archive/1929-05-23/boxscores_1929-05-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 19, 1929</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;7</td><td><a class="bx" href="../../archive/1929-05-19/boxscores_1929-05-19.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 18, 1929 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1929-05-18/boxscores_1929-05-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 18, 1929 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1929-05-18/boxscores_1929-05-18.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 17, 1929</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1929-05-17/boxscores_1929-05-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 24, 1929</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;9</td><td><a class="bx" href="../../archive/1929-04-24/boxscores_1929-04-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 23, 1929</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1929-04-23/boxscores_1929-04-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 18, 1929</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1929-04-18/boxscores_1929-04-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 17, 1929</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;13</td><td><a class="bx" href="../../archive/1929-04-17/boxscores_1929-04-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr class="mhead"><th colspan="5">1928 &bull; 10-12</th></tr>
+    <tr><td class="d">Sep 4, 1928</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;9</td><td><a class="bx" href="../../archive/1928-09-04/boxscores_1928-09-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 3, 1928 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1928-09-03/boxscores_1928-09-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 3, 1928 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/1928-09-03/boxscores_1928-09-03.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 11, 1928</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1928-08-11/boxscores_1928-08-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 10, 1928</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;8</td><td><a class="bx" href="../../archive/1928-08-10/boxscores_1928-08-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Aug 9, 1928</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;8</td><td><a class="bx" href="../../archive/1928-08-09/boxscores_1928-08-09.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jul 23, 1928</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1928-07-23/boxscores_1928-07-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 30, 1928</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1928-06-30/boxscores_1928-06-30.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 26, 1928</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1928-06-26/boxscores_1928-06-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 25, 1928 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;2</td><td><a class="bx" href="../../archive/1928-06-25/boxscores_1928-06-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 25, 1928 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1928-06-25/boxscores_1928-06-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 24, 1928</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;3</td><td><a class="bx" href="../../archive/1928-06-24/boxscores_1928-06-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 23, 1928 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;5</td><td><a class="bx" href="../../archive/1928-06-23/boxscores_1928-06-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 23, 1928 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;6</td><td><a class="bx" href="../../archive/1928-06-23/boxscores_1928-06-23.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">May 27, 1928</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1928-05-27/boxscores_1928-05-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 23, 1928</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1928-05-23/boxscores_1928-05-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 22, 1928</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1928-05-22/boxscores_1928-05-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 21, 1928 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1928-05-21/boxscores_1928-05-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 21, 1928 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1928-05-21/boxscores_1928-05-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 26, 1928</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;10</td><td><a class="bx" href="../../archive/1928-04-26/boxscores_1928-04-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 18, 1928</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>11&ndash;6</td><td><a class="bx" href="../../archive/1928-04-18/boxscores_1928-04-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 16, 1928</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1928-04-16/boxscores_1928-04-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1927 &bull; 10-12</th></tr>
+    <tr><td class="d">Oct 2, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../archive/1927-10-02/boxscores_1927-10-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 6, 1927 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;4</td><td><a class="bx" href="../../archive/1927-09-06/boxscores_1927-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 6, 1927 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>14&ndash;9</td><td><a class="bx" href="../../archive/1927-09-06/boxscores_1927-09-06.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 5, 1927 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1927-09-05/boxscores_1927-09-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Sep 5, 1927 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1927-09-05/boxscores_1927-09-05.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Aug 31, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1927-08-31/boxscores_1927-08-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jul 2, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1927-07-02/boxscores_1927-07-02.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jul 1, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1927-07-01/boxscores_1927-07-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 30, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1927-06-30/boxscores_1927-06-30.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 29, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1927-06-29/boxscores_1927-06-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 23, 1927</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1927-06-23/boxscores_1927-06-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 22, 1927 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;13</td><td><a class="bx" href="../../archive/1927-06-22/boxscores_1927-06-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 22, 1927 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;2</td><td><a class="bx" href="../../archive/1927-06-22/boxscores_1927-06-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 21, 1927 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;8</td><td><a class="bx" href="../../archive/1927-06-21/boxscores_1927-06-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 21, 1927 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1927-06-21/boxscores_1927-06-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 29, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1927-05-29/boxscores_1927-05-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 29, 1927</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1927-04-29/boxscores_1927-04-29.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 28, 1927</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;15</td><td><a class="bx" href="../../archive/1927-04-28/boxscores_1927-04-28.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 19, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1927-04-19/boxscores_1927-04-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 18, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1927-04-18/boxscores_1927-04-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 17, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;13</td><td><a class="bx" href="../../archive/1927-04-17/boxscores_1927-04-17.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 16, 1927</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>7&ndash;8</td><td><a class="bx" href="../../archive/1927-04-16/boxscores_1927-04-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1926 &bull; 12-7</th></tr>
+    <tr><td class="d">Aug 15, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1926-08-15/boxscores_1926-08-15.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 27, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1926-06-27/boxscores_1926-06-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 26, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1926-06-26/boxscores_1926-06-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 24, 1926 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1926-06-24/boxscores_1926-06-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 24, 1926 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;6</td><td><a class="bx" href="../../archive/1926-06-24/boxscores_1926-06-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 27, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1926-05-27/boxscores_1926-05-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 26, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1926-05-26/boxscores_1926-05-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 1926 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>6&ndash;7</td><td><a class="bx" href="../../archive/1926-05-25/boxscores_1926-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 25, 1926 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>17&ndash;12</td><td><a class="bx" href="../../archive/1926-05-25/boxscores_1926-05-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 23, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;5</td><td><a class="bx" href="../../archive/1926-05-23/boxscores_1926-05-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 2, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1926-05-02/boxscores_1926-05-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 24, 1926</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;4</td><td><a class="bx" href="../../archive/1926-04-24/boxscores_1926-04-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 23, 1926</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>9&ndash;5</td><td><a class="bx" href="../../archive/1926-04-23/boxscores_1926-04-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 22, 1926</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;2</td><td><a class="bx" href="../../archive/1926-04-22/boxscores_1926-04-22.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 21, 1926</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1926-04-21/boxscores_1926-04-21.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 16, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1926-04-16/boxscores_1926-04-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 15, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;9</td><td><a class="bx" href="../../archive/1926-04-15/boxscores_1926-04-15.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 14, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>3&ndash;1</td><td><a class="bx" href="../../archive/1926-04-14/boxscores_1926-04-14.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 13, 1926</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>1&ndash;0</td><td><a class="bx" href="../../archive/1926-04-13/boxscores_1926-04-13.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1925 &bull; 13-7-1</th></tr>
+    <tr><td class="d">Sep 13, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-T">T</td><td>6&ndash;6</td><td><a class="bx" href="../../archive/1925-09-13/boxscores_1925-09-13.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 1925</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;9</td><td><a class="bx" href="../../archive/1925-09-09/boxscores_1925-09-09.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 8, 1925</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1925-09-08/boxscores_1925-09-08.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 7, 1925 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>7&ndash;6</td><td><a class="bx" href="../../archive/1925-09-07/boxscores_1925-09-07.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 7, 1925 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1925-09-07/boxscores_1925-09-07.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 2, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;5</td><td><a class="bx" href="../../archive/1925-09-02/boxscores_1925-09-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 1, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;3</td><td><a class="bx" href="../../archive/1925-09-01/boxscores_1925-09-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 30, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;0</td><td><a class="bx" href="../../archive/1925-06-30/boxscores_1925-06-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 29, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1925-06-29/boxscores_1925-06-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 28, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;1</td><td><a class="bx" href="../../archive/1925-06-28/boxscores_1925-06-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 27, 1925</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1925-06-27/boxscores_1925-06-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 26, 1925</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1925-06-26/boxscores_1925-06-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 31, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1925-05-31/boxscores_1925-05-31.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 28, 1925 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;9</td><td><a class="bx" href="../../archive/1925-05-28/boxscores_1925-05-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 28, 1925 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;11</td><td><a class="bx" href="../../archive/1925-05-28/boxscores_1925-05-28.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 27, 1925</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>10&ndash;9</td><td><a class="bx" href="../../archive/1925-05-27/boxscores_1925-05-27.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">May 26, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>11&ndash;2</td><td><a class="bx" href="../../archive/1925-05-26/boxscores_1925-05-26.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">May 2, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1925-05-02/boxscores_1925-05-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">May 1, 1925</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>9&ndash;4</td><td><a class="bx" href="../../archive/1925-05-01/boxscores_1925-05-01.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 21, 1925</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1925-04-21/boxscores_1925-04-21.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Apr 18, 1925</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1925-04-18/boxscores_1925-04-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1924 &bull; 15-7</th></tr>
+    <tr><td class="d">Sep 11, 1924</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1924-09-11/boxscores_1924-09-11.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 10, 1924 <span class="gm">Game 2</span></td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;5</td><td><a class="bx" href="../../archive/1924-09-10/boxscores_1924-09-10.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 10, 1924 <span class="gm">Game 1</span></td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;2</td><td><a class="bx" href="../../archive/1924-09-10/boxscores_1924-09-10.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Sep 8, 1924</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;4</td><td><a class="bx" href="../../archive/1924-09-08/boxscores_1924-09-08.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 1, 1924 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1924-09-01/boxscores_1924-09-01.pdf#page=6" aria-label="Box score, page 6">p.&nbsp;6</a></td></tr>
+    <tr><td class="d">Sep 1, 1924 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1924-09-01/boxscores_1924-09-01.pdf#page=5" aria-label="Box score, page 5">p.&nbsp;5</a></td></tr>
+    <tr><td class="d">Jun 28, 1924 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1924-06-28/boxscores_1924-06-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 28, 1924 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;1</td><td><a class="bx" href="../../archive/1924-06-28/boxscores_1924-06-28.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 26, 1924 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;1</td><td><a class="bx" href="../../archive/1924-06-26/boxscores_1924-06-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 26, 1924 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;0</td><td><a class="bx" href="../../archive/1924-06-26/boxscores_1924-06-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 22, 1924</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;4</td><td><a class="bx" href="../../archive/1924-06-22/boxscores_1924-06-22.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 21, 1924</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>11&ndash;3</td><td><a class="bx" href="../../archive/1924-06-21/boxscores_1924-06-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 20, 1924</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1924-06-20/boxscores_1924-06-20.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 2, 1924</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>8&ndash;3</td><td><a class="bx" href="../../archive/1924-06-02/boxscores_1924-06-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">May 4, 1924</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1924-05-04/boxscores_1924-05-04.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 26, 1924</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1924-04-26/boxscores_1924-04-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 25, 1924</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>5&ndash;6</td><td><a class="bx" href="../../archive/1924-04-25/boxscores_1924-04-25.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 24, 1924</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>4&ndash;3</td><td><a class="bx" href="../../archive/1924-04-24/boxscores_1924-04-24.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 23, 1924</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>4&ndash;6</td><td><a class="bx" href="../../archive/1924-04-23/boxscores_1924-04-23.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 17, 1924</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1924-04-17/boxscores_1924-04-17.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Apr 16, 1924</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1924-04-16/boxscores_1924-04-16.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 15, 1924</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>4&ndash;0</td><td><a class="bx" href="../../archive/1924-04-15/boxscores_1924-04-15.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr class="mhead"><th colspan="5">1923 &bull; 7-15-1</th></tr>
+    <tr><td class="d">Oct 3, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>8&ndash;12</td><td><a class="bx" href="../../archive/1923-10-03/boxscores_1923-10-03.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Oct 2, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;6</td><td><a class="bx" href="../../archive/1923-10-02/boxscores_1923-10-02.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Oct 1, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>3&ndash;4</td><td><a class="bx" href="../../archive/1923-10-01/boxscores_1923-10-01.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Sep 30, 1923</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>7&ndash;4</td><td><a class="bx" href="../../archive/1923-09-30/boxscores_1923-09-30.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Sep 29, 1923</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>0&ndash;2</td><td><a class="bx" href="../../archive/1923-09-29/boxscores_1923-09-29.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Sep 9, 1923</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;5</td><td><a class="bx" href="../../archive/1923-09-09/boxscores_1923-09-09.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 26, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>7&ndash;16</td><td><a class="bx" href="../../archive/1923-06-26/boxscores_1923-06-26.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 25, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>0&ndash;3</td><td><a class="bx" href="../../archive/1923-06-25/boxscores_1923-06-25.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 24, 1923</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>8&ndash;0</td><td><a class="bx" href="../../archive/1923-06-24/boxscores_1923-06-24.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 23, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>5&ndash;10</td><td><a class="bx" href="../../archive/1923-06-23/boxscores_1923-06-23.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 22, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>3&ndash;2</td><td><a class="bx" href="../../archive/1923-06-22/boxscores_1923-06-22.pdf#page=1" aria-label="Box score, page 1">p.&nbsp;1</a></td></tr>
+    <tr><td class="d">Jun 3, 1923</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>6&ndash;2</td><td><a class="bx" href="../../archive/1923-06-03/boxscores_1923-06-03.pdf#page=2" aria-label="Box score, page 2">p.&nbsp;2</a></td></tr>
+    <tr><td class="d">Jun 2, 1923 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>5&ndash;3</td><td><a class="bx" href="../../archive/1923-06-02/boxscores_1923-06-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 2, 1923 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>5&ndash;7</td><td><a class="bx" href="../../archive/1923-06-02/boxscores_1923-06-02.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Jun 1, 1923 <span class="gm">Game 2</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1923-06-01/boxscores_1923-06-01.pdf#page=4" aria-label="Box score, page 4">p.&nbsp;4</a></td></tr>
+    <tr><td class="d">Jun 1, 1923 <span class="gm">Game 1</span></td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>4&ndash;7</td><td><a class="bx" href="../../archive/1923-06-01/boxscores_1923-06-01.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 29, 1923</td><td><span class="opp">vs Athletics</span></td><td class="result-L">L</td><td>2&ndash;3</td><td><a class="bx" href="../../archive/1923-04-29/boxscores_1923-04-29.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 27, 1923</td><td><span class="opp">vs Athletics</span></td><td class="result-T">T</td><td>10&ndash;10</td><td><a class="bx" href="../../archive/1923-04-27/boxscores_1923-04-27.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 26, 1923</td><td><span class="opp">vs Athletics</span></td><td class="result-W">W</td><td>2&ndash;1</td><td><a class="bx" href="../../archive/1923-04-26/boxscores_1923-04-26.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 21, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-W">W</td><td>6&ndash;4</td><td><a class="bx" href="../../archive/1923-04-21/boxscores_1923-04-21.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 20, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;6</td><td><a class="bx" href="../../archive/1923-04-20/boxscores_1923-04-20.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 19, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>2&ndash;4</td><td><a class="bx" href="../../archive/1923-04-19/boxscores_1923-04-19.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+    <tr><td class="d">Apr 18, 1923</td><td><span class="opp">at Athletics</span></td><td class="result-L">L</td><td>1&ndash;3</td><td><a class="bx" href="../../archive/1923-04-18/boxscores_1923-04-18.pdf#page=3" aria-label="Box score, page 3">p.&nbsp;3</a></td></tr>
+  </table>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>
