@@ -184,6 +184,37 @@
   @media (max-width: 520px) {
     .nameplate h1 { font-size: 32px; }
   }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
 </style>
 </head>
 <body>
@@ -191,7 +222,7 @@
   <div class="dateline">Every morning &bull; Monday, December 7, 2026</div>
   <div class="nameplate">
     <h1>The Daily Box Score</h1>
-    <div class="tagline">Complete Major League box scores.</div>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
   </div>
 
   <h2 class="section">Latest Edition</h2>
@@ -265,64 +296,116 @@
     <a href="season/1972.html"><span class="mname">1972</span><br><span class="count">170 editions</span></a>
     <a href="season/1971.html"><span class="mname">1971</span><br><span class="count">176 editions</span></a>
     <a href="season/1970.html"><span class="mname">1970</span><br><span class="count">176 editions</span></a>
+    <a href="season/1969.html"><span class="mname">1969</span><br><span class="count">174 editions</span></a>
+    <a href="season/1968.html"><span class="mname">1968</span><br><span class="count">170 editions</span></a>
+    <a href="season/1967.html"><span class="mname">1967</span><br><span class="count">173 editions</span></a>
+    <a href="season/1966.html"><span class="mname">1966</span><br><span class="count">170 editions</span></a>
+    <a href="season/1965.html"><span class="mname">1965</span><br><span class="count">172 editions</span></a>
+    <a href="season/1964.html"><span class="mname">1964</span><br><span class="count">173 editions</span></a>
+    <a href="season/1963.html"><span class="mname">1963</span><br><span class="count">172 editions</span></a>
+    <a href="season/1962.html"><span class="mname">1962</span><br><span class="count">174 editions</span></a>
+    <a href="season/1961.html"><span class="mname">1961</span><br><span class="count">169 editions</span></a>
+    <a href="season/1960.html"><span class="mname">1960</span><br><span class="count">170 editions</span></a>
+    <a href="season/1959.html"><span class="mname">1959</span><br><span class="count">169 editions</span></a>
+    <a href="season/1958.html"><span class="mname">1958</span><br><span class="count">164 editions</span></a>
+    <a href="season/1957.html"><span class="mname">1957</span><br><span class="count">161 editions</span></a>
+    <a href="season/1956.html"><span class="mname">1956</span><br><span class="count">162 editions</span></a>
+    <a href="season/1955.html"><span class="mname">1955</span><br><span class="count">157 editions</span></a>
+    <a href="season/1954.html"><span class="mname">1954</span><br><span class="count">161 editions</span></a>
+    <a href="season/1953.html"><span class="mname">1953</span><br><span class="count">159 editions</span></a>
+    <a href="season/1952.html"><span class="mname">1952</span><br><span class="count">161 editions</span></a>
+    <a href="season/1951.html"><span class="mname">1951</span><br><span class="count">165 editions</span></a>
+    <a href="season/1950.html"><span class="mname">1950</span><br><span class="count">161 editions</span></a>
+    <a href="season/1949.html"><span class="mname">1949</span><br><span class="count">162 editions</span></a>
+    <a href="season/1948.html"><span class="mname">1948</span><br><span class="count">163 editions</span></a>
+    <a href="season/1947.html"><span class="mname">1947</span><br><span class="count">163 editions</span></a>
+    <a href="season/1946.html"><span class="mname">1946</span><br><span class="count">163 editions</span></a>
+    <a href="season/1945.html"><span class="mname">1945</span><br><span class="count">155 editions</span></a>
+    <a href="season/1944.html"><span class="mname">1944</span><br><span class="count">153 editions</span></a>
+    <a href="season/1943.html"><span class="mname">1943</span><br><span class="count">153 editions</span></a>
+    <a href="season/1942.html"><span class="mname">1942</span><br><span class="count">162 editions</span></a>
+    <a href="season/1941.html"><span class="mname">1941</span><br><span class="count">163 editions</span></a>
+    <a href="season/1940.html"><span class="mname">1940</span><br><span class="count">162 editions</span></a>
+    <a href="season/1939.html"><span class="mname">1939</span><br><span class="count">162 editions</span></a>
+    <a href="season/1938.html"><span class="mname">1938</span><br><span class="count">163 editions</span></a>
+    <a href="season/1937.html"><span class="mname">1937</span><br><span class="count">156 editions</span></a>
+    <a href="season/1936.html"><span class="mname">1936</span><br><span class="count">161 editions</span></a>
+    <a href="season/1935.html"><span class="mname">1935</span><br><span class="count">161 editions</span></a>
+    <a href="season/1934.html"><span class="mname">1934</span><br><span class="count">160 editions</span></a>
+    <a href="season/1933.html"><span class="mname">1933</span><br><span class="count">171 editions</span></a>
+    <a href="season/1932.html"><span class="mname">1932</span><br><span class="count">167 editions</span></a>
+    <a href="season/1931.html"><span class="mname">1931</span><br><span class="count">167 editions</span></a>
+    <a href="season/1930.html"><span class="mname">1930</span><br><span class="count">168 editions</span></a>
+    <a href="season/1929.html"><span class="mname">1929</span><br><span class="count">173 editions</span></a>
+    <a href="season/1928.html"><span class="mname">1928</span><br><span class="count">173 editions</span></a>
+    <a href="season/1927.html"><span class="mname">1927</span><br><span class="count">174 editions</span></a>
+    <a href="season/1926.html"><span class="mname">1926</span><br><span class="count">169 editions</span></a>
+    <a href="season/1925.html"><span class="mname">1925</span><br><span class="count">172 editions</span></a>
+    <a href="season/1924.html"><span class="mname">1924</span><br><span class="count">169 editions</span></a>
+    <a href="season/1923.html"><span class="mname">1923</span><br><span class="count">172 editions</span></a>
+    <a href="season/1922.html"><span class="mname">1922</span><br><span class="count">173 editions</span></a>
+    <a href="season/1921.html"><span class="mname">1921</span><br><span class="count">173 editions</span></a>
+    <a href="season/1920.html"><span class="mname">1920</span><br><span class="count">172 editions</span></a>
+    <a href="season/1919.html"><span class="mname">1919</span><br><span class="count">161 editions</span></a>
+    <a href="season/1918.html"><span class="mname">1918</span><br><span class="count">141 editions</span></a>
+    <a href="season/1917.html"><span class="mname">1917</span><br><span class="count">176 editions</span></a>
+    <a href="season/1916.html"><span class="mname">1916</span><br><span class="count">177 editions</span></a>
+    <a href="season/1915.html"><span class="mname">1915</span><br><span class="count">176 editions</span></a>
+    <a href="season/1914.html"><span class="mname">1914</span><br><span class="count">177 editions</span></a>
+    <a href="season/1913.html"><span class="mname">1913</span><br><span class="count">179 editions</span></a>
+    <a href="season/1912.html"><span class="mname">1912</span><br><span class="count">179 editions</span></a>
+    <a href="season/1911.html"><span class="mname">1911</span><br><span class="count">182 editions</span></a>
+    <a href="season/1910.html"><span class="mname">1910</span><br><span class="count">184 editions</span></a>
+    <a href="season/1909.html"><span class="mname">1909</span><br><span class="count">178 editions</span></a>
+    <a href="season/1908.html"><span class="mname">1908</span><br><span class="count">177 editions</span></a>
+    <a href="season/1907.html"><span class="mname">1907</span><br><span class="count">179 editions</span></a>
+    <a href="season/1906.html"><span class="mname">1906</span><br><span class="count">179 editions</span></a>
+    <a href="season/1905.html"><span class="mname">1905</span><br><span class="count">178 editions</span></a>
+    <a href="season/1904.html"><span class="mname">1904</span><br><span class="count">180 editions</span></a>
+    <a href="season/1903.html"><span class="mname">1903</span><br><span class="count">167 editions</span></a>
+    <a href="season/1902.html"><span class="mname">1902</span><br><span class="count">171 editions</span></a>
+    <a href="season/1901.html"><span class="mname">1901</span><br><span class="count">168 editions</span></a>
   </div>
 
   <h2 class="section">Browse by Team</h2>
   <div class="teams">
-    <a href="teams/ana.html"><span class="tabbr">ANA</span><br><span class="tnick">Angels</span></a>
-    <a href="teams/az.html"><span class="tabbr">AZ</span><br><span class="tnick">Diamondbacks</span></a>
-    <a href="teams/ari.html"><span class="tabbr">ARI</span><br><span class="tnick">Diamondbacks</span></a>
+    <a href="teams/az.html"><span class="tabbr">AZ</span><br><span class="tnick">Arizona Diamondbacks</span></a>
     <a href="teams/ath.html"><span class="tabbr">ATH</span><br><span class="tnick">Athletics</span></a>
-    <a href="teams/atl.html"><span class="tabbr">ATL</span><br><span class="tnick">Braves</span></a>
-    <a href="teams/bal.html"><span class="tabbr">BAL</span><br><span class="tnick">Orioles</span></a>
-    <a href="teams/bos.html"><span class="tabbr">BOS</span><br><span class="tnick">Red Sox</span></a>
-    <a href="teams/cal.html"><span class="tabbr">CAL</span><br><span class="tnick">Angels</span></a>
-    <a href="teams/chc.html"><span class="tabbr">CHC</span><br><span class="tnick">Cubs</span></a>
-    <a href="teams/chn.html"><span class="tabbr">CHN</span><br><span class="tnick">Cubs</span></a>
-    <a href="teams/cws.html"><span class="tabbr">CWS</span><br><span class="tnick">White Sox</span></a>
-    <a href="teams/cha.html"><span class="tabbr">CHA</span><br><span class="tnick">White Sox</span></a>
-    <a href="teams/cin.html"><span class="tabbr">CIN</span><br><span class="tnick">Reds</span></a>
-    <a href="teams/cle.html"><span class="tabbr">CLE</span><br><span class="tnick">Indians</span></a>
-    <a href="teams/col.html"><span class="tabbr">COL</span><br><span class="tnick">Rockies</span></a>
-    <a href="teams/det.html"><span class="tabbr">DET</span><br><span class="tnick">Tigers</span></a>
-    <a href="teams/fla.html"><span class="tabbr">FLA</span><br><span class="tnick">Marlins</span></a>
-    <a href="teams/flo.html"><span class="tabbr">FLO</span><br><span class="tnick">Marlins</span></a>
-    <a href="teams/hou.html"><span class="tabbr">HOU</span><br><span class="tnick">Astros</span></a>
-    <a href="teams/kc.html"><span class="tabbr">KC</span><br><span class="tnick">Royals</span></a>
-    <a href="teams/kca.html"><span class="tabbr">KCA</span><br><span class="tnick">Royals</span></a>
-    <a href="teams/laa.html"><span class="tabbr">LAA</span><br><span class="tnick">Angels</span></a>
-    <a href="teams/lad.html"><span class="tabbr">LAD</span><br><span class="tnick">Dodgers</span></a>
-    <a href="teams/la.html"><span class="tabbr">LA</span><br><span class="tnick">Dodgers</span></a>
-    <a href="teams/lan.html"><span class="tabbr">LAN</span><br><span class="tnick">Dodgers</span></a>
-    <a href="teams/mia.html"><span class="tabbr">MIA</span><br><span class="tnick">Marlins</span></a>
-    <a href="teams/mil.html"><span class="tabbr">MIL</span><br><span class="tnick">Brewers</span></a>
-    <a href="teams/min.html"><span class="tabbr">MIN</span><br><span class="tnick">Twins</span></a>
-    <a href="teams/mon.html"><span class="tabbr">MON</span><br><span class="tnick">Expos</span></a>
-    <a href="teams/nym.html"><span class="tabbr">NYM</span><br><span class="tnick">Mets</span></a>
-    <a href="teams/nyn.html"><span class="tabbr">NYN</span><br><span class="tnick">Mets</span></a>
-    <a href="teams/nyy.html"><span class="tabbr">NYY</span><br><span class="tnick">Yankees</span></a>
-    <a href="teams/nya.html"><span class="tabbr">NYA</span><br><span class="tnick">Yankees</span></a>
-    <a href="teams/oak.html"><span class="tabbr">OAK</span><br><span class="tnick">Athletics</span></a>
-    <a href="teams/phi.html"><span class="tabbr">PHI</span><br><span class="tnick">Phillies</span></a>
-    <a href="teams/pit.html"><span class="tabbr">PIT</span><br><span class="tnick">Pirates</span></a>
-    <a href="teams/sd.html"><span class="tabbr">SD</span><br><span class="tnick">Padres</span></a>
-    <a href="teams/sdn.html"><span class="tabbr">SDN</span><br><span class="tnick">Padres</span></a>
-    <a href="teams/sf.html"><span class="tabbr">SF</span><br><span class="tnick">Giants</span></a>
-    <a href="teams/sfn.html"><span class="tabbr">SFN</span><br><span class="tnick">Giants</span></a>
-    <a href="teams/sea.html"><span class="tabbr">SEA</span><br><span class="tnick">Mariners</span></a>
-    <a href="teams/stl.html"><span class="tabbr">STL</span><br><span class="tnick">Cardinals</span></a>
-    <a href="teams/sln.html"><span class="tabbr">SLN</span><br><span class="tnick">Cardinals</span></a>
-    <a href="teams/tb.html"><span class="tabbr">TB</span><br><span class="tnick">Devil Rays</span></a>
-    <a href="teams/tba.html"><span class="tabbr">TBA</span><br><span class="tnick">Devil Rays</span></a>
-    <a href="teams/tex.html"><span class="tabbr">TEX</span><br><span class="tnick">Rangers</span></a>
-    <a href="teams/tor.html"><span class="tabbr">TOR</span><br><span class="tnick">Blue Jays</span></a>
-    <a href="teams/wsh.html"><span class="tabbr">WSH</span><br><span class="tnick">Nationals</span></a>
-    <a href="teams/ws2.html"><span class="tabbr">WS2</span><br><span class="tnick">Senators</span></a>
+    <a href="teams/atl.html"><span class="tabbr">ATL</span><br><span class="tnick">Atlanta Braves</span></a>
+    <a href="teams/bal.html"><span class="tabbr">BAL</span><br><span class="tnick">Baltimore Orioles</span></a>
+    <a href="teams/bos.html"><span class="tabbr">BOS</span><br><span class="tnick">Boston Red Sox</span></a>
+    <a href="teams/chc.html"><span class="tabbr">CHC</span><br><span class="tnick">Chicago Cubs</span></a>
+    <a href="teams/cws.html"><span class="tabbr">CWS</span><br><span class="tnick">Chicago White Sox</span></a>
+    <a href="teams/cin.html"><span class="tabbr">CIN</span><br><span class="tnick">Cincinnati Reds</span></a>
+    <a href="teams/cle.html"><span class="tabbr">CLE</span><br><span class="tnick">Cleveland Guardians</span></a>
+    <a href="teams/col.html"><span class="tabbr">COL</span><br><span class="tnick">Colorado Rockies</span></a>
+    <a href="teams/det.html"><span class="tabbr">DET</span><br><span class="tnick">Detroit Tigers</span></a>
+    <a href="teams/hou.html"><span class="tabbr">HOU</span><br><span class="tnick">Houston Astros</span></a>
+    <a href="teams/kc.html"><span class="tabbr">KC</span><br><span class="tnick">Kansas City Royals</span></a>
+    <a href="teams/laa.html"><span class="tabbr">LAA</span><br><span class="tnick">Los Angeles Angels</span></a>
+    <a href="teams/lad.html"><span class="tabbr">LAD</span><br><span class="tnick">Los Angeles Dodgers</span></a>
+    <a href="teams/mia.html"><span class="tabbr">MIA</span><br><span class="tnick">Miami Marlins</span></a>
+    <a href="teams/mil.html"><span class="tabbr">MIL</span><br><span class="tnick">Milwaukee Brewers</span></a>
+    <a href="teams/min.html"><span class="tabbr">MIN</span><br><span class="tnick">Minnesota Twins</span></a>
+    <a href="teams/nym.html"><span class="tabbr">NYM</span><br><span class="tnick">New York Mets</span></a>
+    <a href="teams/nyy.html"><span class="tabbr">NYY</span><br><span class="tnick">New York Yankees</span></a>
+    <a href="teams/phi.html"><span class="tabbr">PHI</span><br><span class="tnick">Philadelphia Phillies</span></a>
+    <a href="teams/pit.html"><span class="tabbr">PIT</span><br><span class="tnick">Pittsburgh Pirates</span></a>
+    <a href="teams/sd.html"><span class="tabbr">SD</span><br><span class="tnick">San Diego Padres</span></a>
+    <a href="teams/sf.html"><span class="tabbr">SF</span><br><span class="tnick">San Francisco Giants</span></a>
+    <a href="teams/sea.html"><span class="tabbr">SEA</span><br><span class="tnick">Seattle Mariners</span></a>
+    <a href="teams/stl.html"><span class="tabbr">STL</span><br><span class="tnick">St. Louis Cardinals</span></a>
+    <a href="teams/tb.html"><span class="tabbr">TB</span><br><span class="tnick">Tampa Bay Rays</span></a>
+    <a href="teams/tex.html"><span class="tabbr">TEX</span><br><span class="tnick">Texas Rangers</span></a>
+    <a href="teams/tor.html"><span class="tabbr">TOR</span><br><span class="tnick">Toronto Blue Jays</span></a>
+    <a href="teams/wsh.html"><span class="tabbr">WSH</span><br><span class="tnick">Washington Nationals</span></a>
   </div>
+  <p class="navline"><a href="teams/index.html">All teams, with every former name</a></p>
 
   <div class="footer">
-    Every edition from 1970 through the present season, each a complete newspaper-style box score sheet.<br>
-    Editions from 1970&ndash;2000 compiled from Retrosheet event files; 2001 through the present season from the official MLB Stats API. Never invented; missing data stays blank.<br>
+    Every edition from 1901 through the present season, each a complete newspaper-style box score sheet.<br>
+    Editions from 1901&ndash;2000 compiled from Retrosheet event and box score files; 2001 through the present season from the official MLB Stats API. Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.<br>
     Set in the manner of the American sports page, circa 1960&ndash;1990.
   </div>
 </div>

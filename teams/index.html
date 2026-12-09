@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Teams &ndash; The Daily Box Score</title>
+<style>
+  body {
+    background: #fff;
+    color: #111;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .dateline {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 8px;
+  }
+  .nameplate {
+    text-align: center;
+    border-bottom: 4px double #111;
+    padding: 18px 0 14px;
+    margin-bottom: 26px;
+  }
+  .nameplate h1 {
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .nameplate h1 a { color: #111; text-decoration: none; }
+  .nameplate .tagline {
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #333;
+  }
+  h2.section {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #111;
+    padding-bottom: 6px;
+    margin: 34px 0 14px;
+  }
+  .latest {
+    text-align: center;
+    border: 1px solid #111;
+    padding: 26px 18px;
+  }
+  .latest .ed-date {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .latest .ed-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 18px;
+  }
+  .app-banner {
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+    color: #333;
+    margin: 18px 0 0;
+  }
+  .app-banner a { color: #111; }
+  .btn {
+    display: inline-block;
+    border: 2px solid #111;
+    color: #111;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: #111;
+    color: #fff;
+  }
+  table.scores {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  table.scores td {
+    border-bottom: 1px solid #ccc;
+    padding: 7px 8px 7px 0;
+  }
+  table.scores td.score { font-weight: 700; white-space: nowrap; }
+  table.scores td.link { text-align: right; white-space: nowrap; }
+  table.scores a { color: #111; font-size: 13px; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .months a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .months a:hover { background: #111; color: #fff; }
+  .months a:hover .count { color: #ddd; }
+  .months .mname { font-weight: 700; font-size: 16px; }
+  .months .count { font-size: 13px; font-style: italic; color: #444; margin-top: 4px; }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .teams a {
+    display: block;
+    border: 1px solid #111;
+    color: #111;
+    text-decoration: none;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .teams a:hover { background: #111; color: #fff; }
+  .teams a:hover .tnick { color: #ddd; }
+  .teams .tabbr { font-weight: 700; font-size: 16px; }
+  .teams .tnick { font-size: 12px; color: #444; margin-top: 2px; }
+  .teampagesub {
+    text-align: center;
+    font-style: italic;
+    color: #333;
+    margin: -8px 0 6px;
+    font-size: 15px;
+  }
+  .result-W { font-weight: 700; }
+  .seriestag { font-size: 12px; font-style: italic; color: #444; }
+  table.archive {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  table.archive th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding: 6px 8px 6px 0;
+  }
+  table.archive td {
+    border-bottom: 1px solid #999;
+    padding: 9px 8px 9px 0;
+    vertical-align: top;
+  }
+  table.archive a { color: #111; }
+  .teams { font-size: 13px; color: #444; }
+  .filterrow { margin: 0 0 14px; font-size: 15px; }
+  .filterrow select { font-family: inherit; font-size: 15px; padding: 4px 8px; }
+  .backlink { font-size: 14px; margin-bottom: 8px; }
+  .backlink a { color: #111; }
+  .footer {
+    margin-top: 44px;
+    border-top: 4px double #111;
+    padding-top: 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: #444;
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    .nameplate h1 { font-size: 32px; }
+  }
+
+  .yeargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+  .yeargrid a { display: block; border: 1px solid #111; color: #111; text-decoration: none; padding: 7px 4px; text-align: center; }
+  .yeargrid a:hover { background: #111; color: #fff; }
+  .yeargrid .yy { font-weight: 700; font-size: 15px; }
+  .yeargrid .wl { display: block; font-size: 12px; font-style: italic; color: #444; }
+  .yeargrid a:hover .wl { color: #ddd; }
+  .decade { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; color: #444; }
+  .names { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .names li { border-bottom: 1px solid #ccc; padding: 8px 0; }
+  .names a { color: #111; }
+  .names .span { font-style: italic; color: #444; font-size: 14px; }
+  .fr { border-bottom: 1px solid #999; padding: 10px 0; }
+  .fr .cur { font-weight: 700; font-size: 17px; }
+  .fr a { color: #111; }
+  .fr .former { font-size: 14px; color: #333; margin-top: 4px; }
+  .navline { text-align: center; font-size: 15px; margin: 6px 0 14px; }
+  .navline a { color: #111; }
+  .sub2 { text-align: center; font-size: 14px; color: #333; margin: 0 0 10px; }
+  .sub2 a { color: #111; }
+  .names + .sub2 { margin-top: 16px; }
+  table.archive tr.mhead th { font-size: 13px; letter-spacing: 1px; text-transform: none; font-style: italic; border-bottom: 1px solid #111; padding-top: 16px; }
+  table.archive td.d { white-space: nowrap; }
+  .opp { white-space: nowrap; }
+  .gm { font-size: 12px; font-style: italic; color: #444; white-space: nowrap; }
+  .pg { font-size: 12px; color: #444; white-space: nowrap; }
+  .bx { white-space: nowrap; }
+  @media (max-width: 520px) {
+    table.archive { font-size: 14px; }
+    table.archive td { padding: 8px 6px 8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dateline">The Daily Box Score &bull; Team Archive</div>
+  <div class="nameplate">
+    <h1><a href="../index.html">The Daily Box Score</a></h1>
+    <div class="tagline">Complete Major League box scores, back to 1901.</div>
+  </div>
+
+  <div class="backlink"><a href="../index.html">&larr; Home</a></div>
+  <h2 class="section">All Teams</h2>
+  <p class="teampagesub">Grouped by today&rsquo;s club, with every earlier name.</p>
+  <div class="fr">
+    <div class="cur"><a href="az.html">Arizona Diamondbacks</a> <span class="span">1998&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="ath.html">Athletics</a> <span class="span">2025&ndash;present</span></div>
+    <div class="former">Earlier: <a href="oakland-athletics.html">Oakland Athletics</a> <span class="span">1968&ndash;2024</span>; <a href="kansas-city-athletics.html">Kansas City Athletics</a> <span class="span">1955&ndash;1967</span>; <a href="philadelphia-athletics.html">Philadelphia Athletics</a> <span class="span">1901&ndash;1954</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="atl.html">Atlanta Braves</a> <span class="span">1966&ndash;present</span></div>
+    <div class="former">Earlier: <a href="milwaukee-braves.html">Milwaukee Braves</a> <span class="span">1953&ndash;1965</span>; <a href="boston-bees.html">Boston Bees</a> <span class="span">1936&ndash;1940</span>; <a href="boston-braves.html">Boston Braves</a> <span class="span">1912&ndash;1935, 1941&ndash;1952</span>; <a href="boston-rustlers.html">Boston Rustlers</a> <span class="span">1911</span>; <a href="boston-doves.html">Boston Doves</a> <span class="span">1907&ndash;1910</span>; <a href="boston-beaneaters.html">Boston Beaneaters</a> <span class="span">1901&ndash;1906</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="bal.html">Baltimore Orioles</a> <span class="span">1954&ndash;present</span></div>
+    <div class="former">Earlier: <a href="st-louis-browns.html">St. Louis Browns</a> <span class="span">1902&ndash;1953</span>; <a href="milwaukee-brewers-1901.html">Milwaukee Brewers</a> <span class="span">1901</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="bos.html">Boston Red Sox</a> <span class="span">1908&ndash;present</span></div>
+    <div class="former">Earlier: <a href="boston-americans.html">Boston Americans</a> <span class="span">1901&ndash;1907</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="chc.html">Chicago Cubs</a> <span class="span">1903&ndash;present</span></div>
+    <div class="former">Earlier: <a href="chicago-orphans.html">Chicago Orphans</a> <span class="span">1901&ndash;1902</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="cws.html">Chicago White Sox</a> <span class="span">1901&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="cin.html">Cincinnati Reds</a> <span class="span">1901&ndash;1953, 1959&ndash;present</span></div>
+    <div class="former">Earlier: <a href="cincinnati-redlegs.html">Cincinnati Redlegs</a> <span class="span">1954&ndash;1958</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="cle.html">Cleveland Guardians</a> <span class="span">2022&ndash;present</span></div>
+    <div class="former">Earlier: <a href="cleveland-indians.html">Cleveland Indians</a> <span class="span">1915&ndash;2021</span>; <a href="cleveland-naps.html">Cleveland Naps</a> <span class="span">1903&ndash;1914</span>; <a href="cleveland-broncos.html">Cleveland Broncos</a> <span class="span">1902</span>; <a href="cleveland-blues.html">Cleveland Blues</a> <span class="span">1901</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="col.html">Colorado Rockies</a> <span class="span">1993&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="det.html">Detroit Tigers</a> <span class="span">1901&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="hou.html">Houston Astros</a> <span class="span">1965&ndash;present</span></div>
+    <div class="former">Earlier: <a href="houston-colt-45s.html">Houston Colt .45&#x27;s</a> <span class="span">1962&ndash;1964</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="kc.html">Kansas City Royals</a> <span class="span">1969&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="laa.html">Los Angeles Angels</a> <span class="span">1961&ndash;1965, 2005&ndash;present</span></div>
+    <div class="former">Earlier: <a href="anaheim-angels.html">Anaheim Angels</a> <span class="span">1997&ndash;2004</span>; <a href="california-angels.html">California Angels</a> <span class="span">1965&ndash;1996</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="lad.html">Los Angeles Dodgers</a> <span class="span">1958&ndash;present</span></div>
+    <div class="former">Earlier: <a href="brooklyn-robins.html">Brooklyn Robins</a> <span class="span">1914&ndash;1931</span>; <a href="brooklyn-dodgers.html">Brooklyn Dodgers</a> <span class="span">1911&ndash;1912, 1932&ndash;1957</span>; <a href="brooklyn-superbas.html">Brooklyn Superbas</a> <span class="span">1901&ndash;1910, 1913</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="mia.html">Miami Marlins</a> <span class="span">2012&ndash;present</span></div>
+    <div class="former">Earlier: <a href="florida-marlins.html">Florida Marlins</a> <span class="span">1993&ndash;2011</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="mil.html">Milwaukee Brewers</a> <span class="span">1970&ndash;present</span></div>
+    <div class="former">Earlier: <a href="seattle-pilots.html">Seattle Pilots</a> <span class="span">1969</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="min.html">Minnesota Twins</a> <span class="span">1961&ndash;present</span></div>
+    <div class="former">Earlier: <a href="washington-senators-1901.html">Washington Senators</a> <span class="span">1901&ndash;1960</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="nym.html">New York Mets</a> <span class="span">1962&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="nyy.html">New York Yankees</a> <span class="span">1913&ndash;present</span></div>
+    <div class="former">Earlier: <a href="new-york-highlanders.html">New York Highlanders</a> <span class="span">1903&ndash;1912</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="phi.html">Philadelphia Phillies</a> <span class="span">1901&ndash;1942, 1945&ndash;present</span></div>
+    <div class="former">Earlier: <a href="philadelphia-blue-jays.html">Philadelphia Blue Jays</a> <span class="span">1943&ndash;1944</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="pit.html">Pittsburgh Pirates</a> <span class="span">1901&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="sd.html">San Diego Padres</a> <span class="span">1969&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="sf.html">San Francisco Giants</a> <span class="span">1958&ndash;present</span></div>
+    <div class="former">Earlier: <a href="new-york-giants.html">New York Giants</a> <span class="span">1901&ndash;1957</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="sea.html">Seattle Mariners</a> <span class="span">1977&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="stl.html">St. Louis Cardinals</a> <span class="span">1901&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="tb.html">Tampa Bay Rays</a> <span class="span">2008&ndash;present</span></div>
+    <div class="former">Earlier: <a href="tampa-bay-devil-rays.html">Tampa Bay Devil Rays</a> <span class="span">1998&ndash;2007</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="tex.html">Texas Rangers</a> <span class="span">1972&ndash;present</span></div>
+    <div class="former">Earlier: <a href="washington-senators-1961.html">Washington Senators</a> <span class="span">1961&ndash;1971</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="tor.html">Toronto Blue Jays</a> <span class="span">1977&ndash;present</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="wsh.html">Washington Nationals</a> <span class="span">2005&ndash;present</span></div>
+    <div class="former">Earlier: <a href="montreal-expos.html">Montreal Expos</a> <span class="span">1969&ndash;2004</span></div>
+  </div>
+  <div class="fr">
+    <div class="cur"><a href="bla.html">Baltimore Orioles</a> <span class="span">1901&ndash;1902</span> <span class="span">(former club)</span></div>
+  </div>
+
+  <p class="app-banner">Prefer your iPhone? <a href="https://toolstem.com/baseball">Get the free Daily Box Score app</a>.</p>
+
+  <div class="footer">
+    Compiled from Retrosheet event and box score files (1901&ndash;2000) and the official MLB Stats API (2001&ndash;present). Never invented; missing data stays blank.<br>
+    The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org">www.retrosheet.org</a>.
+  </div>
+</div>
+</body>
+</html>
